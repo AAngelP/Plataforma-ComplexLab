@@ -3,6 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "description": "ComplexLab - API REST (MVC) de Variable Compleja: contenido, cuentas verificadas por correo y progreso en PostgreSQL",
+  "license": "MIT",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
