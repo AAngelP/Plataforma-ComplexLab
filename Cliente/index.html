@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10131c">
+    <title>ComplexLab</title>
+
+    <link rel="stylesheet" href="./CSS/principalcss.css">
+    <link rel="stylesheet" href="./CSS/simulacionescss.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo" id="btn-inicio" style="cursor: pointer;">ComplexLab</div>
+
+        <ul class="nav-links">
+            <li><a href="#" id="btn-sobre-nosotros">Sobre Nosotros</a></li>
+            <li><a href="#" id="btn-simulaciones">Simulaciones</a></li>
+            <li class="dropdown">
+                <a href="#" id="teoriaBtn">Teoría ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="#" id="btn-variable-compleja">Variable Compleja</a></li>
+                </ul>
+            </li>
+            <li><a href="#" id="btn-mi-progreso">Mi progreso</a></li>
+            <li><a href="#" class="login-btn">Iniciar Sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main-content">
+    <section class="hero">
+        <iframe id="frame-fondo" class="fondo-animado" title="Fondo animado"></iframe>
+
+        <div class="hero-content">
+            <h1>Explora la Variable Compleja</h1>
+            <p>
+                Aprende, visualiza y domina los conceptos avanzados
+                de variable compleja mediante simulaciones interactivas.
+            </p>
+        </div>
+    </section>
+</main>
+
+<!-- URL de la API (Render). Para pruebas locales usa: http://localhost:5000 -->
+<script>
+    window.COMPLEXLAB_API_URL = 'https://complexlab-servidor.onrender.com';
+</script>
+
+<!-- Navegación y carga de vistas desde la API REST -->
+<script src="./JS/scriptprincipal.js"></script>
+
+<!-- Cliente de autenticación servido por la misma API -->
+<script>
+    (function () {
+        var script = document.createElement('script');
+        script.src = window.COMPLEXLAB_API_URL.replace(/\/+$/, '') + '/api/scripts/auth';
+        document.body.appendChild(script);
+    })();
+</script>
+
+</body>
+</html>
