@@ -1,0 +1,240 @@
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Álgebra Compleja · Tema 3 de 3</span><span>Lectura: 15 min</span></div>
+        <h2>Teorema de De Moivre: potencias y raíces</h2>
+        <p class="leccion-entrada">Elevar $(1 + i)$ a la octava potencia multiplicando ocho veces sería eterno. En forma polar se hace en dos líneas. Este tema es la consecuencia directa de lo que aprendiste al multiplicar en forma polar.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Elevar un complejo a cualquier potencia entera con De Moivre.</li>
+                <li>Reducir un ángulo para dejarlo entre $0$ y $2\pi$.</li>
+                <li>Calcular las raíces $n$-ésimas de un complejo (extra).</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Tema 2: forma $re^{i\theta}$, tabla de ángulos y multiplicación en polar.</li>
+                <li>Potencias: $2^3 = 8$, $4^3 = 64$.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('dm-1').scrollIntoView({behavior:'smooth'})">De dónde sale</button></li>
+            <li><button onclick="document.getElementById('dm-2').scrollIntoView({behavior:'smooth'})">El teorema</button></li>
+            <li><button onclick="document.getElementById('dm-3').scrollIntoView({behavior:'smooth'})">Reducir el ángulo</button></li>
+            <li><button onclick="document.getElementById('dm-4').scrollIntoView({behavior:'smooth'})">Ejemplos</button></li>
+            <li><button onclick="document.getElementById('dm-5').scrollIntoView({behavior:'smooth'})">Raíces (extra)</button></li>
+            <li><button onclick="document.getElementById('dm-6').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="dm-1">
+        <h3><span class="num">1</span> De dónde sale</h3>
+
+        <p>En el tema anterior viste que, al multiplicar en forma polar, <strong>los módulos se multiplican y los ángulos se suman</strong>. Elevar al cubo es multiplicar un número por sí mismo tres veces:</p>
+
+        $$\left(re^{i\theta}\right)^3 = \left(re^{i\theta}\right)\left(re^{i\theta}\right)\left(re^{i\theta}\right) = (r \cdot r \cdot r)\, e^{i(\theta + \theta + \theta)} = r^3 e^{i\,3\theta}$$
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>Elevar a la $n$ es «multiplicar $n$ veces», así que el módulo queda elevado a la $n$ y el ángulo se suma $n$ veces, es decir, se multiplica por $n$. En el dibujo: la flecha se estira y gira $n$ veces.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="dm-2">
+        <h3><span class="num">2</span> El teorema</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Teorema de De Moivre</span>
+            $$\left(re^{i\theta}\right)^n = \hl{r^n}\, e^{i\,\ok{n\theta}}$$
+            <p>Escrito con senos y cosenos (es lo mismo):</p>
+            $$\left[r(\cos\theta + i\sen\theta)\right]^n = r^n\left(\cos n\theta + i\sen n\theta\right)$$
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Si el número viene como $a + bi$, conviértelo primero a $re^{i\theta}$ (tema 2).</li>
+                <li>Eleva el módulo: $r^n$.</li>
+                <li>Multiplica el ángulo: $n\theta$.</li>
+                <li>Si $n\theta$ es $2\pi$ o más, réstale $2\pi$ las veces que haga falta (sección 3).</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="dm-3">
+        <h3><span class="num">3</span> Reducir el ángulo a $[0, 2\pi)$</h3>
+
+        <p>Al multiplicar el ángulo, es fácil pasarse de una vuelta. Dar una vuelta completa ($2\pi$) no cambia la dirección, así que puedes restar $2\pi$ sin cambiar el número.</p>
+
+        <div class="idea">
+            <span class="etiqueta">Truco de los doceavos (otra vez)</span>
+            <p>Escribe el ángulo como $\frac{k\pi}{12}$. Una vuelta es $\frac{24\pi}{12}$. Resta 24 al numerador hasta que quede entre 0 y 23, y simplifica la fracción.</p>
+        </div>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Ángulo calculado</th><th>En doceavos</th><th>Restando vueltas</th><th>Resultado</th></tr></thead>
+                <tbody>
+                    <tr><td>$3 \cdot \frac{3\pi}{4} = \frac{9\pi}{4}$</td><td>$\frac{27\pi}{12}$</td><td>$27 - 24 = 3$</td><td>$\frac{\pi}{4}$</td></tr>
+                    <tr><td>$4 \cdot \frac{5\pi}{6} = \frac{10\pi}{3}$</td><td>$\frac{40\pi}{12}$</td><td>$40 - 24 = 16$</td><td>$\frac{16\pi}{12} = \frac{4\pi}{3}$</td></tr>
+                    <tr><td>$4 \cdot \pi = 4\pi$</td><td>$\frac{48\pi}{12}$</td><td>$48 - 24 - 24 = 0$</td><td>$0$</td></tr>
+                    <tr><td>$3 \cdot \frac{2\pi}{3} = 2\pi$</td><td>$\frac{24\pi}{12}$</td><td>$24 - 24 = 0$</td><td>$0$</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="dm-4">
+        <h3><span class="num">4</span> Ejemplos resueltos</h3>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Calcula $\left(2e^{i\pi/3}\right)^3$.</p>
+            <ol class="pasos">
+                <li>Módulo: $2^3 = 8$.</li>
+                <li>Ángulo: $3 \cdot \frac{\pi}{3} = \pi$. Ya está entre $0$ y $2\pi$.</li>
+            </ol>
+            <div class="resultado">$8e^{i\pi}$, que en forma rectangular es $-8$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: hay que reducir</span>
+            <p class="enunciado">Calcula $\left(2e^{i5\pi/6}\right)^4$.</p>
+            <ol class="pasos">
+                <li>Módulo: $2^4 = 16$.</li>
+                <li>Ángulo: $4 \cdot \frac{5\pi}{6} = \frac{20\pi}{6} = \frac{10\pi}{3}$.</li>
+                <li>Es mayor que $2\pi$: $\frac{10\pi}{3} - 2\pi = \frac{10\pi}{3} - \frac{6\pi}{3} = \frac{4\pi}{3}$.</li>
+            </ol>
+            <div class="resultado">$16e^{i4\pi/3}$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 3: módulo 4</span>
+            <p class="enunciado">Calcula $\left(4e^{i3\pi/4}\right)^2$.</p>
+            <ol class="pasos">
+                <li>Módulo: $4^2 = 16$.</li>
+                <li>Ángulo: $2 \cdot \frac{3\pi}{4} = \frac{3\pi}{2}$.</li>
+            </ol>
+            <div class="resultado">$16e^{i3\pi/2}$, que es $-16i$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 4: empezando en forma rectangular</span>
+            <p class="enunciado">Calcula $(1 + i)^8$.</p>
+            <ol class="pasos">
+                <li>Pasa a polar: $r = \sqrt{1 + 1} = \sqrt{2}$; $\cos\theta = \sen\theta = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$, así que $\theta = \frac{\pi}{4}$.</li>
+                <li>Módulo: $(\sqrt{2})^8 = 2^4 = 16$.</li>
+                <li>Ángulo: $8 \cdot \frac{\pi}{4} = 2\pi$, que equivale a $0$.</li>
+            </ol>
+            <div class="resultado">$(1 + i)^8 = 16e^{i0} = 16$</div>
+        </div>
+
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <p><em>«Aplica el teorema de De Moivre para calcular: <code>(4e^(iπ/6))^3</code>»</em>.</p>
+            <p>Módulo: $4^3 = 64$. Ángulo: $3 \cdot \frac{\pi}{6} = \frac{\pi}{2}$. Respuesta: $\ok{64e^{i\pi/2}}$.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="dm-5">
+        <h3><span class="num">5</span> Para ir más allá: raíces $n$-ésimas</h3>
+
+        <div class="nota">
+            <p>Esta sección no entra en el examen, pero completa el tema y se usa en la simulación «La aventura de Moivre».</p>
+        </div>
+
+        <p>De Moivre también funciona «al revés». Un número complejo distinto de cero tiene exactamente $n$ raíces $n$-ésimas distintas:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Raíces $n$-ésimas de $re^{i\theta}$</span>
+            $$w_k = \sqrt[n]{r}\; e^{i\,\frac{\theta + 2k\pi}{n}}, \qquad k = 0, 1, \ldots, n - 1$$
+            <p>Todas tienen el mismo módulo $\sqrt[n]{r}$ y están repartidas a la misma distancia sobre un círculo: forman un polígono regular de $n$ lados.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Calcula las raíces cúbicas de $8$.</p>
+            <ol class="pasos">
+                <li>$8 = 8e^{i0}$: $r = 8$, $\theta = 0$, $n = 3$. Módulo de las raíces: $\sqrt[3]{8} = 2$.</li>
+                <li>Ángulos: $\frac{0 + 2k\pi}{3}$ para $k = 0, 1, 2$: $0$, $\frac{2\pi}{3}$, $\frac{4\pi}{3}$.</li>
+            </ol>
+            <div class="resultado">$2,\quad 2e^{i2\pi/3} = -1 + \sqrt{3}\,i,\quad 2e^{i4\pi/3} = -1 - \sqrt{3}\,i$</div>
+            <p>Compruébalo con De Moivre: $\left(2e^{i2\pi/3}\right)^3 = 8e^{i2\pi} = 8$ ✓.</p>
+        </div>
+
+        <figure>
+            <svg viewBox="0 0 240 230" role="img" aria-label="Las tres raíces cúbicas de 8 forman un triángulo equilátero en un círculo de radio 2">
+                <line class="eje" x1="10" y1="115" x2="230" y2="115"/>
+                <line class="eje" x1="120" y1="220" x2="120" y2="10"/>
+                <circle class="guia" cx="120" cy="115" r="80"/>
+                <polygon points="200,115 80,45.7 80,184.3" class="vec-ambar"/>
+                <circle class="punto-verde" cx="200" cy="115" r="6"/>
+                <circle class="punto-verde" cx="80" cy="45.7" r="6"/>
+                <circle class="punto-verde" cx="80" cy="184.3" r="6"/>
+                <text x="204" y="105" class="mat">2</text>
+                <text x="18" y="40" class="mat">2e^(i2π/3)</text>
+                <text x="18" y="205" class="mat">2e^(i4π/3)</text>
+            </svg>
+            <figcaption>Las tres raíces cúbicas de 8 forman un triángulo equilátero.</figcaption>
+        </figure>
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="dm-6">
+        <h3><span class="num">6</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) $\left(2e^{i\pi/4}\right)^2$ <span class="ver">Ver solución</span></summary>
+            <div><p>Módulo $2^2 = 4$. Ángulo $2 \cdot \frac{\pi}{4} = \frac{\pi}{2}$. Resultado: $4e^{i\pi/2} = 4i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) $\left(4e^{i2\pi/3}\right)^3$ <span class="ver">Ver solución</span></summary>
+            <div><p>Módulo $4^3 = 64$. Ángulo $3 \cdot \frac{2\pi}{3} = 2\pi \to 0$. Resultado: $64e^{i0} = 64$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) $\left(2e^{i3\pi/4}\right)^3$ <span class="ver">Ver solución</span></summary>
+            <div><p>Módulo $2^3 = 8$. Ángulo $\frac{9\pi}{4} = \frac{27\pi}{12}$; restando una vuelta: $\frac{3\pi}{12} = \frac{\pi}{4}$. Resultado: $8e^{i\pi/4}$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) $\left(2e^{i5\pi/6}\right)^2$ <span class="ver">Ver solución</span></summary>
+            <div><p>Módulo $4$. Ángulo $\frac{10\pi}{6} = \frac{5\pi}{3}$ (menor que $2\pi$). Resultado: $4e^{i5\pi/3}$.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li>$\left(re^{i\theta}\right)^n = r^n e^{in\theta}$: eleva el módulo y multiplica el ángulo.</li>
+            <li>Si el ángulo pasa de $2\pi$, resta vueltas completas ($2\pi$, o 24 doceavos).</li>
+            <li>Si te dan $a + bi$, primero conviértelo a forma polar.</li>
+            <li>Raíces: $\sqrt[n]{r}\,e^{i(\theta + 2k\pi)/n}$, con $k = 0, \ldots, n - 1$.</li>
+        </ul>
+        <p>Con los tres temas de Álgebra ya puedes hacer el <strong>Test</strong> del módulo (botón arriba a la derecha en la lista de temas).</p>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('multiplicacion-compleja'); window.scrollTo({top: 0, behavior: 'smooth'}); }">← Anterior: Multiplicación y forma polar</button>
+        <button class="siguiente" onclick="regresarAlasTarjetas()">Ir a los temas y al Test →</button>
+    </div>
+</div>

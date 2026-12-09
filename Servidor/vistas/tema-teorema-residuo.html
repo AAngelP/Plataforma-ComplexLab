@@ -1,0 +1,259 @@
+<!-- Archivo generado por herramientas/teoria/construir.py a partir de herramientas/teoria/fuentes/tema-teorema-residuo.html. Edita la fuente y vuelve a construir. -->
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Integración Compleja · Tema 3 de 3</span><span>Lectura: 30 min</span></div>
+        <h2>Residuos y el Teorema del Residuo</h2>
+        <p class="leccion-entrada">El resultado más potente del curso: para calcular una integral cerrada basta con sumar unos números llamados residuos, uno por cada singularidad que quede dentro del contorno.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Clasificar singularidades: polos simples, polos de orden <math><mi>m</mi></math> y esenciales.</li>
+                <li>Calcular el residuo en un polo simple con la regla de «tapar».</li>
+                <li>Obtener un residuo a partir de una serie de Laurent.</li>
+                <li>Evaluar integrales cerradas con varios polos.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Integración, temas 1 y 2: la integral clave y la prueba de dentro o fuera.</li>
+                <li>La serie <math><msup><mi>e</mi><mi>w</mi></msup><mo>=</mo><mn>1</mn><mo>+</mo><mi>w</mi><mo>+</mo><mfrac><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>!</mo></mrow></mfrac><mo>+</mo><mo>⋯</mo></math>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('re-1').scrollIntoView({behavior:'smooth'})">Tipos de singularidad</button></li>
+            <li><button onclick="document.getElementById('re-2').scrollIntoView({behavior:'smooth'})">¿Qué es un residuo?</button></li>
+            <li><button onclick="document.getElementById('re-3').scrollIntoView({behavior:'smooth'})">Residuo en polo simple</button></li>
+            <li><button onclick="document.getElementById('re-4').scrollIntoView({behavior:'smooth'})">Laurent y esenciales</button></li>
+            <li><button onclick="document.getElementById('re-5').scrollIntoView({behavior:'smooth'})">Teorema del residuo</button></li>
+            <li><button onclick="document.getElementById('re-6').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="re-1">
+        <h3><span class="num">1</span> Tipos de singularidad aislada</h3>
+
+        <p>Una singularidad <math><msub><mi>z</mi><mn>0</mn></msub></math> es <strong>aislada</strong> si la función es analítica en todos los puntos cercanos a <math><msub><mi>z</mi><mn>0</mn></msub></math> excepto en <math><msub><mi>z</mi><mn>0</mn></msub></math>. Hay tres tipos:</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th class="izq">Tipo</th><th class="izq">Cómo reconocerlo</th><th>Ejemplo</th></tr></thead>
+                <tbody>
+                    <tr><td class="izq"><strong>Polo simple</strong></td><td class="izq">El factor <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math> aparece en el denominador elevado a 1.</td><td><math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>z</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math> en <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></math></td></tr>
+                    <tr><td class="izq"><strong>Polo de orden <math><mi>m</mi></math></strong></td><td class="izq">El factor aparece elevado a <math><mi>m</mi></math>.</td><td><math><mfrac><mrow><mi>z</mi></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow></mfrac></math>: orden 3 en <math><mo form="prefix">−</mo><mn>1</mn></math></td></tr>
+                    <tr><td class="izq"><strong>Singularidad esencial</strong></td><td class="izq">Hay infinitas potencias negativas, típicamente <math><msup><mi>e</mi><mrow><mi>k</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi></mrow></msup></math>, <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi><mo stretchy="false">)</mo></math>…</td><td><math><msup><mi>e</mi><mrow><mn>2</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi></mrow></msup></math> en <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math></td></tr>
+                    <tr><td class="izq"><strong>Evitable</strong></td><td class="izq">El factor del denominador se cancela con el numerador.</td><td><math><mfrac><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math> en <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cuidado">
+            <span class="etiqueta">Antes de clasificar, simplifica</span>
+            <p>En <math><mfrac><mrow><mn>3</mn><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac></math> el factor <math><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></math> se cancela: en realidad es <math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>z</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math>, que solo tiene un polo en <math><mn>2</mn></math>. El punto <math><mo form="prefix">−</mo><mn>2</mn></math> es evitable.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="re-2">
+        <h3><span class="num">2</span> ¿Qué es un residuo y por qué importa?</h3>
+
+        <p>Cerca de una singularidad, toda función se puede escribir como una <strong>serie de Laurent</strong>: una suma de potencias de <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math>, incluidas potencias negativas.</p>
+
+        <math display="block"><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo>⋯</mo><mo form="prefix">+</mo><mfrac><mrow><msub><mi>a</mi><mrow><mo form="prefix">−</mo><mn>2</mn></mrow></msub></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mrow class="m-hl"><mrow><msub><mi>a</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub></mrow></mrow></mrow><mrow><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></mfrac><mo>+</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo>⋯</mo></math>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Definición de residuo</span>
+            <math display="block"><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mrow class="m-hl"><mrow><msub><mi>a</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub></mrow></mrow></math>
+            <p>Es el coeficiente que acompaña a <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></mfrac></math> en la serie de Laurent.</p>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">Por qué solo importa ese coeficiente</span>
+            <p>Si integras la serie término a término alrededor de <math><msub><mi>z</mi><mn>0</mn></msub></math>, recuerda la integral clave del tema 1: todas las potencias dan <math><mn>0</mn></math>, <strong>excepto</strong> la potencia <math><mo form="prefix">−</mo><mn>1</mn></math>, que da <math><mn>2</mn><mi>π</mi><mi>i</mi></math>. Así que de toda la serie solo sobrevive <math><mn>2</mn><mi>π</mi><mi>i</mi><mo>·</mo><msub><mi>a</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub></math>. Por eso se llama «residuo»: es lo que queda.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="re-3">
+        <h3><span class="num">3</span> Residuo en un polo simple: la regla de «tapar»</h3>
+
+        <p>No hace falta calcular toda la serie. Para un polo simple hay una fórmula directa:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Polo simple</span>
+            <math display="block"><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>z</mi><mo>→</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></munder><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math>
+            <p>En la práctica: <strong>tapa el factor <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math> del denominador y evalúa todo lo demás en <math><msub><mi>z</mi><mn>0</mn></msub></math></strong>.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Calcula <math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math> y <math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">)</mo></math> para <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><mi>z</mi><mo>+</mo><mn>10</mn></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac></math>.</p>
+            <ol class="pasos">
+                <li><strong>En <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></math>:</strong> tapa <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></math>. Queda <math><mfrac><mrow><mn>3</mn><mi>z</mi><mo>+</mo><mn>10</mn></mrow><mrow><mi>z</mi><mo>+</mo><mn>2</mn></mrow></mfrac></math>. Evalúa en 2: <math><mfrac><mrow><mn>6</mn><mo>+</mo><mn>10</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>16</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>4</mn></math>.</li>
+                <li><strong>En <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>:</strong> tapa <math><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></math>. Queda <math><mfrac><mrow><mn>3</mn><mi>z</mi><mo>+</mo><mn>10</mn></mrow><mrow><mi>z</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math>. Evalúa en <math><mo form="prefix">−</mo><mn>2</mn></math>: <math><mfrac><mrow><mo form="prefix">−</mo><mn>6</mn><mo>+</mo><mn>10</mn></mrow><mrow><mo form="prefix">−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mo form="prefix">−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>.</li>
+            </ol>
+            <div class="resultado"><math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mo>,</mo><mspace width="2em"/><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math></div>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Atajo para dos polos simples</span>
+            <math display="block"><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>a</mi><mi>z</mi><mo>+</mo><mi>b</mi></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></mfrac><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>a</mi><mspace width="0.17em"/><msub><mi>p</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi></mrow><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub></mrow></mfrac></math>
+        </div>
+
+
+        <h5>Polos de orden <math><mi>m</mi></math> (para completar)</h5>
+        <p>Si el polo es de orden <math><mi>m</mi></math>, se multiplica por <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mi>m</mi></msup></math>, se deriva <math><mi>m</mi><mo>−</mo><mn>1</mn></math> veces y se divide entre <math><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>!</mo></math>:</p>
+        <math display="block"><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>!</mo></mrow></mfrac><munder><mo movablelimits="false">lim</mo><mrow><mi>z</mi><mo>→</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></munder><mfrac><mrow><msup><mi>d</mi><mrow><mspace width="0.17em"/><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mi>d</mi><msup><mi>z</mi><mrow><mspace width="0.17em"/><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></mfrac><mrow><mo>[</mo><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mi>m</mi></msup><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>]</mo></mrow></math>
+        <p>Ejemplo: <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mi>z</mi></msup></mrow><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac></math> tiene un polo de orden 2 en 0. <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>0</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi>f</mi><mo>=</mo><msup><mi>e</mi><mi>z</mi></msup></math>, su derivada es <math><msup><mi>e</mi><mi>z</mi></msup></math>, y en 0 vale <math><mn>1</mn></math>. Entonces <math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></math>.</p>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="re-4">
+        <h3><span class="num">4</span> Residuos con series de Laurent (singularidades esenciales)</h3>
+
+        <p>En una singularidad esencial no hay polo que «tapar». Se escribe la serie y se lee el coeficiente de <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>z</mi></mrow></mfrac></math>. La serie que más se usa es la de la exponencial:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Serie de la exponencial</span>
+            <math display="block"><msup><mi>e</mi><mrow><mi>w</mi></mrow></msup><mo>=</mo><mn>1</mn><mo>+</mo><mi>w</mi><mo>+</mo><mfrac><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>!</mo></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>w</mi><mn>3</mn></msup></mrow><mrow><mn>3</mn><mo>!</mo></mrow></mfrac><mo>+</mo><mo>⋯</mo></math>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">A partir del desarrollo de Laurent alrededor de <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math>, obtén <math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mrow><mo>(</mo><msup><mi>e</mi><mrow><mn>3</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi></mrow></msup><mo>,</mo><mn>0</mn><mo>)</mo></mrow></math>.</p>
+            <ol class="pasos">
+                <li>Sustituye <math><mi>w</mi><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mi>z</mi></mrow></mfrac></math> en la serie:
+                    <math display="block"><msup><mi>e</mi><mrow><mn>3</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi></mrow></msup><mo>=</mo><mn>1</mn><mo>+</mo><mrow class="m-hl"><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mi>z</mi></mrow></mfrac></mrow></mrow><mo>+</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>2</mn><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>27</mn></mrow><mrow><mn>6</mn><msup><mi>z</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mo>⋯</mo></math></li>
+                <li>El término con <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>z</mi></mrow></mfrac></math> es <math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>z</mi></mrow></mfrac></math>: su coeficiente es <math><mn>3</mn></math>.</li>
+            </ol>
+            <div class="resultado"><math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mrow><mo>(</mo><msup><mi>e</mi><mrow><mn>3</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi></mrow></msup><mo>,</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn></math></div>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Patrón</span>
+            <math display="block"><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>k</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi></mrow></msup><mo>,</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mi>k</mi></math>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="re-5">
+        <h3><span class="num">5</span> El Teorema del Residuo</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Teorema del Residuo de Cauchy</span>
+            <math display="block"><msub><mo largeop="true" movablelimits="false">∮</mo><mi>C</mi></msub><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>d</mi><mi>z</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>i</mi><munder><mo largeop="true" movablelimits="false">∑</mo><mrow><mtext>dentro de </mtext><mi>C</mi></mrow></munder><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><msub><mi>z</mi><mi>k</mi></msub><mo stretchy="false">)</mo></math>
+            <p>Si <math><mi>f</mi></math> es analítica dentro y sobre <math><mi>C</mi></math> salvo en unas singularidades <math><msub><mi>z</mi><mi>k</mi></msub></math> de su interior, la integral es <math><mn>2</mn><mi>π</mi><mi>i</mi></math> por la <strong>suma de los residuos de las que están dentro</strong>.</p>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Encuentra todas las singularidades (ceros del denominador).</li>
+                <li>Quédate solo con las que están <strong>dentro</strong> de <math><mi>C</mi></math>.</li>
+                <li>Calcula el residuo en cada una.</li>
+                <li>Súmalos y multiplica por <math><mn>2</mn><mi>π</mi><mi>i</mi></math>.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Evalúa <math><msub><mo largeop="true" movablelimits="false">∮</mo><mi>C</mi></msub><mfrac><mrow><mn>6</mn><mi>z</mi></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi></math> sobre <math><mi>C</mi><mo>:</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>4</mn></math>.</p>
+            <ol class="pasos">
+                <li>Singularidades: <math><mi>z</mi><mo>=</mo><mn>1</mn></math> y <math><mi>z</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>.</li>
+                <li>Las dos están dentro: <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1</mn><mo>&lt;</mo><mn>4</mn></math> y <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>2</mn><mo>&lt;</mo><mn>4</mn></math>.</li>
+                <li><math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math>: tapa <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></math>: <math><mfrac><mrow><mn>6</mn><mo>·</mo><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math>.<br><math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">)</mo></math>: tapa <math><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></math>: <math><mfrac><mrow><mn>6</mn><mo>·</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mrow><mo form="prefix">−</mo><mn>2</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo form="prefix">−</mo><mn>12</mn></mrow><mrow><mo form="prefix">−</mo><mn>3</mn></mrow></mfrac><mo>=</mo><mn>4</mn></math>.</li>
+                <li>Suma: <math><mn>2</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>6</mn></math>. Multiplica: <math><mn>2</mn><mi>π</mi><mi>i</mi><mo>·</mo><mn>6</mn></math>.</li>
+            </ol>
+            <div class="resultado"><math><msub><mo largeop="true" movablelimits="false">∮</mo><mi>C</mi></msub><mfrac><mrow><mn>6</mn><mi>z</mi></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi><mo>=</mo><mn>12</mn><mi>π</mi><mi>i</mi></math></div>
+        </div>
+
+        <figure>
+            <svg viewBox="0 0 320 230" role="img" aria-label="Los polos 1 y -2 quedan dentro del círculo de radio 4; con radio 1.5 solo queda dentro el 1">
+                <line class="eje" x1="10" y1="115" x2="310" y2="115"/>
+                <line class="eje" x1="160" y1="225" x2="160" y2="5"/>
+                <circle class="circulo" cx="160" cy="115" r="100"/>
+                <circle class="guia" cx="160" cy="115" r="37.5"/>
+                <circle class="punto-verde" cx="185" cy="115" r="6"/>
+                <circle class="punto-ambar" cx="110" cy="115" r="6"/>
+                <text x="182" y="138" class="mat">1</text>
+                <text x="98" y="138" class="mat">−2</text>
+                <text x="232" y="40" class="suave">|z| = 4</text>
+                <text x="190" y="80" class="suave">|z| = 1.5</text>
+            </svg>
+            <figcaption>Con <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>4</mn></math> entran los dos polos. Con <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1.5</mn></math> (línea punteada) solo entra el <math><mn>1</mn></math>.</figcaption>
+        </figure>
+
+        <div class="idea">
+            <span class="etiqueta">¿Y si el contorno fuera más pequeño?</span>
+            <p>Sobre <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1.5</mn></math>, solo <math><mi>z</mi><mo>=</mo><mn>1</mn></math> está dentro: la integral sería <math><mn>2</mn><mi>π</mi><mi>i</mi><mo>·</mo><mn>2</mn><mo>=</mo><mn>4</mn><mi>π</mi><mi>i</mi></math>. El contorno decide qué residuos cuentan.</p>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Patrón del examen</span>
+            <math display="block"><msub><mo largeop="true" movablelimits="false">∮</mo><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>4</mn></mrow></msub><mfrac><mrow><mi>a</mi><mspace width="0.17em"/><mi>z</mi></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>i</mi><mrow><mo>(</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mi>a</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>π</mi><mi>i</mi><mspace width="0.17em"/><mi>a</mi></math>
+        </div>
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <ul>
+                <li><em>«Calcula el residuo Res(f, 3) de <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>z</mi><mo>+</mo><mn>6</mn></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></math>»</em> → tapa <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></math>: <math><mfrac><mrow><mn>6</mn><mo>+</mo><mn>6</mn></mrow><mrow><mn>3</mn><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>12</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mrow class="m-ok"><mrow><mn>3</mn></mrow></mrow></math>.</li>
+                <li><em>«A partir del desarrollo de Laurent, obtén Res(f, 0) de <math><msup><mi>e</mi><mrow><mn>4</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi></mrow></msup></math>»</em> → <math><mrow class="m-ok"><mrow><mn>4</mn></mrow></mrow></math>.</li>
+                <li><em>«Evalúa la integral sobre <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>4</mn></math> (contiene ambos polos): <code>∮_C [ 9z / ((z - 1)(z + 2)) ] dz</code>»</em> → residuos <math><mn>3</mn></math> y <math><mn>6</mn></math>, suma <math><mn>9</mn></math>: <math><mrow class="m-ok"><mrow><mn>18</mn><mi>π</mi><mi>i</mi></mrow></mrow></math>.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="re-6">
+        <h3><span class="num">6</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) <math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math> y <math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">)</mo></math> para <math><mi>f</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>z</mi><mo>+</mo><mn>2</mn></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></math> <span class="ver">Ver solución</span></summary>
+            <div><p>En 1: <math><mfrac><mrow><mn>6</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>3</mn></math>. En <math><mo form="prefix">−</mo><mn>1</mn></math>: <math><mfrac><mrow><mo form="prefix">−</mo><mn>2</mn></mrow><mrow><mo form="prefix">−</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>1</mn></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) <math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mrow><mo>(</mo><msup><mi>e</mi><mrow><mn>5</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi></mrow></msup><mo>,</mo><mn>0</mn><mo>)</mo></mrow></math> <span class="ver">Ver solución</span></summary>
+            <div><p><math><msup><mi>e</mi><mrow><mn>5</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi></mrow></msup><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mi>z</mi></mrow></mfrac><mo>+</mo><mo>⋯</mo></math>. El residuo es <math><mn>5</mn></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) <math><mo largeop="true" movablelimits="false">∮</mo><mfrac><mrow><mn>3</mn><mi>z</mi></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi></math> sobre <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>4</mn></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Residuos: en 1, <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>1</mn></math>; en <math><mo form="prefix">−</mo><mn>2</mn></math>, <math><mfrac><mrow><mo form="prefix">−</mo><mn>6</mn></mrow><mrow><mo form="prefix">−</mo><mn>3</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math>. Suma 3. Resultado: <math><mn>6</mn><mi>π</mi><mi>i</mi></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) La misma integral de (c), pero sobre <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1.5</mn></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Solo <math><mi>z</mi><mo>=</mo><mn>1</mn></math> está dentro. Resultado: <math><mn>2</mn><mi>π</mi><mi>i</mi><mo>·</mo><mn>1</mn><mo>=</mo><mn>2</mn><mi>π</mi><mi>i</mi></math>.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li>Residuo = coeficiente de <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></mfrac></math> en la serie de Laurent.</li>
+            <li>Polo simple: tapa <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math> y evalúa el resto en <math><msub><mi>z</mi><mn>0</mn></msub></math>.</li>
+            <li><math><mi mathvariant="normal">Res</mi><mo>&#x2061;</mo><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>k</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>z</mi></mrow></msup><mo>,</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mi>k</mi></math>.</li>
+            <li><math><msub><mo largeop="true" movablelimits="false">∮</mo><mi>C</mi></msub><mi>f</mi><mspace width="0.17em"/><mi>d</mi><mi>z</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>i</mi><mo>×</mo></math> (suma de residuos dentro de <math><mi>C</mi></math>).</li>
+        </ul>
+        <p>Con los tres temas de Integración ya puedes hacer el <strong>Test</strong> del módulo.</p>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('integral-cauchy'); window.scrollTo({top: 0, behavior: 'smooth'}); }">← Anterior: Integral de Cauchy</button>
+        <button class="siguiente" onclick="regresarAlasTarjetas()">Ir a los temas y al Test →</button>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+{
+  "name": "complexlab",
+  "version": "3.0.0",
+  "private": true,
+  "description": "ComplexLab - API REST (MVC) de Variable Compleja: contenido, cuentas verificadas por correo y progreso en PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env server.js",
+    "clave": "node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"",
+    "verificar-examenes": "node pruebas/verificar-examenes.js",
+    "construir-teoria": "python3 herramientas/teoria/construir.py"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "pg": "^8.16.3"
+  }
+}

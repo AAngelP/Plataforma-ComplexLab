@@ -1,0 +1,284 @@
+/* =========================================================
+   matematicas.css
+   Diseño común de las ecuaciones de teorías y exámenes.
+
+   Todas las reglas están acotadas a los contenedores de esas
+   vistas (.contenedor-explicacion, .contenedor-examen-complejo
+   y .modal-examen), así que no cambian nada del cliente fuera
+   de ellas. El servidor añade esta hoja dentro del HTML de la
+   vista, por lo que desaparece al cambiar de sección.
+   ========================================================= */
+
+/* ---------------- Fuente matemática ---------------- */
+
+:is(.contenedor-explicacion, .contenedor-examen-complejo, .modal-examen) {
+    --mat-fuente: "STIX Two Math", "Cambria Math", "Latin Modern Math",
+                  "STIXGeneral", "Times New Roman", math, serif;
+    --mat-fuente-texto: "STIX Two Text", "Cambria", "Times New Roman", serif;
+    --mat-acento: #3498db;
+}
+
+/* =========================================================
+   TEORÍAS (MathML)
+   ========================================================= */
+
+.contenedor-explicacion math {
+    font-family: var(--mat-fuente);
+    font-size: 1.12em;
+    color: inherit;
+    math-style: normal;
+}
+
+.contenedor-explicacion math[display="block"] {
+    display: block math;
+    margin: 0.35em 0;
+    text-align: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.15em 0;
+}
+
+/* Pasos consecutivos de un mismo desarrollo. */
+.contenedor-explicacion math[display="block"] + math[display="block"] {
+    margin-top: 0.6em;
+}
+
+/* Matemáticas en línea dentro de un párrafo. */
+.contenedor-explicacion :is(p, li, span, strong) > math:not([display="block"]) {
+    font-size: 1.05em;
+    padding: 0 0.1em;
+}
+
+/* Cajas de fórmula: el estilo que antes estaba repetido en línea. */
+.contenedor-explicacion :is(.formula, .formula-gigante) {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 1.2em;
+    overflow-x: auto;
+}
+
+.contenedor-explicacion .formula-gigante {
+    font-size: 1.25em;
+}
+
+.contenedor-explicacion .desarrollo {
+    text-align: center;
+    margin: 10px 0;
+    overflow-x: auto;
+}
+
+/* Variables escritas en HTML (<i>z</i>) dentro del texto. */
+.contenedor-explicacion :is(p, li, .acordeon-header, .insignia-requisito, .caja-info) i {
+    font-family: var(--mat-fuente-texto);
+    font-size: 1.08em;
+    letter-spacing: 0.01em;
+    padding-right: 0.05em;
+}
+
+.contenedor-explicacion :is(p, li, .acordeon-header, .insignia-requisito, .caja-info) :is(sup, sub) {
+    font-size: 0.72em;
+    line-height: 0;
+}
+
+/* Conjuntos ℂ, ℝ, ℤ escritos en texto. */
+.contenedor-explicacion .mat-conjunto {
+    font-family: var(--mat-fuente);
+    font-size: 1.08em;
+    font-style: normal;
+}
+
+/* Raíz con barra: √<span class="mat-vinculo">x² + y²</span> */
+.contenedor-explicacion .mat-vinculo {
+    text-decoration: overline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0;
+    padding-left: 0.1em;
+}
+
+/* Fórmula centrada sin caja (dentro de listas). */
+.contenedor-explicacion .mat-centrada {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 1.15em;
+    overflow-x: auto;
+}
+
+/* Notas pequeñas sobre una fórmula. */
+.contenedor-explicacion .mat-nota {
+    font-size: 0.9em;
+    opacity: 0.75;
+    margin-bottom: 5px;
+}
+
+.contenedor-explicacion .mat-nota-final {
+    margin-top: 10px;
+}
+
+/* =========================================================
+   EXÁMENES (HTML generado por formato-matematico.js)
+   ========================================================= */
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    font-family: var(--mat-fuente);
+    font-style: normal;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+/* Las opciones de respuesta se alinean a la izquierda. */
+.contenedor-examen-complejo .opcion-respuesta .mat {
+    justify-content: flex-start;
+    font-size: 1.08rem;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-texto {
+    line-height: 1.55;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-texto :is(.mat-var, .mat-num, .mat-op, .mat-recta, .mat-fn, .mat-script, .mat-prima) {
+    font-family: var(--mat-fuente-texto);
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-var {
+    font-style: italic;
+    padding-right: 0.09em;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) :is(.mat-recta, .mat-fn, .mat-num) {
+    font-style: normal;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-fn {
+    padding: 0 0.08em;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-op {
+    margin: 0 0.28em;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-op.mat-unario {
+    margin: 0 0.04em 0 0;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-prima {
+    padding: 0 0.04em;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-hueco {
+    display: inline-block;
+    width: 1.4em;
+}
+
+/* Exponentes y subíndices. */
+:is(.contenedor-examen-complejo, .modal-examen) .mat-script {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-script :is(sup, sub) {
+    font-size: 0.68em;
+    line-height: 1;
+    position: relative;
+    vertical-align: baseline;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-script sup {
+    top: -0.75em;
+    margin-left: 0.06em;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-script sub {
+    top: 0.3em;
+    margin-left: 0.03em;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-script :is(sup, sub) .mat-op {
+    margin: 0 0.12em;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-script :is(sup, sub) .mat-op.mat-unario {
+    margin: 0;
+}
+
+/* Fracción apilada. */
+:is(.contenedor-examen-complejo, .modal-examen) .mat-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    vertical-align: middle;
+    margin: 0 0.2em;
+    text-align: center;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) :is(.mat-num-frac, .mat-den-frac) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.25em;
+    font-size: 0.92em;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-num-frac {
+    border-bottom: 1.5px solid currentColor;
+    padding-bottom: 0.12em;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-den-frac {
+    padding-top: 0.12em;
+}
+
+/* Paréntesis que encierran una fracción. */
+:is(.contenedor-examen-complejo, .modal-examen) .mat-delim-grande {
+    font-size: 1.6em;
+    font-weight: 300;
+    line-height: 1;
+    transform: translateY(-0.04em);
+}
+
+/* Integrales y sumas. */
+:is(.contenedor-examen-complejo, .modal-examen) .mat-grande {
+    font-size: 1.45em;
+    line-height: 1;
+    margin-right: 0.05em;
+}
+
+/* Límite con la condición debajo. */
+:is(.contenedor-examen-complejo, .modal-examen) .mat-lim {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin-right: 0.25em;
+    line-height: 1.1;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-lim-debajo {
+    font-size: 0.65em;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .mat-lim-debajo .mat-op {
+    margin: 0 0.15em;
+}
+
+/* Caja de la expresión principal de cada pregunta. */
+:is(.contenedor-examen-complejo, .modal-examen) .expresion-matematica {
+    font-family: var(--mat-fuente);
+    line-height: 1.4;
+}
+
+:is(.contenedor-examen-complejo, .modal-examen) .expresion-matematica .mat {
+    font-size: 1.05em;
+}
+
+/* Las respuestas del resumen se leen en línea con la etiqueta. */
+.modal-examen :is(.respuesta-correcta, .respuesta-usuario) .mat {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-left: 0.3em;
+}

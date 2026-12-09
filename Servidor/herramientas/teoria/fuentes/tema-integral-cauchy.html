@@ -1,0 +1,292 @@
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Integración Compleja · Tema 2 de 3</span><span>Lectura: 25 min</span></div>
+        <h2>Teorema y fórmula integral de Cauchy</h2>
+        <p class="leccion-entrada">Dos resultados que convierten integrales difíciles en cuentas de una línea. La pregunta clave siempre será la misma: ¿el punto problemático está dentro o fuera del contorno?</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Decidir si un punto está dentro o fuera de un contorno.</li>
+                <li>Saber cuándo una integral cerrada vale 0 (Cauchy-Goursat).</li>
+                <li>Usar la fórmula integral de Cauchy y su versión para derivadas.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Integración, tema 1: contornos y la integral clave.</li>
+                <li>Derivar polinomios: $(z^3)' = 3z^2$.</li>
+                <li>Saber qué es una función analítica (Derivación, tema 1).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('ic-1').scrollIntoView({behavior:'smooth'})">¿Dentro o fuera?</button></li>
+            <li><button onclick="document.getElementById('ic-2').scrollIntoView({behavior:'smooth'})">Cauchy-Goursat</button></li>
+            <li><button onclick="document.getElementById('ic-3').scrollIntoView({behavior:'smooth'})">Fórmula integral</button></li>
+            <li><button onclick="document.getElementById('ic-4').scrollIntoView({behavior:'smooth'})">Fórmula para derivadas</button></li>
+            <li><button onclick="document.getElementById('ic-5').scrollIntoView({behavior:'smooth'})">¿Cuál uso?</button></li>
+            <li><button onclick="document.getElementById('ic-6').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="ic-1">
+        <h3><span class="num">1</span> Singularidades: ¿dentro o fuera?</h3>
+
+        <p>Una <strong>singularidad</strong> es un punto donde la función deja de estar definida o de ser derivable. En los cocientes, son los valores de $z$ que <strong>hacen cero el denominador</strong>.</p>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Encontrar la singularidad</span>
+            <ul>
+                <li>$\frac{e^z}{z - 5}$: el denominador se anula en $z = 5$.</li>
+                <li>$\frac{2z - 4}{z + 1}$: se anula en $z = -1$. <strong>Ojo:</strong> $z + 1 = z - (-1)$, así que el punto es $-1$, no $1$.</li>
+                <li>$\frac{z^3}{(z - 2)^2}$: se anula en $z = 2$.</li>
+            </ul>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Prueba de dentro o fuera</span>
+            $$z_0 \text{ está dentro de } |z - c| = R \iff |z_0 - c| < R$$
+            <p>Es decir: la distancia del punto al centro es menor que el radio.</p>
+        </div>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Contorno</th><th>Punto</th><th>Distancia al centro</th><th>¿Dentro?</th></tr></thead>
+                <tbody>
+                    <tr><td>$|z| = 3$</td><td>$2$</td><td>$|2| = 2 < 3$</td><td>$\ok{\text{Sí}}$</td></tr>
+                    <tr><td>$|z| = 3$</td><td>$-1$</td><td>$|-1| = 1 < 3$</td><td>$\ok{\text{Sí}}$</td></tr>
+                    <tr><td>$|z| = 2$</td><td>$5$</td><td>$|5| = 5 > 2$</td><td>$\mal{\text{No}}$</td></tr>
+                    <tr><td>$|z| = 3$</td><td>$2 + 2i$</td><td>$\sqrt{8} \approx 2.83 < 3$</td><td>$\ok{\text{Sí}}$</td></tr>
+                    <tr><td>$|z - 1| = 1$</td><td>$3$</td><td>$|3 - 1| = 2 > 1$</td><td>$\mal{\text{No}}$</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <figure>
+            <svg viewBox="0 0 320 220" role="img" aria-label="Círculo de radio 3: los puntos 2 y -1 están dentro y el punto 5 está fuera">
+                <line class="eje" x1="10" y1="110" x2="310" y2="110"/>
+                <line class="eje" x1="120" y1="215" x2="120" y2="5"/>
+                <circle class="circulo" cx="120" cy="110" r="90"/>
+                <circle class="punto-verde" cx="180" cy="110" r="6"/>
+                <circle class="punto-verde" cx="90" cy="110" r="6"/>
+                <circle class="punto-rojo" cx="270" cy="110" r="6"/>
+                <text x="174" y="132" class="mat">2</text>
+                <text x="78" y="132" class="mat">−1</text>
+                <text x="264" y="132" class="mat">5</text>
+                <text x="186" y="40" class="suave">|z| = 3</text>
+                <text x="250" y="96" class="suave">fuera</text>
+            </svg>
+            <figcaption>Con $|z| = 3$: $2$ y $-1$ están dentro; $5$ está fuera.</figcaption>
+        </figure>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="ic-2">
+        <h3><span class="num">2</span> Teorema de Cauchy-Goursat</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Teorema de Cauchy-Goursat</span>
+            <p>Si $f$ es analítica <strong>en todo el contorno cerrado $C$ y en todo su interior</strong>, entonces</p>
+            $$\oint_C f(z)\,dz = \ok{0}$$
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">En palabras</span>
+            <p>Si dentro del contorno no hay ningún punto problemático, la integral cerrada vale cero, sin hacer ninguna cuenta. Lo único que tienes que comprobar es que todas las singularidades queden <strong>fuera</strong>.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Evalúa $\oint_C \frac{e^z}{z - 5}\,dz$ sobre $C: |z| = 2$ (antihorario).</p>
+            <ol class="pasos">
+                <li>Singularidad: $z = 5$.</li>
+                <li>¿Dentro? $|5| = 5 > 2$: está <strong>fuera</strong>.</li>
+                <li>$e^z$ es analítica en todo el plano, así que $f$ es analítica dentro y sobre $C$.</li>
+            </ol>
+            <div class="resultado">$\oint_C \frac{e^z}{z - 5}\,dz = 0$</div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="ic-3">
+        <h3><span class="num">3</span> La fórmula integral de Cauchy</h3>
+
+        <p>¿Y si la singularidad sí está dentro? Si el integrando tiene la forma «función analítica entre $(z - z_0)$», la integral se reduce a evaluar la función en $z_0$:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Fórmula integral de Cauchy</span>
+            $$\oint_C \frac{\hl{f(z)}}{z - z_0}\,dz = 2\pi i \cdot \hl{f(z_0)}$$
+            <p>Requisitos: $f$ analítica dentro y sobre $C$, y $z_0$ dentro de $C$.</p>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Mira el denominador $(z - z_0)$ y lee $z_0$ con cuidado ($z + 1$ significa $z_0 = -1$).</li>
+                <li>Comprueba que $z_0$ está dentro de $C$.</li>
+                <li>El numerador es $f(z)$. Calcula $f(z_0)$.</li>
+                <li>Multiplica por $2\pi i$.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1 (tipo examen)</span>
+            <p class="enunciado">Evalúa $\oint_C \frac{2z - 4}{z + 1}\,dz$ sobre $C: |z| = 3$.</p>
+            <ol class="pasos">
+                <li>$z + 1 = z - (-1)$, así que $z_0 = -1$.</li>
+                <li>$|-1| = 1 < 3$: dentro ✓.</li>
+                <li>$f(z) = 2z - 4$, $f(-1) = -2 - 4 = -6$.</li>
+                <li>$2\pi i \cdot (-6) = -12\pi i$.</li>
+            </ol>
+            <div class="resultado">$-12\pi i$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2</span>
+            <p class="enunciado">Evalúa $\oint_C \frac{-3z + 1}{z - 2}\,dz$ sobre $C: |z| = 3$.</p>
+            <ol class="pasos">
+                <li>$z_0 = 2$, dentro ($2 < 3$).</li>
+                <li>$f(2) = -6 + 1 = -5$.</li>
+            </ol>
+            <div class="resultado">$2\pi i(-5) = -10\pi i$</div>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">Conexión con el tema anterior</span>
+            <p>Si $f(z) = k$ es una constante, la fórmula da $2\pi i\,k$: es exactamente la integral clave del tema 1.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="ic-4">
+        <h3><span class="num">4</span> Fórmula de Cauchy para derivadas</h3>
+
+        <p>Si el factor $(z - z_0)$ aparece elevado a una potencia, se usa una derivada de $f$:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Fórmula general</span>
+            $$\oint_C \frac{f(z)}{(z - z_0)^{n+1}}\,dz = \frac{2\pi i}{n!}\, f^{(n)}(z_0)$$
+            <p>El caso que más vas a usar, con el denominador <strong>al cuadrado</strong> ($n = 1$):</p>
+            $$\oint_C \frac{f(z)}{(z - z_0)^2}\,dz = 2\pi i \cdot \hl{f'(z_0)}$$
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo (denominador al cuadrado)</span>
+            <ol>
+                <li>Lee $z_0$ y comprueba que está dentro.</li>
+                <li>Deriva el numerador: $f'(z)$.</li>
+                <li>Evalúa $f'(z_0)$ y multiplica por $2\pi i$.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1 (tipo examen)</span>
+            <p class="enunciado">Evalúa $\oint_C \frac{z^3}{(z - 2)^2}\,dz$ sobre $C: |z| = 3$.</p>
+            <ol class="pasos">
+                <li>$z_0 = 2$, dentro.</li>
+                <li>$f(z) = z^3 \Rightarrow f'(z) = 3z^2$.</li>
+                <li>$f'(2) = 3 \cdot 4 = 12$.</li>
+            </ol>
+            <div class="resultado">$2\pi i \cdot 12 = 24\pi i$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: punto negativo</span>
+            <p class="enunciado">Evalúa $\oint_C \frac{z^4}{(z + 1)^2}\,dz$ sobre $C: |z| = 3$.</p>
+            <ol class="pasos">
+                <li>$z_0 = -1$, dentro.</li>
+                <li>$f'(z) = 4z^3$, $f'(-1) = 4(-1) = -4$.</li>
+            </ol>
+            <div class="resultado">$2\pi i \cdot (-4) = -8\pi i$</div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="ic-5">
+        <h3><span class="num">5</span> ¿Qué fórmula uso? Guía de decisión</h3>
+
+        <div class="receta">
+            <span class="etiqueta">Sigue estas preguntas en orden</span>
+            <ol>
+                <li><strong>¿Dónde se anula el denominador?</strong> Ese es $z_0$.</li>
+                <li><strong>¿$z_0$ está dentro del contorno?</strong>
+                    <ul>
+                        <li>No → la integral vale $0$ (Cauchy-Goursat).</li>
+                        <li>Sí → sigue a la pregunta 3.</li>
+                    </ul>
+                </li>
+                <li><strong>¿Qué potencia tiene $(z - z_0)$?</strong>
+                    <ul>
+                        <li>Potencia 1 → $2\pi i \cdot f(z_0)$.</li>
+                        <li>Potencia 2 → $2\pi i \cdot f'(z_0)$.</li>
+                        <li>Potencia $n + 1$ → $\frac{2\pi i}{n!} f^{(n)}(z_0)$.</li>
+                    </ul>
+                </li>
+                <li><strong>¿Hay más de una singularidad dentro?</strong> → usa el Teorema del Residuo (tema 3).</li>
+            </ol>
+        </div>
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <ul>
+                <li><em>«Evalúa la integral cerrada sobre $C: |z| = 1$: <code>∮_C [ e^z / (z - 4) ] dz</code>»</em> → el 4 está fuera: $\ok{0}$.</li>
+                <li><em>«Aplica la Fórmula Integral de Cauchy sobre $|z| = 3$: <code>∮_C [ (2z + 1) / (z - 2) ] dz</code>»</em> → $f(2) = 5$: $\ok{10\pi i}$.</li>
+                <li><em>«Evalúa la integral sobre $|z| = 3$ utilizando derivadas de orden superior: <code>∮_C [ z^2 / (z + 1)² ] dz</code>»</em> → $f' = 2z$, $f'(-1) = -2$: $\ok{-4\pi i}$.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="ic-6">
+        <h3><span class="num">6</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) $\oint \frac{e^z}{z - 6}\,dz$ sobre $|z| = 3$ <span class="ver">Ver solución</span></summary>
+            <div><p>$6$ está fuera ($6 > 3$). Por Cauchy-Goursat: $0$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) $\oint \frac{3z - 1}{z + 2}\,dz$ sobre $|z| = 3$ <span class="ver">Ver solución</span></summary>
+            <div><p>$z_0 = -2$, dentro. $f(-2) = -7$. Resultado: $-14\pi i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) $\oint \frac{z^2}{(z - 1)^2}\,dz$ sobre $|z| = 3$ <span class="ver">Ver solución</span></summary>
+            <div><p>$f' = 2z$, $f'(1) = 2$. Resultado: $4\pi i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) $\oint \frac{z^3}{(z + 1)^2}\,dz$ sobre $|z| = 3$ <span class="ver">Ver solución</span></summary>
+            <div><p>$f' = 3z^2$, $f'(-1) = 3$. Resultado: $6\pi i$.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li>$z_0$ está dentro de $|z - c| = R$ si $|z_0 - c| < R$.</li>
+            <li>Sin singularidades dentro: $\oint f\,dz = 0$ (Cauchy-Goursat).</li>
+            <li>$\oint \frac{f(z)}{z - z_0}dz = 2\pi i\,f(z_0)$.</li>
+            <li>$\oint \frac{f(z)}{(z - z_0)^2}dz = 2\pi i\,f'(z_0)$.</li>
+        </ul>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('bases-integracion'); window.scrollTo({top: 0, behavior: 'smooth'}); }">← Anterior: Bases de integración</button>
+        <button class="siguiente" onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('teorema-residuo'); window.scrollTo({top: 0, behavior: 'smooth'}); }">Siguiente: Teorema del residuo →</button>
+    </div>
+</div>

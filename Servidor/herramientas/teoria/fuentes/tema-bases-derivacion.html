@@ -1,0 +1,237 @@
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Derivación Compleja · Tema 1 de 3</span><span>Lectura: 20 min</span></div>
+        <h2>Bases de la derivación compleja</h2>
+        <p class="leccion-entrada">Derivar en los complejos se parece mucho a derivar en cálculo: las reglas son las mismas. La diferencia está en una condición más exigente, que hace que algunas funciones de apariencia sencilla no tengan derivada.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Evaluar una función compleja en un punto.</li>
+                <li>Derivar polinomios en $z$ y evaluar $f'(z_0)$ en un complejo.</li>
+                <li>Explicar por qué $\bar{z}$ no es derivable y $|z|^2$ solo lo es en $0$.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Álgebra compleja: sumar y multiplicar $a + bi$.</li>
+                <li>Derivadas de cálculo: $(x^n)' = nx^{n-1}$.</li>
+                <li>Idea de límite: «a qué valor se acerca».</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('bd-1').scrollIntoView({behavior:'smooth'})">Funciones complejas</button></li>
+            <li><button onclick="document.getElementById('bd-2').scrollIntoView({behavior:'smooth'})">La derivada</button></li>
+            <li><button onclick="document.getElementById('bd-3').scrollIntoView({behavior:'smooth'})">Reglas de derivación</button></li>
+            <li><button onclick="document.getElementById('bd-4').scrollIntoView({behavior:'smooth'})">Calcular f'(z₀)</button></li>
+            <li><button onclick="document.getElementById('bd-5').scrollIntoView({behavior:'smooth'})">Funciones no derivables</button></li>
+            <li><button onclick="document.getElementById('bd-6').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="bd-1">
+        <h3><span class="num">1</span> ¿Qué es una función compleja?</h3>
+
+        <p>Una función compleja $f(z)$ recibe un número complejo $z$ y devuelve otro número complejo. Se evalúa igual que cualquier función: <strong>sustituyes $z$ y operas</strong> con las reglas del álgebra compleja.</p>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Si $f(z) = z^2 + 3$, calcula $f(1 + 2i)$.</p>
+            <ol class="pasos">
+                <li>$(1 + 2i)^2 = 1 + 4i + 4i^2 = 1 + 4i - 4 = -3 + 4i$.</li>
+                <li>Súmale 3: $-3 + 4i + 3 = 4i$.</li>
+            </ol>
+            <div class="resultado">$f(1 + 2i) = 4i$</div>
+        </div>
+
+        <p>Como $z = x + iy$, cualquier función se puede separar en su parte real y su parte imaginaria, que dependen de $x$ y $y$: $f(z) = u(x, y) + i\,v(x, y)$. Esto lo usarás mucho en el tema 3.</p>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="bd-2">
+        <h3><span class="num">2</span> La derivada y por qué es más exigente</h3>
+
+        <p>La definición es exactamente la del cálculo, cambiando $x$ por $z$:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Definición de derivada</span>
+            $$f'(z_0) = \lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z}$$
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">La diferencia clave</span>
+            <p>En la recta real, $\Delta x$ solo puede acercarse a 0 por la izquierda o por la derecha. En el plano complejo, $\Delta z$ puede acercarse a 0 <strong>desde cualquier dirección</strong>: por el eje real, por el eje imaginario, en diagonal, en espiral…</p>
+            <p>Para que la derivada exista, el límite tiene que dar <strong>el mismo valor por todas las trayectorias</strong>. Si dos caminos dan valores distintos, la derivada no existe.</p>
+        </div>
+
+        <figure>
+            <svg viewBox="0 0 260 200" role="img" aria-label="Distintas trayectorias acercándose al punto z cero">
+                <circle class="punto-azul" cx="130" cy="100" r="6"/>
+                <text x="138" y="118" class="mat">z₀</text>
+                <line class="vec-verde" x1="30" y1="100" x2="118" y2="100"/>
+                <line class="vec-ambar" x1="130" y1="15" x2="130" y2="88"/>
+                <line class="vec-rojo" x1="220" y1="20" x2="140" y2="91"/>
+                <path class="vec-azul" d="M 215 175 Q 150 180 138 110"/>
+                <text x="20" y="90" class="suave">por el eje real</text>
+                <text x="138" y="25" class="suave">por el eje imaginario</text>
+                <text x="168" y="160" class="suave">curva</text>
+            </svg>
+            <figcaption>Todas las trayectorias deben dar el mismo límite.</figcaption>
+        </figure>
+
+        <p>Cuando $f$ tiene derivada en todos los puntos de una región, se dice que es <strong>analítica</strong> (u holomorfa) en esa región. Los polinomios, $e^z$, $\sen z$ y $\cos z$ son analíticos en todo $\mathbb{C}$.</p>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="bd-3">
+        <h3><span class="num">3</span> Las reglas de derivación</h3>
+
+        <p>La buena noticia: para las funciones que sí son derivables, <strong>todas las reglas del cálculo funcionan igual</strong>.</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th class="izq">Regla</th><th>Fórmula</th><th>Ejemplo</th></tr></thead>
+                <tbody>
+                    <tr><td class="izq">Constante</td><td>$(c)' = 0$</td><td>$(5 - 2i)' = 0$</td></tr>
+                    <tr><td class="izq">Potencia</td><td>$(z^n)' = n z^{n-1}$</td><td>$(z^4)' = 4z^3$</td></tr>
+                    <tr><td class="izq">Constante por función</td><td>$(c\,f)' = c\,f'$</td><td>$(3iz^2)' = 6iz$</td></tr>
+                    <tr><td class="izq">Suma</td><td>$(f + g)' = f' + g'$</td><td>$(z^2 + z)' = 2z + 1$</td></tr>
+                    <tr><td class="izq">Producto</td><td>$(fg)' = f'g + fg'$</td><td>$(z\,e^z)' = e^z + z\,e^z$</td></tr>
+                    <tr><td class="izq">Cociente</td><td>$\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$</td><td>$\left(\frac{1}{z}\right)' = -\frac{1}{z^2}$</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Deriva $f(z) = 3z^2 - 4z + 5$.</p>
+            <ol class="pasos">
+                <li>$3z^2 \to 3 \cdot 2z = 6z$.</li>
+                <li>$-4z \to -4$.</li>
+                <li>$5 \to 0$ (la constante desaparece).</li>
+            </ol>
+            <div class="resultado">$f'(z) = 6z - 4$</div>
+        </div>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="bd-4">
+        <h3><span class="num">4</span> Calcular $f'(z_0)$ en un punto complejo</h3>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Deriva $f(z)$ con las reglas, dejando $z$ como letra.</li>
+                <li>Sustituye $z$ por el número $z_0 = x_0 + iy_0$.</li>
+                <li>Opera y agrupa la parte real y la imaginaria.</li>
+            </ol>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Atajo para el polinomio del examen</span>
+            $$f(z) = az^2 + bz + c \quad\Rightarrow\quad f'(z) = 2az + b$$
+            $$f'(x_0 + iy_0) = (\hl{2a\,x_0 + b}) + (\ok{2a\,y_0})\,i$$
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Calcula $f'(z_0)$ para $z_0 = -1 + 2i$, si $f(z) = -3z^2 + 4z - 2$.</p>
+            <ol class="pasos">
+                <li>Deriva: $f'(z) = -6z + 4$.</li>
+                <li>Sustituye: $f'(-1 + 2i) = -6(-1 + 2i) + 4$.</li>
+                <li>Opera: $6 - 12i + 4 = 10 - 12i$.</li>
+            </ol>
+            <div class="resultado">$f'(-1 + 2i) = 10 - 12i$</div>
+            <p>Con el atajo: real $2(-3)(-1) + 4 = 10$; imaginaria $2(-3)(2) = -12$ ✓.</p>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="bd-5">
+        <h3><span class="num">5</span> Funciones que no son derivables</h3>
+
+        <p>La exigencia de «mismo límite por todos los caminos» deja fuera a funciones que parecen muy sencillas. Los dos casos que debes conocer:</p>
+
+        <h5>a) El conjugado $f(z) = \bar{z}$ no es derivable en ningún punto</h5>
+        <p>Recuerda que si $z = x + iy$, su conjugado es $\bar{z} = x - iy$. El cociente de la definición queda $\frac{\overline{\Delta z}}{\Delta z}$. Probemos dos caminos:</p>
+        <ul>
+            <li><strong>Por el eje real</strong> ($\Delta z = \Delta x$, real): $\overline{\Delta x} = \Delta x$, el cociente vale $\frac{\Delta x}{\Delta x} = \ok{1}$.</li>
+            <li><strong>Por el eje imaginario</strong> ($\Delta z = i\Delta y$): $\overline{i\Delta y} = -i\Delta y$, el cociente vale $\frac{-i\Delta y}{i\Delta y} = \mal{-1}$.</li>
+        </ul>
+        <p>Dos caminos, dos valores distintos: <strong>el límite no existe</strong>, y esto pasa en cualquier punto $z_0$.</p>
+
+        <h5>b) $f(z) = |z|^2$ solo es derivable en $z_0 = 0$</h5>
+        <p>Como $|z|^2 = z\,\bar{z}$, el cociente de la definición resulta:</p>
+        $$\frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} = \bar{z}_0 + \overline{\Delta z} + z_0\,\hl{\frac{\overline{\Delta z}}{\Delta z}}$$
+        <p>El término resaltado vale $1$ o $-1$ según el camino (lo acabamos de ver). La única forma de que no estorbe es que lo multiplique $z_0 = 0$. Por eso $|z|^2$ es derivable <strong>únicamente en $z_0 = 0$</strong>, y ahí $f'(0) = 0$.</p>
+        <p>En el tema 3 verás una forma más rápida de comprobarlo con las ecuaciones de Cauchy-Riemann.</p>
+
+        <div class="idea">
+            <span class="etiqueta">Regla práctica para reconocerlas</span>
+            <p>Si la fórmula de $f$ contiene $\bar{z}$, $|z|$, $\Re(z)$ o $\Im(z)$ sueltos, sospecha que no es derivable. Los polinomios en $z$, $e^z$, $\sen z$, $\cos z$ y los cocientes de polinomios (donde el denominador no es 0) sí lo son.</p>
+        </div>
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <p>Además del cálculo de $f'(z_0)$, hay preguntas de concepto. Sus respuestas correctas son:</p>
+            <ul>
+                <li>La función que <strong>no es derivable en ningún punto</strong> de $\mathbb{C}$ es $f(z) = \bar{z}$. Las otras opciones ($z^3 - 4iz + 1$, $e^{2z} + \cos z$, un cociente de polinomios) sí son derivables.</li>
+                <li>$f(z) = |z|^2$ es derivable <strong>únicamente en $z_0 = 0$</strong>, con $f'(0) = 0$.</li>
+                <li>Para que exista $f'(z_0)$, el límite debe ser <strong>idéntico por cualquier trayectoria</strong> de acercamiento.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="bd-6">
+        <h3><span class="num">6</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) $f(z) = 2z^2 - 3z + 1$. Calcula $f'(1 + i)$. <span class="ver">Ver solución</span></summary>
+            <div><p>$f'(z) = 4z - 3$. $f'(1 + i) = 4 + 4i - 3 = 1 + 4i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) $f(z) = -2z^2 + 5z$. Calcula $f'(2 - i)$. <span class="ver">Ver solución</span></summary>
+            <div><p>$f'(z) = -4z + 5$. $f'(2 - i) = -8 + 4i + 5 = -3 + 4i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) $f(z) = 4z^2 + 3z - 6$. Calcula $f'(-2 - 2i)$. <span class="ver">Ver solución</span></summary>
+            <div><p>$f'(z) = 8z + 3$. $f'(-2 - 2i) = -16 - 16i + 3 = -13 - 16i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) ¿Es derivable $f(z) = z + \bar{z}$? <span class="ver">Ver solución</span></summary>
+            <div><p>$z + \bar{z} = 2x$ (contiene $\bar{z}$). Por el eje real el cociente vale $\frac{2\Delta x}{\Delta x} = 2$; por el eje imaginario, $\frac{0}{i\Delta y} = 0$. Dan distinto: no es derivable en ningún punto.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li>$f'(z_0)$ existe solo si el límite es igual por todos los caminos.</li>
+            <li>Para funciones derivables, las reglas del cálculo funcionan igual: $(z^n)' = nz^{n-1}$.</li>
+            <li>Para $f'(z_0)$: deriva primero, sustituye después.</li>
+            <li>$\bar{z}$ no es derivable nunca; $|z|^2$ solo en $0$.</li>
+        </ul>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+        <button class="siguiente" onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('derivacion-nivel-medio'); window.scrollTo({top: 0, behavior: 'smooth'}); }">Siguiente: Derivación nivel medio →</button>
+    </div>
+</div>

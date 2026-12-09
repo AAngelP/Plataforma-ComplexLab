@@ -1,0 +1,290 @@
+<!-- Archivo generado por herramientas/teoria/construir.py a partir de herramientas/teoria/fuentes/tema-suma.html. Edita la fuente y vuelve a construir. -->
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Álgebra Compleja · Tema 1 de 3</span><span>Lectura: 15 min</span></div>
+        <h2>Números complejos y su suma</h2>
+        <p class="leccion-entrada">Empezamos desde cero: qué es la unidad imaginaria <math><mi>i</mi></math>, cómo se escribe un número complejo, cómo se dibuja y cómo se suman dos de ellos.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Reconocer la parte real y la parte imaginaria de cualquier número complejo.</li>
+                <li>Ubicar un número complejo en el plano.</li>
+                <li>Sumar y restar números complejos sin equivocarte con los signos.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Sumar y restar números con signo: <math><mo form="prefix">−</mo><mn>5</mn><mo>+</mo><mn>3</mn><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>.</li>
+                <li>Ubicar puntos <math><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></math> en un plano cartesiano.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('suma-1').scrollIntoView({behavior:'smooth'})">La unidad imaginaria</button></li>
+            <li><button onclick="document.getElementById('suma-2').scrollIntoView({behavior:'smooth'})">Forma a + bi</button></li>
+            <li><button onclick="document.getElementById('suma-3').scrollIntoView({behavior:'smooth'})">El plano complejo</button></li>
+            <li><button onclick="document.getElementById('suma-4').scrollIntoView({behavior:'smooth'})">Sumar y restar</button></li>
+            <li><button onclick="document.getElementById('suma-5').scrollIntoView({behavior:'smooth'})">Escribir el resultado</button></li>
+            <li><button onclick="document.getElementById('suma-6').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="suma-1">
+        <h3><span class="num">1</span> La unidad imaginaria <math><mi>i</mi></math></h3>
+
+        <p>Ningún número real elevado al cuadrado da un resultado negativo: <math><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>9</mn></math> y también <math><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>9</mn></math>. Por eso una ecuación tan sencilla como <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math> no tiene solución con los números que conoces.</p>
+
+        <p>Para resolverla, los matemáticos crearon un número nuevo, la <strong>unidad imaginaria</strong>, que se escribe <math><mi>i</mi></math> y cumple una sola regla:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">La regla que lo define</span>
+            <math display="block"><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>No intentes imaginar «qué es» <math><mi>i</mi></math>. Trátalo como una letra más (igual que la <math><mi>x</mi></math> del álgebra) y, cada vez que aparezca <math><msup><mi>i</mi><mn>2</mn></msup></math>, cámbialo por <math><mo form="prefix">−</mo><mn>1</mn></math>. Eso es todo lo que hace falta.</p>
+        </div>
+
+        <p>Con esa regla puedes calcular cualquier potencia de <math><mi>i</mi></math>. Fíjate que se repiten cada cuatro:</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th><math><msup><mi>i</mi><mn>1</mn></msup></math></th><th><math><msup><mi>i</mi><mn>2</mn></msup></math></th><th><math><msup><mi>i</mi><mn>3</mn></msup></math></th><th><math><msup><mi>i</mi><mn>4</mn></msup></math></th><th><math><msup><mi>i</mi><mn>5</mn></msup></math></th><th><math><msup><mi>i</mi><mn>6</mn></msup></math></th></tr></thead>
+                <tbody><tr><td><math><mi>i</mi></math></td><td><math><mo form="prefix">−</mo><mn>1</mn></math></td><td><math><msup><mi>i</mi><mn>2</mn></msup><mo>·</mo><mi>i</mi><mo>=</mo><mo form="prefix">−</mo><mi>i</mi></math></td><td><math><msup><mi>i</mi><mn>2</mn></msup><mo>·</mo><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></math></td><td><math><mi>i</mi></math></td><td><math><mo form="prefix">−</mo><mn>1</mn></math></td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="suma-2">
+        <h3><span class="num">2</span> Forma rectangular: <math><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math></h3>
+
+        <p>Un <strong>número complejo</strong> es un número real más un múltiplo de <math><mi>i</mi></math>. Se suele llamar <math><mi>z</mi></math>:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Forma rectangular (o binómica)</span>
+            <math display="block"><mi>z</mi><mo>=</mo><mrow class="m-hl"><mrow><mi>a</mi></mrow></mrow><mo>+</mo><mrow class="m-ok"><mrow><mi>b</mi></mrow></mrow><mspace width="0.17em"/><mi>i</mi></math>
+            <p><math><mrow class="m-hl"><mrow><mi>a</mi></mrow></mrow></math> es la <strong>parte real</strong>, se escribe <math><mi mathvariant="normal">Re</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math>. <math><mrow class="m-ok"><mrow><mi>b</mi></mrow></mrow></math> es la <strong>parte imaginaria</strong>, se escribe <math><mi mathvariant="normal">Im</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math>. Las dos son números reales normales.</p>
+        </div>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Número</th><th>Parte real <math><mi>a</mi></math></th><th>Parte imaginaria <math><mi>b</mi></math></th><th class="izq">Comentario</th></tr></thead>
+                <tbody>
+                    <tr><td><math><mn>3</mn><mo>+</mo><mn>4</mn><mi>i</mi></math></td><td><math><mn>3</mn></math></td><td><math><mn>4</mn></math></td><td class="izq">El caso típico.</td></tr>
+                    <tr><td><math><mn>2</mn><mo>−</mo><mn>5</mn><mi>i</mi></math></td><td><math><mn>2</mn></math></td><td><math><mo form="prefix">−</mo><mn>5</mn></math></td><td class="izq">El signo menos pertenece a <math><mi>b</mi></math>.</td></tr>
+                    <tr><td><math><mo form="prefix">−</mo><mn>7</mn><mi>i</mi></math></td><td><math><mn>0</mn></math></td><td><math><mo form="prefix">−</mo><mn>7</mn></math></td><td class="izq">Si no hay parte real, <math><mi>a</mi><mo>=</mo><mn>0</mn></math>.</td></tr>
+                    <tr><td><math><mn>6</mn></math></td><td><math><mn>6</mn></math></td><td><math><mn>0</mn></math></td><td class="izq">Los números reales también son complejos.</td></tr>
+                    <tr><td><math><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mi>i</mi></math></td><td><math><mo form="prefix">−</mo><mn>1</mn></math></td><td><math><mn>1</mn></math></td><td class="izq"><math><mi>i</mi></math> solo significa <math><mn>1</mn><mo>·</mo><mi>i</mi></math>.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="suma-3">
+        <h3><span class="num">3</span> El plano complejo</h3>
+
+        <p>Como un número complejo tiene dos partes, se dibuja como un punto en un plano, llamado <strong>plano complejo</strong> o <strong>plano de Argand</strong>:</p>
+        <ul>
+            <li>El eje horizontal es el <strong>eje real</strong>: ahí se mide <math><mi>a</mi></math>.</li>
+            <li>El eje vertical es el <strong>eje imaginario</strong>: ahí se mide <math><mi>b</mi></math>.</li>
+        </ul>
+        <p>Así, <math><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math> es el punto <math><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></math>. También se dibuja como una flecha (vector) que sale del origen y llega a ese punto.</p>
+
+        <figure>
+            <svg viewBox="0 0 320 250" role="img" aria-label="El número 3 + 2i dibujado como el punto (3, 2)">
+                <g class="rejilla">
+                    <line x1="100" y1="20" x2="100" y2="230"/><line x1="140" y1="20" x2="140" y2="230"/><line x1="180" y1="20" x2="180" y2="230"/><line x1="220" y1="20" x2="220" y2="230"/><line x1="260" y1="20" x2="260" y2="230"/>
+                    <line x1="20" y1="160" x2="300" y2="160"/><line x1="20" y1="120" x2="300" y2="120"/><line x1="20" y1="80" x2="300" y2="80"/><line x1="20" y1="40" x2="300" y2="40"/>
+                </g>
+                <line class="eje" x1="20" y1="200" x2="300" y2="200"/>
+                <line class="eje" x1="60" y1="230" x2="60" y2="15"/>
+                <text x="292" y="218" class="suave">Re</text>
+                <text x="66" y="22" class="suave">Im</text>
+                <line class="guia" x1="180" y1="200" x2="180" y2="120"/>
+                <line class="guia" x1="60" y1="120" x2="180" y2="120"/>
+                <line class="vec-azul" x1="60" y1="200" x2="180" y2="120"/>
+                <circle class="punto-azul" cx="180" cy="120" r="6"/>
+                <text x="190" y="112" class="mat">z = 3 + 2i</text>
+                <text x="175" y="218" class="suave">3</text>
+                <text x="44" y="125" class="suave">2</text>
+            </svg>
+            <figcaption><math><mn>3</mn><mo>+</mo><mn>2</mn><mi>i</mi></math> es el punto que está 3 unidades a la derecha y 2 hacia arriba.</figcaption>
+        </figure>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="suma-4">
+        <h3><span class="num">4</span> Sumar y restar complejos</h3>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>Sumar complejos es como sumar «manzanas con manzanas y peras con peras»: las partes reales se suman entre sí y las partes imaginarias se suman entre sí. Nunca se mezclan.</p>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Suma y resta</span>
+            <math display="block"><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mrow class="m-hl"><mrow><mi>a</mi><mo>+</mo><mi>c</mi></mrow></mrow><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mrow class="m-ok"><mrow><mi>b</mi><mo>+</mo><mi>d</mi></mrow></mrow><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>i</mi></math>
+            <math display="block"><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mrow class="m-hl"><mrow><mi>a</mi><mo>−</mo><mi>c</mi></mrow></mrow><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mrow class="m-ok"><mrow><mi>b</mi><mo>−</mo><mi>d</mi></mrow></mrow><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>i</mi></math>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Escribe las partes reales de los dos números y súmalas.</li>
+                <li>Escribe las partes imaginarias (con su signo) y súmalas.</li>
+                <li>Junta los dos resultados en la forma <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math>.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Calcula <math><mo stretchy="false">(</mo><mn>3</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo stretchy="false">)</mo></math>.</p>
+            <ol class="pasos">
+                <li>Reales: <math><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>5</mn></math>.</li>
+                <li>Imaginarias: <math><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></math> (recuerda que <math><mi>i</mi></math> es <math><mn>1</mn><mi>i</mi></math>).</li>
+                <li>Juntamos los dos resultados.</li>
+            </ol>
+            <div class="resultado"><math><mo stretchy="false">(</mo><mn>3</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><mo>+</mo><mn>5</mn><mi>i</mi></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: con signos negativos</span>
+            <p class="enunciado">Calcula <math><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>6</mn><mo>−</mo><mn>5</mn><mi>i</mi><mo stretchy="false">)</mo></math>.</p>
+            <ol class="pasos">
+                <li>Reales: <math><mo form="prefix">−</mo><mn>3</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>3</mn></math>.</li>
+                <li>Imaginarias: <math><mo form="prefix">−</mo><mn>2</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>7</mn></math>.</li>
+                <li>Juntamos: <math><mn>3</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>7</mn><mo stretchy="false">)</mo><mi>i</mi></math>, que se escribe <math><mn>3</mn><mo>−</mo><mn>7</mn><mi>i</mi></math>.</li>
+            </ol>
+            <div class="resultado"><math><mn>3</mn><mo>−</mo><mn>7</mn><mi>i</mi></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 3: una parte se anula</span>
+            <p class="enunciado">Calcula <math><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>5</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>5</mn><mo>−</mo><mn>7</mn><mi>i</mi><mo stretchy="false">)</mo></math>.</p>
+            <ol class="pasos">
+                <li>Reales: <math><mo form="prefix">−</mo><mn>5</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>0</mn></math>.</li>
+                <li>Imaginarias: <math><mn>2</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>7</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>5</mn></math>.</li>
+                <li>Como la parte real es 0, no se escribe.</li>
+            </ol>
+            <div class="resultado"><math><mo form="prefix">−</mo><mn>5</mn><mi>i</mi></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 4: resta</span>
+            <p class="enunciado">Calcula <math><mo stretchy="false">(</mo><mn>4</mn><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>6</mn><mo>−</mo><mn>3</mn><mi>i</mi><mo stretchy="false">)</mo></math>.</p>
+            <ol class="pasos">
+                <li>El signo menos afecta a <strong>las dos</strong> partes del segundo número: <math><mo stretchy="false">(</mo><mn>4</mn><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>−</mo><mn>6</mn><mo>+</mo><mn>3</mn><mi>i</mi></math>.</li>
+                <li>Reales: <math><mn>4</mn><mo>−</mo><mn>6</mn><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>. Imaginarias: <math><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>2</mn></math>.</li>
+            </ol>
+            <div class="resultado"><math><mo form="prefix">−</mo><mn>2</mn><mo>+</mo><mn>2</mn><mi>i</mi></math></div>
+        </div>
+
+        <h5>¿Qué significa en el dibujo?</h5>
+        <p>Sumar dos complejos es poner una flecha a continuación de la otra (regla del paralelogramo). La suma es la diagonal.</p>
+
+        <figure>
+            <svg viewBox="0 0 320 250" role="img" aria-label="Suma de 3 + i y 1 + 2i: la diagonal llega a 4 + 3i">
+                <line class="eje" x1="20" y1="200" x2="300" y2="200"/>
+                <line class="eje" x1="60" y1="230" x2="60" y2="15"/>
+                <text x="292" y="218" class="suave">Re</text>
+                <text x="66" y="22" class="suave">Im</text>
+                <line class="guia" x1="180" y1="160" x2="220" y2="80"/>
+                <line class="guia" x1="100" y1="120" x2="220" y2="80"/>
+                <line class="vec-azul" x1="60" y1="200" x2="180" y2="160"/>
+                <line class="vec-ambar" x1="60" y1="200" x2="100" y2="120"/>
+                <line class="vec-verde" x1="60" y1="200" x2="220" y2="80"/>
+                <circle class="punto-azul" cx="180" cy="160" r="5"/>
+                <circle class="punto-ambar" cx="100" cy="120" r="5"/>
+                <circle class="punto-verde" cx="220" cy="80" r="6"/>
+                <text x="188" y="172" class="mat">3 + i</text>
+                <text x="70" y="110" class="mat">1 + 2i</text>
+                <text x="228" y="74" class="mat">4 + 3i</text>
+            </svg>
+            <figcaption><math><mo stretchy="false">(</mo><mn>3</mn><mo>+</mo><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>3</mn><mi>i</mi></math>: la flecha verde es la suma.</figcaption>
+        </figure>
+
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="suma-5">
+        <h3><span class="num">5</span> Cómo se escribe el resultado</h3>
+
+        <p>Las respuestas del examen siguen estas convenciones, así que conviene reconocerlas:</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Lo que calculas</th><th>Cómo se escribe</th><th class="izq">Regla</th></tr></thead>
+                <tbody>
+                    <tr><td><math><mn>3</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>7</mn><mo stretchy="false">)</mo><mi>i</mi></math></td><td><math><mn>3</mn><mo>−</mo><mn>7</mn><mi>i</mi></math></td><td class="izq">El signo de <math><mi>b</mi></math> sustituye al «+».</td></tr>
+                    <tr><td><math><mn>0</mn><mo>+</mo><mn>4</mn><mi>i</mi></math></td><td><math><mn>4</mn><mi>i</mi></math></td><td class="izq">Parte real 0: no se escribe.</td></tr>
+                    <tr><td><math><mn>5</mn><mo>+</mo><mn>0</mn><mi>i</mi></math></td><td><math><mn>5</mn></math></td><td class="izq">Parte imaginaria 0: no se escribe.</td></tr>
+                    <tr><td><math><mn>2</mn><mo>+</mo><mn>1</mn><mi>i</mi></math></td><td><math><mn>2</mn><mo>+</mo><mi>i</mi></math></td><td class="izq">El 1 delante de <math><mi>i</mi></math> no se escribe.</td></tr>
+                    <tr><td><math><mn>0</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>i</mi></math></td><td><math><mo form="prefix">−</mo><mi>i</mi></math></td><td class="izq">Igual con <math><mo form="prefix">−</mo><mn>1</mn></math>.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <p><em>«Calcula la siguiente suma: <math><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>6</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>4</mn><mo>−</mo><mn>8</mn><mi>i</mi><mo stretchy="false">)</mo></math>»</em>, con cuatro opciones.</p>
+            <p>Reales: <math><mo form="prefix">−</mo><mn>6</mn><mo>+</mo><mn>4</mn><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>. Imaginarias: <math><mn>3</mn><mo>−</mo><mn>8</mn><mo>=</mo><mo form="prefix">−</mo><mn>5</mn></math>. Respuesta: <math><mrow class="m-ok"><mrow><mo form="prefix">−</mo><mn>2</mn><mo>−</mo><mn>5</mn><mi>i</mi></mrow></mrow></math>.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="suma-6">
+        <h3><span class="num">6</span> Practica</h3>
+        <p>Resuelve cada uno en papel y después abre la solución.</p>
+
+        <details class="practica">
+            <summary>a) <math><mo stretchy="false">(</mo><mn>7</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>3</mn><mo>+</mo><mn>6</mn><mi>i</mi><mo stretchy="false">)</mo></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Reales: <math><mn>7</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>4</mn></math>. Imaginarias: <math><mo form="prefix">−</mo><mn>2</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>4</mn></math>. Resultado: <math><mn>4</mn><mo>+</mo><mn>4</mn><mi>i</mi></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) <math><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>4</mn><mo>−</mo><mn>3</mn><mi>i</mi><mo stretchy="false">)</mo></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Reales: <math><mo form="prefix">−</mo><mn>1</mn><mo>−</mo><mn>4</mn><mo>=</mo><mo form="prefix">−</mo><mn>5</mn></math>. Imaginarias: <math><mo form="prefix">−</mo><mn>1</mn><mo>−</mo><mn>3</mn><mo>=</mo><mo form="prefix">−</mo><mn>4</mn></math>. Resultado: <math><mo form="prefix">−</mo><mn>5</mn><mo>−</mo><mn>4</mn><mi>i</mi></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) <math><mo stretchy="false">(</mo><mn>8</mn><mo>+</mo><mn>5</mn><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>8</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Reales: <math><mn>8</mn><mo>−</mo><mn>8</mn><mo>=</mo><mn>0</mn></math>. Imaginarias: <math><mn>5</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>7</mn></math>. Resultado: <math><mn>7</mn><mi>i</mi></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) <math><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>5</mn><mo>−</mo><mn>4</mn><mi>i</mi><mo stretchy="false">)</mo></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Reparte el signo menos: <math><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo>−</mo><mn>5</mn><mo>+</mo><mn>4</mn><mi>i</mi></math>. Reales: <math><mn>2</mn><mo>−</mo><mn>5</mn><mo>=</mo><mo form="prefix">−</mo><mn>3</mn></math>. Imaginarias: <math><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>7</mn></math>. Resultado: <math><mo form="prefix">−</mo><mn>3</mn><mo>+</mo><mn>7</mn><mi>i</mi></math>.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li><math><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>. Trata a <math><mi>i</mi></math> como una letra y cambia <math><msup><mi>i</mi><mn>2</mn></msup></math> por <math><mo form="prefix">−</mo><mn>1</mn></math>.</li>
+            <li><math><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math>: <math><mi>a</mi></math> es la parte real y <math><mi>b</mi></math> (sin la <math><mi>i</mi></math>) la imaginaria.</li>
+            <li><math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math> es el punto <math><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></math> del plano complejo.</li>
+            <li>Para sumar o restar: reales con reales, imaginarias con imaginarias.</li>
+        </ul>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+        <button class="siguiente" onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('multiplicacion-compleja'); window.scrollTo({top: 0, behavior: 'smooth'}); }">Siguiente: Multiplicación y forma polar →</button>
+    </div>
+</div>

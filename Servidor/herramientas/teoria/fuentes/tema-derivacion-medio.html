@@ -1,0 +1,238 @@
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Derivación Compleja · Tema 2 de 3</span><span>Lectura: 20 min</span></div>
+        <h2>Derivación nivel medio: regla de la cadena</h2>
+        <p class="leccion-entrada">Exponenciales, senos, cosenos y logaritmos con algo «dentro». Todo se resuelve con una tabla corta de derivadas y una sola regla: la de la cadena.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Usar la tabla de derivadas de $e^z$, $\sen z$, $\cos z$ y $\Log z$.</li>
+                <li>Aplicar la regla de la cadena paso a paso.</li>
+                <li>Derivar funciones como $e^{i3z^2}$, $\cos(4z)$ o $\Log(z^3 + 1)$.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Tema 1: reglas básicas de derivación.</li>
+                <li>Que $i$ es una constante: $(5i\,z)' = 5i$.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('dm2-1').scrollIntoView({behavior:'smooth'})">Tabla de derivadas</button></li>
+            <li><button onclick="document.getElementById('dm2-2').scrollIntoView({behavior:'smooth'})">Regla de la cadena</button></li>
+            <li><button onclick="document.getElementById('dm2-3').scrollIntoView({behavior:'smooth'})">Exponenciales</button></li>
+            <li><button onclick="document.getElementById('dm2-4').scrollIntoView({behavior:'smooth'})">Seno y coseno</button></li>
+            <li><button onclick="document.getElementById('dm2-5').scrollIntoView({behavior:'smooth'})">Logaritmo</button></li>
+            <li><button onclick="document.getElementById('dm2-6').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="dm2-1">
+        <h3><span class="num">1</span> La tabla de derivadas</h3>
+
+        <p>Son las mismas que en cálculo real. Apréndelas de memoria, porque todo lo demás se construye con ellas:</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Función</th><th>Derivada</th><th class="izq">Dónde vale</th></tr></thead>
+                <tbody>
+                    <tr><td>$z^n$</td><td>$n z^{n-1}$</td><td class="izq">En todo $\mathbb{C}$ (si $n$ es negativo, salvo en $z = 0$).</td></tr>
+                    <tr><td>$e^z$</td><td>$e^z$</td><td class="izq">En todo $\mathbb{C}$. Es su propia derivada.</td></tr>
+                    <tr><td>$\sen z$</td><td>$\cos z$</td><td class="izq">En todo $\mathbb{C}$.</td></tr>
+                    <tr><td>$\cos z$</td><td>$\mal{-}\sen z$</td><td class="izq">En todo $\mathbb{C}$. Ojo con el signo menos.</td></tr>
+                    <tr><td>$\Log z$</td><td>$\frac{1}{z}$</td><td class="izq">Fuera del semieje real negativo y del 0.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="nota">
+            <p><strong>¿Qué es $\Log z$?</strong> Es el <em>logaritmo principal</em>: $\Log z = \ln|z| + i\,\Arg z$, con el ángulo $\Arg z$ entre $-\pi$ y $\pi$. Es derivable en todo el plano salvo en los $z$ reales menores o iguales que 0 (allí el ángulo «salta» de $\pi$ a $-\pi$). Para derivar no necesitas más: su derivada es $\frac{1}{z}$.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="dm2-2">
+        <h3><span class="num">2</span> La regla de la cadena</h3>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>Cuando una función tiene otra «dentro», como $e^{\hl{3z^2}}$, se deriva <strong>de afuera hacia adentro</strong>: la derivada de la función de afuera (dejando intacto lo de adentro) <strong>por</strong> la derivada de lo de adentro.</p>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Regla de la cadena</span>
+            $$\left[f(\hl{g(z)})\right]' = f'(\hl{g(z)}) \cdot \ok{g'(z)}$$
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li><strong>Identifica lo de adentro</strong> y llámalo $u$. Por ejemplo, en $\cos(4z)$, $u = 4z$.</li>
+                <li><strong>Deriva lo de afuera</strong> con la tabla, dejando $u$ tal cual: $\cos u \to -\sen u$.</li>
+                <li><strong>Deriva lo de adentro</strong>: $u' = 4$.</li>
+                <li><strong>Multiplica</strong> los dos resultados: $-\sen(4z) \cdot 4 = -4\sen(4z)$.</li>
+            </ol>
+        </div>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Función</th><th>Derivada con la cadena</th></tr></thead>
+                <tbody>
+                    <tr><td>$e^{u}$</td><td>$e^{u} \cdot u'$</td></tr>
+                    <tr><td>$\sen u$</td><td>$\cos u \cdot u'$</td></tr>
+                    <tr><td>$\cos u$</td><td>$-\sen u \cdot u'$</td></tr>
+                    <tr><td>$\Log u$</td><td>$\frac{u'}{u}$</td></tr>
+                    <tr><td>$u^n$</td><td>$n u^{n-1} \cdot u'$</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="dm2-3">
+        <h3><span class="num">3</span> Exponenciales</h3>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Deriva $f(z) = e^{i3z^2}$.</p>
+            <ol class="pasos">
+                <li>Lo de adentro: $u = i3z^2 = 3iz^2$.</li>
+                <li>Afuera: $e^u \to e^u$, que es $e^{i3z^2}$ (no cambia).</li>
+                <li>Adentro: $u' = 3i \cdot 2z = 6iz$.</li>
+                <li>Multiplica: $6iz \cdot e^{i3z^2}$.</li>
+            </ol>
+            <div class="resultado">$f'(z) = 6iz \cdot e^{i3z^2}$</div>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Patrón general</span>
+            $$\left(e^{ikz^2}\right)' = \hl{2k}\,i\,z \cdot e^{ikz^2}$$
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2</span>
+            <p class="enunciado">Deriva $f(z) = e^{5z} + z^3$.</p>
+            <ol class="pasos">
+                <li>$e^{5z}$: $u = 5z$, $u' = 5$, entonces $5e^{5z}$.</li>
+                <li>$z^3 \to 3z^2$.</li>
+            </ol>
+            <div class="resultado">$f'(z) = 5e^{5z} + 3z^2$</div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="dm2-4">
+        <h3><span class="num">4</span> Seno y coseno</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Con algo de la forma $kz$ adentro</span>
+            $$\left(\sen(kz)\right)' = k\cos(kz) \qquad \left(\cos(kz)\right)' = \mal{-}k\sen(kz)$$
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Deriva $f(z) = \cos(3z) + i\sen(3z)$.</p>
+            <ol class="pasos">
+                <li>Primer término: $\cos(3z) \to -3\sen(3z)$.</li>
+                <li>Segundo término: $i$ es una constante que multiplica, así que $i\sen(3z) \to i \cdot 3\cos(3z) = 3i\cos(3z)$.</li>
+                <li>Suma los dos.</li>
+            </ol>
+            <div class="resultado">$f'(z) = -3\sen(3z) + 3i\cos(3z)$</div>
+            <p class="nota">En el examen se escribe como <code>-3sen(3z) + i3cos(3z)</code>: «$i3\cos$» es lo mismo que $3i\cos$.</p>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="dm2-5">
+        <h3><span class="num">5</span> El logaritmo principal</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Derivada de un logaritmo</span>
+            $$\left(\Log u\right)' = \frac{u'}{u} \qquad\text{«la derivada de lo de adentro entre lo de adentro»}$$
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Deriva $f(z) = \Log(z^3 + 1)$.</p>
+            <ol class="pasos">
+                <li>Lo de adentro: $u = z^3 + 1$.</li>
+                <li>Su derivada: $u' = 3z^2$.</li>
+                <li>Divide: $\frac{u'}{u}$.</li>
+            </ol>
+            <div class="resultado">$f'(z) = \frac{3z^2}{z^3 + 1}$</div>
+            <p>La fórmula vale donde $z^3 + 1$ no es un número real negativo ni 0 (el dominio de la rama principal).</p>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Patrón general</span>
+            $$\left(\Log(z^k + 1)\right)' = \frac{k\,z^{k-1}}{z^k + 1}$$
+        </div>
+
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <p>Te dan $f(z)$ y cuatro posibles $f'(z)$. Los tres tipos son exactamente los de este tema:</p>
+            <ul>
+                <li><code>f(z) = e^(i4z²)</code> → $8iz \cdot e^{i4z^2}$</li>
+                <li><code>f(z) = cos(2z) + i·sen(2z)</code> → $-2\sen(2z) + 2i\cos(2z)$</li>
+                <li><code>f(z) = Log(z^4 + 1)</code> → $\frac{4z^3}{z^4 + 1}$</li>
+            </ul>
+            <p>Aplica la receta de la regla de la cadena, sin saltarte el paso de derivar lo de adentro.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="dm2-6">
+        <h3><span class="num">6</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) $f(z) = e^{i2z^2}$ <span class="ver">Ver solución</span></summary>
+            <div><p>$u = 2iz^2$, $u' = 4iz$. $f'(z) = 4iz \cdot e^{i2z^2}$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) $f(z) = \cos(5z) + i\sen(5z)$ <span class="ver">Ver solución</span></summary>
+            <div><p>$f'(z) = -5\sen(5z) + 5i\cos(5z)$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) $f(z) = \Log(z^2 + 1)$ <span class="ver">Ver solución</span></summary>
+            <div><p>$u = z^2 + 1$, $u' = 2z$. $f'(z) = \frac{2z}{z^2 + 1}$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) $f(z) = \sen(z^2)$ <span class="ver">Ver solución</span></summary>
+            <div><p>$u = z^2$, $u' = 2z$. $f'(z) = 2z\cos(z^2)$.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li>Tabla: $(e^z)' = e^z$, $(\sen z)' = \cos z$, $(\cos z)' = -\sen z$, $(\Log z)' = 1/z$.</li>
+            <li>Cadena: derivada de afuera (con lo de adentro intacto) × derivada de adentro.</li>
+            <li>$\left(e^{ikz^2}\right)' = 2kiz\,e^{ikz^2}$; $\left(\Log u\right)' = u'/u$.</li>
+            <li>La $i$ es una constante: se queda multiplicando.</li>
+        </ul>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('bases-derivacion'); window.scrollTo({top: 0, behavior: 'smooth'}); }">← Anterior: Bases de derivación</button>
+        <button class="siguiente" onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('cauchy-riemann-laplace'); window.scrollTo({top: 0, behavior: 'smooth'}); }">Siguiente: Cauchy-Riemann y Laplace →</button>
+    </div>
+</div>

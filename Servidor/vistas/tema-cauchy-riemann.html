@@ -1,0 +1,314 @@
+<!-- Archivo generado por herramientas/teoria/construir.py a partir de herramientas/teoria/fuentes/tema-cauchy-riemann.html. Edita la fuente y vuelve a construir. -->
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Derivación Compleja · Tema 3 de 3</span><span>Lectura: 30 min</span></div>
+        <h2>Cauchy-Riemann, analiticidad y Laplace</h2>
+        <p class="leccion-entrada">Separando una función en parte real <math><mi>u</mi></math> y parte imaginaria <math><mi>v</mi></math>, dos ecuaciones sencillas te dicen si es derivable y te dan su derivada. De paso aparecen las funciones armónicas.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Obtener <math><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></math> y <math><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></math> de una función <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math>.</li>
+                <li>Comprobar las ecuaciones de Cauchy-Riemann y hallar una constante para que se cumplan.</li>
+                <li>Calcular <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math> con la fórmula <math><msub><mi>u</mi><mi>x</mi></msub><mo>+</mo><mi>i</mi><mspace width="0.17em"/><msub><mi>v</mi><mi>x</mi></msub></math>.</li>
+                <li>Saber si una función es armónica y encontrar su armónica conjugada.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Temas 1 y 2 de Derivación.</li>
+                <li>Derivar polinomios en <math><mi>x</mi></math> (lo repasamos en la sección 2).</li>
+                <li>Integrar polinomios sencillos: <math><mo largeop="true" movablelimits="false">∫</mo><mn>4</mn><mi>y</mi><mspace width="0.17em"/><mi>d</mi><mi>y</mi><mo>=</mo><mn>2</mn><msup><mi>y</mi><mn>2</mn></msup></math>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('cr-1').scrollIntoView({behavior:'smooth'})">Separar en u y v</button></li>
+            <li><button onclick="document.getElementById('cr-2').scrollIntoView({behavior:'smooth'})">Derivadas parciales</button></li>
+            <li><button onclick="document.getElementById('cr-3').scrollIntoView({behavior:'smooth'})">Ecuaciones de Cauchy-Riemann</button></li>
+            <li><button onclick="document.getElementById('cr-4').scrollIntoView({behavior:'smooth'})">Hallar una constante</button></li>
+            <li><button onclick="document.getElementById('cr-5').scrollIntoView({behavior:'smooth'})">f'(z) = uₓ + ivₓ</button></li>
+            <li><button onclick="document.getElementById('cr-6').scrollIntoView({behavior:'smooth'})">Laplace y armónicas</button></li>
+            <li><button onclick="document.getElementById('cr-7').scrollIntoView({behavior:'smooth'})">Armónica conjugada</button></li>
+            <li><button onclick="document.getElementById('cr-8').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="cr-1">
+        <h3><span class="num">1</span> Separar <math><mi>f</mi></math> en parte real e imaginaria</h3>
+
+        <p>Si escribes <math><mi>z</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi></math> y desarrollas, toda función queda con una parte real y una imaginaria, cada una dependiendo de <math><mi>x</mi></math> y <math><mi>y</mi></math>:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Notación</span>
+            <math display="block"><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mrow class="m-hl"><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>+</mo><mi>i</mi><mspace width="0.17em"/><mrow class="m-ok"><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></math>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Encuentra <math><mi>u</mi></math> y <math><mi>v</mi></math> para <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>z</mi><mn>2</mn></msup></math>.</p>
+            <ol class="pasos">
+                <li>Sustituye: <math><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>i</mi><mi>x</mi><mi>y</mi><mo>+</mo><msup><mi>i</mi><mn>2</mn></msup><msup><mi>y</mi><mn>2</mn></msup></math>.</li>
+                <li>Cambia <math><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>: <math><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>i</mi><mi>x</mi><mi>y</mi></math>.</li>
+                <li>Separa lo que no tiene <math><mi>i</mi></math> y lo que sí.</li>
+            </ol>
+            <div class="resultado"><math><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>,</mo><mspace width="2em"/><mi>v</mi><mo>=</mo><mn>2</mn><mi>x</mi><mi>y</mi></math></div>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="cr-2">
+        <h3><span class="num">2</span> Repaso: derivadas parciales</h3>
+
+        <p>Una <strong>derivada parcial</strong> deriva respecto a una sola variable, tratando la otra como si fuera un número fijo.</p>
+        <ul>
+            <li><math><msub><mi>u</mi><mi>x</mi></msub></math> (o <math><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>u</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>x</mi></mrow></mfrac></math>): deriva respecto a <math><mi>x</mi></math>; la <math><mi>y</mi></math> se comporta como constante.</li>
+            <li><math><msub><mi>u</mi><mi>y</mi></msub></math> (o <math><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>u</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>y</mi></mrow></mfrac></math>): deriva respecto a <math><mi>y</mi></math>; la <math><mi>x</mi></math> se comporta como constante.</li>
+        </ul>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Para <math><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup></math> y <math><mi>v</mi><mo>=</mo><mn>2</mn><mi>x</mi><mi>y</mi></math>:</p>
+            <div class="tabla-envoltura">
+                <table>
+                    <thead><tr><th></th><th>respecto a <math><mi>x</mi></math></th><th>respecto a <math><mi>y</mi></math></th></tr></thead>
+                    <tbody>
+                        <tr><th><math><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup></math></th><td><math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi></math> <span class="texto-suave">(<math><msup><mi>y</mi><mn>2</mn></msup></math> es constante)</span></td><td><math><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><mi>y</mi></math></td></tr>
+                        <tr><th><math><mi>v</mi><mo>=</mo><mn>2</mn><mi>x</mi><mi>y</mi></math></th><td><math><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn><mi>y</mi></math> <span class="texto-suave">(<math><mn>2</mn><mi>y</mi></math> multiplica a <math><mi>x</mi></math>)</span></td><td><math><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi></math></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p>Las <strong>segundas derivadas</strong> se obtienen derivando otra vez: <math><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></math> es derivar <math><msub><mi>u</mi><mi>x</mi></msub></math> respecto a <math><mi>x</mi></math>. Con <math><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup></math>: <math><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>2</mn></math> y <math><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>.</p>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="cr-3">
+        <h3><span class="num">3</span> Las ecuaciones de Cauchy-Riemann</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Ecuaciones de Cauchy-Riemann (CR)</span>
+            <math display="block"><mrow class="m-hl"><mrow><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mi>y</mi></msub></mrow></mrow><mspace width="2em"/><mtext>y</mtext><mspace width="2em"/><mrow class="m-ok"><mrow><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><msub><mi>v</mi><mi>x</mi></msub></mrow></mrow></math>
+            <p>Si <math><mi>f</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>i</mi><mi>v</mi></math> es derivable en un punto, en ese punto se cumplen las dos. Y al revés: si se cumplen y las parciales son continuas, <math><mi>f</mi></math> es derivable. Si se cumplen en toda una región, <math><mi>f</mi></math> es <strong>analítica</strong> ahí.</p>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">De dónde salen (en una frase)</span>
+            <p>Son la condición del tema 1 escrita con <math><mi>u</mi></math> y <math><mi>v</mi></math>: calcular el límite por el eje real da <math><msub><mi>u</mi><mi>x</mi></msub><mo>+</mo><mi>i</mi><msub><mi>v</mi><mi>x</mi></msub></math>; por el eje imaginario da <math><msub><mi>v</mi><mi>y</mi></msub><mo>−</mo><mi>i</mi><msub><mi>u</mi><mi>y</mi></msub></math>. Igualando partes reales e imaginarias salen las dos ecuaciones.</p>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo comprobar si una función es analítica</span>
+            <ol>
+                <li>Obtén <math><mi>u</mi></math> y <math><mi>v</mi></math>.</li>
+                <li>Calcula las cuatro parciales <math><msub><mi>u</mi><mi>x</mi></msub></math>, <math><msub><mi>u</mi><mi>y</mi></msub></math>, <math><msub><mi>v</mi><mi>x</mi></msub></math>, <math><msub><mi>v</mi><mi>y</mi></msub></math>.</li>
+                <li>Comprueba <math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mi>y</mi></msub></math> <strong>y</strong> <math><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><msub><mi>v</mi><mi>x</mi></msub></math>. Fíjate en el signo menos de la segunda.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1: <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>z</mi><mn>2</mn></msup></math> sí es analítica</span>
+            <p>Con las parciales de la sección 2:</p>
+            <math display="block"><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi><mo>=</mo><msub><mi>v</mi><mi>y</mi></msub><mspace width="0.28em"/><mi mathvariant="normal">✓</mi><mspace width="2em"/><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><mi>y</mi><mo>=</mo><mo form="prefix">−</mo><msub><mi>v</mi><mi>x</mi></msub><mspace width="0.28em"/><mi mathvariant="normal">✓</mi></math>
+            <p>Se cumplen en todo el plano: <math><msup><mi>z</mi><mn>2</mn></msup></math> es analítica en todo <math><mi mathvariant="normal">ℂ</mi></math>.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover></math> no lo es</span>
+            <p><math><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover><mo>=</mo><mi>x</mi><mo>−</mo><mi>i</mi><mi>y</mi></math>, así que <math><mi>u</mi><mo>=</mo><mi>x</mi></math>, <math><mi>v</mi><mo>=</mo><mo form="prefix">−</mo><mi>y</mi></math>. Entonces <math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mn>1</mn></math> pero <math><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>. La primera ecuación falla en todos los puntos: no es derivable en ningún lado (lo mismo que viste en el tema 1).</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 3: <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup></math> solo en el origen</span>
+            <p><math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></math>, así que <math><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></math>, <math><mi>v</mi><mo>=</mo><mn>0</mn></math>. CR pide <math><mn>2</mn><mi>x</mi><mo>=</mo><mn>0</mn></math> y <math><mn>2</mn><mi>y</mi><mo>=</mo><mn>0</mn></math>: solo se cumple en <math><mi>x</mi><mo>=</mo><mn>0</mn></math>, <math><mi>y</mi><mo>=</mo><mn>0</mn></math>. Por eso solo es derivable en <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math>.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="cr-4">
+        <h3><span class="num">4</span> Hallar una constante para que <math><mi>f</mi></math> sea analítica</h3>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Identifica <math><mi>u</mi></math> (lo que está fuera de la <math><mi>i</mi></math>) y <math><mi>v</mi></math> (lo que multiplica a la <math><mi>i</mi></math>).</li>
+                <li>Escribe la ecuación de CR donde aparece la constante. Suele ser <math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mi>y</mi></msub></math>.</li>
+                <li>Despeja la constante y comprueba la otra ecuación.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Determina <math><mi>k</mi></math> para que <math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo stretchy="false">)</mo><mo>+</mo><mi>i</mi><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>k</mi><mi>y</mi><mo stretchy="false">)</mo></math> sea analítica en todo <math><mi mathvariant="normal">ℂ</mi></math>.</p>
+            <ol class="pasos">
+                <li><math><mi>u</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></math> y <math><mi>v</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>k</mi><mi>y</mi></math>.</li>
+                <li>Primera ecuación: <math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mn>3</mn></math> y <math><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><mi>k</mi></math>. Para que sean iguales, <math><mi>k</mi><mo>=</mo><mn>3</mn></math>.</li>
+                <li>Comprueba la segunda: <math><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mn>2</mn></math> y <math><mo form="prefix">−</mo><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mo form="prefix">−</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></math> ✓.</li>
+            </ol>
+            <div class="resultado"><math><mi>k</mi><mo>=</mo><mn>3</mn></math></div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="cr-5">
+        <h3><span class="num">5</span> Calcular <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math> con <math><msub><mi>u</mi><mi>x</mi></msub><mo>+</mo><mi>i</mi><mspace width="0.17em"/><msub><mi>v</mi><mi>x</mi></msub></math></h3>
+
+        <p>Si <math><mi>f</mi></math> es analítica, su derivada se obtiene directamente de las parciales respecto a <math><mi>x</mi></math>:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Derivada a partir de <math><mi>u</mi></math> y <math><mi>v</mi></math></span>
+            <math display="block"><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mrow class="m-hl"><mrow><msub><mi>u</mi><mi>x</mi></msub></mrow></mrow><mo>+</mo><mi>i</mi><mspace width="0.17em"/><mrow class="m-ok"><mrow><msub><mi>v</mi><mi>x</mi></msub></mrow></mrow></math>
+            <p>(Por CR también es igual a <math><msub><mi>v</mi><mi>y</mi></msub><mo>−</mo><mi>i</mi><mspace width="0.17em"/><msub><mi>u</mi><mi>y</mi></msub></math>; usa la que te resulte más cómoda.)</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Dada la función analítica <math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>+</mo><mi>i</mi><mo stretchy="false">(</mo><mn>6</mn><mi>x</mi><mi>y</mi><mo stretchy="false">)</mo></math>, calcula <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo></math>.</p>
+            <ol class="pasos">
+                <li><math><mi>u</mi><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mo>⇒</mo><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mn>6</mn><mi>x</mi></math>.</li>
+                <li><math><mi>v</mi><mo>=</mo><mn>6</mn><mi>x</mi><mi>y</mi><mo>⇒</mo><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mn>6</mn><mi>y</mi></math>.</li>
+                <li>En <math><mn>1</mn><mo>−</mo><mn>2</mn><mi>i</mi></math> tenemos <math><mi>x</mi><mo>=</mo><mn>1</mn></math>, <math><mi>y</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>: <math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mn>6</mn></math>, <math><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>12</mn></math>.</li>
+            </ol>
+            <div class="resultado"><math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><mo>−</mo><mn>12</mn><mi>i</mi></math></div>
+            <p>Comprobación: esta <math><mi>f</mi></math> es <math><mn>3</mn><msup><mi>z</mi><mn>2</mn></msup></math>, y <math><mo stretchy="false">(</mo><mn>3</mn><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mn>6</mn><mi>z</mi><mo>=</mo><mn>6</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><mo>−</mo><mn>12</mn><mi>i</mi></math> ✓.</p>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="cr-6">
+        <h3><span class="num">6</span> Ecuación de Laplace y funciones armónicas</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Ecuación de Laplace</span>
+            <math display="block"><msup><mi mathvariant="normal">∇</mi><mn>2</mn></msup><mi>u</mi><mo>=</mo><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>0</mn></math>
+            <p>Una función <math><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></math> que la cumple se llama <strong>armónica</strong>. Si <math><mi>f</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>i</mi><mi>v</mi></math> es analítica, tanto <math><mi>u</mi></math> como <math><mi>v</mi></math> son armónicas.</p>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo comprobar si <math><mi>u</mi></math> es armónica</span>
+            <ol>
+                <li>Deriva dos veces respecto a <math><mi>x</mi></math>: <math><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></math>.</li>
+                <li>Deriva dos veces respecto a <math><mi>y</mi></math>: <math><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></math>.</li>
+                <li>Súmalas. Si da 0 para todo <math><mi>x</mi></math>, <math><mi>y</mi></math>, es armónica.</li>
+            </ol>
+        </div>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th><math><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></math></th><th><math><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></math></th><th><math><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></math></th><th><math><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></math></th><th>¿Armónica?</th></tr></thead>
+                <tbody>
+                    <tr><td><math><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi></math></td><td><math><mn>4</mn></math></td><td><math><mo form="prefix">−</mo><mn>4</mn></math></td><td><math><mn>0</mn></math></td><td><math><mrow class="m-ok"><mrow><mtext>Sí</mtext></mrow></mrow></math></td></tr>
+                    <tr><td><math><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>y</mi><mn>2</mn></msup></math></td><td><math><mn>4</mn></math></td><td><math><mn>4</mn></math></td><td><math><mn>8</mn></math></td><td><math><mrow class="m-mal"><mrow><mtext>No</mtext></mrow></mrow></math></td></tr>
+                    <tr><td><math><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>y</mi><mn>3</mn></msup></math></td><td><math><mn>6</mn><mi>x</mi></math></td><td><math><mn>6</mn><mi>y</mi></math></td><td><math><mn>6</mn><mi>x</mi><mo>+</mo><mn>6</mn><mi>y</mi></math></td><td><math><mrow class="m-mal"><mrow><mtext>No</mtext></mrow></mrow></math></td></tr>
+                    <tr><td><math><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><msup><mi>e</mi><mi>y</mi></msup></math></td><td><math><msup><mi>e</mi><mi>x</mi></msup></math></td><td><math><msup><mi>e</mi><mi>y</mi></msup></math></td><td><math><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><msup><mi>e</mi><mi>y</mi></msup></math></td><td><math><mrow class="m-mal"><mrow><mtext>No</mtext></mrow></mrow></math></td></tr>
+                    <tr><td><math><mi>x</mi><mi>y</mi></math></td><td><math><mn>0</mn></math></td><td><math><mn>0</mn></math></td><td><math><mn>0</mn></math></td><td><math><mrow class="m-ok"><mrow><mtext>Sí</mtext></mrow></mrow></math></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">Pista rápida</span>
+            <p>En los polinomios de grado 2, mira los términos <math><msup><mi>x</mi><mn>2</mn></msup></math> y <math><msup><mi>y</mi><mn>2</mn></msup></math>: si sus coeficientes son <strong>opuestos</strong> (<math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>a</mi><msup><mi>y</mi><mn>2</mn></msup></math>), se cancelan en Laplace. Los términos de grado 1 (<math><mn>2</mn><mi>x</mi></math>, <math><mn>3</mn><mi>y</mi></math>) y los productos <math><mi>x</mi><mi>y</mi></math> no afectan.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 7 -->
+    <section class="leccion-seccion" id="cr-7">
+        <h3><span class="num">7</span> La armónica conjugada</h3>
+
+        <p>Si te dan una <math><mi>u</mi></math> armónica, puedes encontrar la <math><mi>v</mi></math> que la acompaña para formar una función analítica <math><mi>f</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>i</mi><mi>v</mi></math>. Esa <math><mi>v</mi></math> se llama <strong>armónica conjugada</strong> de <math><mi>u</mi></math> y se obtiene con CR.</p>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Calcula <math><msub><mi>u</mi><mi>x</mi></msub></math>. Por CR, <math><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><msub><mi>u</mi><mi>x</mi></msub></math>: <strong>integra respecto a <math><mi>y</mi></math></strong>. Aparece una «constante» que puede depender de <math><mi>x</mi></math>: <math><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math>.</li>
+                <li>Deriva el resultado respecto a <math><mi>x</mi></math> y usa la otra ecuación, <math><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mo form="prefix">−</mo><msub><mi>u</mi><mi>y</mi></msub></math>, para encontrar <math><mi>g</mi><mo>′</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math>.</li>
+                <li>Integra <math><mi>g</mi><mo>′</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math> y escribe <math><mi>v</mi></math> completa, con <math><mo form="prefix">+</mo><mspace width="0.17em"/><mi>C</mi></math>.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Si <math><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>x</mi><mi>y</mi></math> es la parte real de una función analítica, ¿cuál es su armónica conjugada <math><mi>v</mi></math>?</p>
+            <ol class="pasos">
+                <li><math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mn>4</mn><mi>y</mi></math>, así que <math><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><mn>4</mn><mi>y</mi></math>. Integrando en <math><mi>y</mi></math>: <math><mi>v</mi><mo>=</mo><mn>2</mn><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math>.</li>
+                <li><math><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mn>4</mn><mi>x</mi></math>. Debe cumplirse <math><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mo form="prefix">−</mo><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>4</mn><mi>x</mi></math>. Como <math><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mi>g</mi><mo>′</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math>, entonces <math><mi>g</mi><mo>′</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>4</mn><mi>x</mi></math>.</li>
+                <li>Integrando: <math><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></math>.</li>
+            </ol>
+            <div class="resultado"><math><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></math></div>
+            <p>Comprobación: <math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mn>4</mn><mi>y</mi><mo>=</mo><msub><mi>v</mi><mi>y</mi></msub></math> ✓ y <math><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mn>4</mn><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mo form="prefix">−</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>4</mn><mi>x</mi><mo stretchy="false">)</mo></math> ✓.</p>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Patrón del examen</span>
+            <math display="block"><mi>u</mi><mo>=</mo><mi>k</mi><mi>x</mi><mi>y</mi><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><mi>v</mi><mo>=</mo><mfrac><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mfrac><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></math>
+        </div>
+
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <ul>
+                <li><strong>«Determina el valor de <math><mi>k</mi></math> para que <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math> sea analítica»</strong> → <math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mi>y</mi></msub></math> (sección 4).</li>
+                <li><strong>«Dada la función analítica…, calcula <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math>»</strong> → <math><msub><mi>u</mi><mi>x</mi></msub><mo>+</mo><mi>i</mi><msub><mi>v</mi><mi>x</mi></msub></math> en el punto (sección 5).</li>
+                <li><strong>«¿Cuál satisface la ecuación de Laplace?»</strong> → calcula <math><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></math> de cada opción (sección 6).</li>
+                <li><strong>«¿Cuál es su armónica conjugada?»</strong> → integra con CR o comprueba cada opción con CR (sección 7).</li>
+            </ul>
+            <p>Truco para las dos últimas: en lugar de calcular desde cero, <strong>prueba cada opción</strong>. Solo una cumplirá la condición.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 8 -->
+    <section class="leccion-seccion" id="cr-8">
+        <h3><span class="num">8</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) Halla <math><mi>k</mi></math>: <math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>5</mn><mi>y</mi><mo stretchy="false">)</mo><mo>+</mo><mi>i</mi><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mi>k</mi><mi>y</mi><mo stretchy="false">)</mo></math> <span class="ver">Ver solución</span></summary>
+            <div><p><math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>4</mn></math>, <math><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><mi>k</mi></math>, así que <math><mi>k</mi><mo>=</mo><mo form="prefix">−</mo><mn>4</mn></math>. Comprobación: <math><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mn>5</mn></math> y <math><mo form="prefix">−</mo><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mo form="prefix">−</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn></math> ✓.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) <math><mi>f</mi><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>+</mo><mi>i</mi><mo stretchy="false">(</mo><mn>4</mn><mi>x</mi><mi>y</mi><mo stretchy="false">)</mo></math>. Calcula <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo></math>. <span class="ver">Ver solución</span></summary>
+            <div><p><math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mn>4</mn><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><mn>4</mn></math>, <math><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mn>4</mn><mi>y</mi><mo>=</mo><mn>8</mn></math>. <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>4</mn><mo>+</mo><mn>8</mn><mi>i</mi></math>. (Es <math><mi>f</mi><mo>=</mo><mn>2</mn><msup><mi>z</mi><mn>2</mn></msup></math>, <math><mi>f</mi><mo>′</mo><mo>=</mo><mn>4</mn><mi>z</mi></math> ✓.)</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) ¿Es armónica <math><mi>u</mi><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>y</mi></math>? <span class="ver">Ver solución</span></summary>
+            <div><p><math><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>10</mn></math>, <math><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mn>10</mn></math>. Suma 0: sí es armónica.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) Armónica conjugada de <math><mi>u</mi><mo>=</mo><mn>6</mn><mi>x</mi><mi>y</mi></math> <span class="ver">Ver solución</span></summary>
+            <div><p><math><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mn>6</mn><mi>y</mi><mo>⇒</mo><mi>v</mi><mo>=</mo><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math>. <math><mi>g</mi><mo>′</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><mn>6</mn><mi>x</mi><mo>⇒</mo><mi>g</mi><mo>=</mo><mo form="prefix">−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></math>. <math><mi>v</mi><mo>=</mo><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></math>.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li><math><mi>f</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>i</mi><mi>v</mi></math>: <math><mi>u</mi></math> es la parte sin <math><mi>i</mi></math>, <math><mi>v</mi></math> la que multiplica a <math><mi>i</mi></math>.</li>
+            <li>Cauchy-Riemann: <math><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mi>y</mi></msub></math> y <math><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mo form="prefix">−</mo><msub><mi>v</mi><mi>x</mi></msub></math>.</li>
+            <li><math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>u</mi><mi>x</mi></msub><mo>+</mo><mi>i</mi><mspace width="0.17em"/><msub><mi>v</mi><mi>x</mi></msub></math>.</li>
+            <li>Armónica: <math><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>0</mn></math>. Conjugada: se construye integrando con CR.</li>
+        </ul>
+        <p>Con los tres temas de Derivación ya puedes hacer el <strong>Test</strong> del módulo.</p>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('derivacion-nivel-medio'); window.scrollTo({top: 0, behavior: 'smooth'}); }">← Anterior: Derivación nivel medio</button>
+        <button class="siguiente" onclick="regresarAlasTarjetas()">Ir a los temas y al Test →</button>
+    </div>
+</div>

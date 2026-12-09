@@ -1,0 +1,313 @@
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Derivación Compleja · Tema 3 de 3</span><span>Lectura: 30 min</span></div>
+        <h2>Cauchy-Riemann, analiticidad y Laplace</h2>
+        <p class="leccion-entrada">Separando una función en parte real $u$ y parte imaginaria $v$, dos ecuaciones sencillas te dicen si es derivable y te dan su derivada. De paso aparecen las funciones armónicas.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Obtener $u(x, y)$ y $v(x, y)$ de una función $f(z)$.</li>
+                <li>Comprobar las ecuaciones de Cauchy-Riemann y hallar una constante para que se cumplan.</li>
+                <li>Calcular $f'(z)$ con la fórmula $u_x + i\,v_x$.</li>
+                <li>Saber si una función es armónica y encontrar su armónica conjugada.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Temas 1 y 2 de Derivación.</li>
+                <li>Derivar polinomios en $x$ (lo repasamos en la sección 2).</li>
+                <li>Integrar polinomios sencillos: $\int 4y\,dy = 2y^2$.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('cr-1').scrollIntoView({behavior:'smooth'})">Separar en u y v</button></li>
+            <li><button onclick="document.getElementById('cr-2').scrollIntoView({behavior:'smooth'})">Derivadas parciales</button></li>
+            <li><button onclick="document.getElementById('cr-3').scrollIntoView({behavior:'smooth'})">Ecuaciones de Cauchy-Riemann</button></li>
+            <li><button onclick="document.getElementById('cr-4').scrollIntoView({behavior:'smooth'})">Hallar una constante</button></li>
+            <li><button onclick="document.getElementById('cr-5').scrollIntoView({behavior:'smooth'})">f'(z) = uₓ + ivₓ</button></li>
+            <li><button onclick="document.getElementById('cr-6').scrollIntoView({behavior:'smooth'})">Laplace y armónicas</button></li>
+            <li><button onclick="document.getElementById('cr-7').scrollIntoView({behavior:'smooth'})">Armónica conjugada</button></li>
+            <li><button onclick="document.getElementById('cr-8').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="cr-1">
+        <h3><span class="num">1</span> Separar $f$ en parte real e imaginaria</h3>
+
+        <p>Si escribes $z = x + iy$ y desarrollas, toda función queda con una parte real y una imaginaria, cada una dependiendo de $x$ y $y$:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Notación</span>
+            $$f(z) = \hl{u(x, y)} + i\,\ok{v(x, y)}$$
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Encuentra $u$ y $v$ para $f(z) = z^2$.</p>
+            <ol class="pasos">
+                <li>Sustituye: $(x + iy)^2 = x^2 + 2ixy + i^2y^2$.</li>
+                <li>Cambia $i^2 = -1$: $x^2 - y^2 + 2ixy$.</li>
+                <li>Separa lo que no tiene $i$ y lo que sí.</li>
+            </ol>
+            <div class="resultado">$u = x^2 - y^2, \qquad v = 2xy$</div>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="cr-2">
+        <h3><span class="num">2</span> Repaso: derivadas parciales</h3>
+
+        <p>Una <strong>derivada parcial</strong> deriva respecto a una sola variable, tratando la otra como si fuera un número fijo.</p>
+        <ul>
+            <li>$u_x$ (o $\frac{\partial u}{\partial x}$): deriva respecto a $x$; la $y$ se comporta como constante.</li>
+            <li>$u_y$ (o $\frac{\partial u}{\partial y}$): deriva respecto a $y$; la $x$ se comporta como constante.</li>
+        </ul>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Para $u = x^2 - y^2$ y $v = 2xy$:</p>
+            <div class="tabla-envoltura">
+                <table>
+                    <thead><tr><th></th><th>respecto a $x$</th><th>respecto a $y$</th></tr></thead>
+                    <tbody>
+                        <tr><th>$u = x^2 - y^2$</th><td>$u_x = 2x$ <span class="texto-suave">($y^2$ es constante)</span></td><td>$u_y = -2y$</td></tr>
+                        <tr><th>$v = 2xy$</th><td>$v_x = 2y$ <span class="texto-suave">($2y$ multiplica a $x$)</span></td><td>$v_y = 2x$</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p>Las <strong>segundas derivadas</strong> se obtienen derivando otra vez: $u_{xx}$ es derivar $u_x$ respecto a $x$. Con $u = x^2 - y^2$: $u_{xx} = 2$ y $u_{yy} = -2$.</p>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="cr-3">
+        <h3><span class="num">3</span> Las ecuaciones de Cauchy-Riemann</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Ecuaciones de Cauchy-Riemann (CR)</span>
+            $$\hl{u_x = v_y} \qquad\text{y}\qquad \ok{u_y = -v_x}$$
+            <p>Si $f = u + iv$ es derivable en un punto, en ese punto se cumplen las dos. Y al revés: si se cumplen y las parciales son continuas, $f$ es derivable. Si se cumplen en toda una región, $f$ es <strong>analítica</strong> ahí.</p>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">De dónde salen (en una frase)</span>
+            <p>Son la condición del tema 1 escrita con $u$ y $v$: calcular el límite por el eje real da $u_x + i v_x$; por el eje imaginario da $v_y - i u_y$. Igualando partes reales e imaginarias salen las dos ecuaciones.</p>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo comprobar si una función es analítica</span>
+            <ol>
+                <li>Obtén $u$ y $v$.</li>
+                <li>Calcula las cuatro parciales $u_x$, $u_y$, $v_x$, $v_y$.</li>
+                <li>Comprueba $u_x = v_y$ <strong>y</strong> $u_y = -v_x$. Fíjate en el signo menos de la segunda.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1: $f(z) = z^2$ sí es analítica</span>
+            <p>Con las parciales de la sección 2:</p>
+            $$u_x = 2x = v_y \;\checkmark \qquad u_y = -2y = -v_x \;\checkmark$$
+            <p>Se cumplen en todo el plano: $z^2$ es analítica en todo $\mathbb{C}$.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: $f(z) = \bar{z}$ no lo es</span>
+            <p>$\bar{z} = x - iy$, así que $u = x$, $v = -y$. Entonces $u_x = 1$ pero $v_y = -1$. La primera ecuación falla en todos los puntos: no es derivable en ningún lado (lo mismo que viste en el tema 1).</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 3: $f(z) = |z|^2$ solo en el origen</span>
+            <p>$|z|^2 = x^2 + y^2$, así que $u = x^2 + y^2$, $v = 0$. CR pide $2x = 0$ y $2y = 0$: solo se cumple en $x = 0$, $y = 0$. Por eso solo es derivable en $z_0 = 0$.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="cr-4">
+        <h3><span class="num">4</span> Hallar una constante para que $f$ sea analítica</h3>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Identifica $u$ (lo que está fuera de la $i$) y $v$ (lo que multiplica a la $i$).</li>
+                <li>Escribe la ecuación de CR donde aparece la constante. Suele ser $u_x = v_y$.</li>
+                <li>Despeja la constante y comprueba la otra ecuación.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Determina $k$ para que $f(x + iy) = (3x + 2y) + i(-2x + ky)$ sea analítica en todo $\mathbb{C}$.</p>
+            <ol class="pasos">
+                <li>$u = 3x + 2y$ y $v = -2x + ky$.</li>
+                <li>Primera ecuación: $u_x = 3$ y $v_y = k$. Para que sean iguales, $k = 3$.</li>
+                <li>Comprueba la segunda: $u_y = 2$ y $-v_x = -(-2) = 2$ ✓.</li>
+            </ol>
+            <div class="resultado">$k = 3$</div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="cr-5">
+        <h3><span class="num">5</span> Calcular $f'(z)$ con $u_x + i\,v_x$</h3>
+
+        <p>Si $f$ es analítica, su derivada se obtiene directamente de las parciales respecto a $x$:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Derivada a partir de $u$ y $v$</span>
+            $$f'(z) = \hl{u_x} + i\,\ok{v_x}$$
+            <p>(Por CR también es igual a $v_y - i\,u_y$; usa la que te resulte más cómoda.)</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Dada la función analítica $f(x + iy) = 3(x^2 - y^2) + i(6xy)$, calcula $f'(1 - 2i)$.</p>
+            <ol class="pasos">
+                <li>$u = 3x^2 - 3y^2 \Rightarrow u_x = 6x$.</li>
+                <li>$v = 6xy \Rightarrow v_x = 6y$.</li>
+                <li>En $1 - 2i$ tenemos $x = 1$, $y = -2$: $u_x = 6$, $v_x = -12$.</li>
+            </ol>
+            <div class="resultado">$f'(1 - 2i) = 6 - 12i$</div>
+            <p>Comprobación: esta $f$ es $3z^2$, y $(3z^2)' = 6z = 6(1 - 2i) = 6 - 12i$ ✓.</p>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="cr-6">
+        <h3><span class="num">6</span> Ecuación de Laplace y funciones armónicas</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Ecuación de Laplace</span>
+            $$\nabla^2 u = u_{xx} + u_{yy} = 0$$
+            <p>Una función $u(x, y)$ que la cumple se llama <strong>armónica</strong>. Si $f = u + iv$ es analítica, tanto $u$ como $v$ son armónicas.</p>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo comprobar si $u$ es armónica</span>
+            <ol>
+                <li>Deriva dos veces respecto a $x$: $u_{xx}$.</li>
+                <li>Deriva dos veces respecto a $y$: $u_{yy}$.</li>
+                <li>Súmalas. Si da 0 para todo $x$, $y$, es armónica.</li>
+            </ol>
+        </div>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>$u(x, y)$</th><th>$u_{xx}$</th><th>$u_{yy}$</th><th>$u_{xx} + u_{yy}$</th><th>¿Armónica?</th></tr></thead>
+                <tbody>
+                    <tr><td>$2x^2 - 2y^2 + 2x$</td><td>$4$</td><td>$-4$</td><td>$0$</td><td>$\ok{\text{Sí}}$</td></tr>
+                    <tr><td>$2x^2 + 2y^2$</td><td>$4$</td><td>$4$</td><td>$8$</td><td>$\mal{\text{No}}$</td></tr>
+                    <tr><td>$x^3 + y^3$</td><td>$6x$</td><td>$6y$</td><td>$6x + 6y$</td><td>$\mal{\text{No}}$</td></tr>
+                    <tr><td>$e^x + e^y$</td><td>$e^x$</td><td>$e^y$</td><td>$e^x + e^y$</td><td>$\mal{\text{No}}$</td></tr>
+                    <tr><td>$xy$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$\ok{\text{Sí}}$</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">Pista rápida</span>
+            <p>En los polinomios de grado 2, mira los términos $x^2$ y $y^2$: si sus coeficientes son <strong>opuestos</strong> ($ax^2 - ay^2$), se cancelan en Laplace. Los términos de grado 1 ($2x$, $3y$) y los productos $xy$ no afectan.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 7 -->
+    <section class="leccion-seccion" id="cr-7">
+        <h3><span class="num">7</span> La armónica conjugada</h3>
+
+        <p>Si te dan una $u$ armónica, puedes encontrar la $v$ que la acompaña para formar una función analítica $f = u + iv$. Esa $v$ se llama <strong>armónica conjugada</strong> de $u$ y se obtiene con CR.</p>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Calcula $u_x$. Por CR, $v_y = u_x$: <strong>integra respecto a $y$</strong>. Aparece una «constante» que puede depender de $x$: $g(x)$.</li>
+                <li>Deriva el resultado respecto a $x$ y usa la otra ecuación, $v_x = -u_y$, para encontrar $g'(x)$.</li>
+                <li>Integra $g'(x)$ y escribe $v$ completa, con $+\,C$.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Si $u(x, y) = 4xy$ es la parte real de una función analítica, ¿cuál es su armónica conjugada $v$?</p>
+            <ol class="pasos">
+                <li>$u_x = 4y$, así que $v_y = 4y$. Integrando en $y$: $v = 2y^2 + g(x)$.</li>
+                <li>$u_y = 4x$. Debe cumplirse $v_x = -u_y = -4x$. Como $v_x = g'(x)$, entonces $g'(x) = -4x$.</li>
+                <li>Integrando: $g(x) = -2x^2 + C$.</li>
+            </ol>
+            <div class="resultado">$v(x, y) = 2y^2 - 2x^2 + C$</div>
+            <p>Comprobación: $u_x = 4y = v_y$ ✓ y $u_y = 4x = -v_x = -(-4x)$ ✓.</p>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Patrón del examen</span>
+            $$u = kxy \quad\Rightarrow\quad v = \frac{k}{2}y^2 - \frac{k}{2}x^2 + C$$
+        </div>
+
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <ul>
+                <li><strong>«Determina el valor de $k$ para que $f(z)$ sea analítica»</strong> → $u_x = v_y$ (sección 4).</li>
+                <li><strong>«Dada la función analítica…, calcula $f'(z_0)$»</strong> → $u_x + i v_x$ en el punto (sección 5).</li>
+                <li><strong>«¿Cuál satisface la ecuación de Laplace?»</strong> → calcula $u_{xx} + u_{yy}$ de cada opción (sección 6).</li>
+                <li><strong>«¿Cuál es su armónica conjugada?»</strong> → integra con CR o comprueba cada opción con CR (sección 7).</li>
+            </ul>
+            <p>Truco para las dos últimas: en lugar de calcular desde cero, <strong>prueba cada opción</strong>. Solo una cumplirá la condición.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 8 -->
+    <section class="leccion-seccion" id="cr-8">
+        <h3><span class="num">8</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) Halla $k$: $f(x + iy) = (-4x + 5y) + i(-5x + ky)$ <span class="ver">Ver solución</span></summary>
+            <div><p>$u_x = -4$, $v_y = k$, así que $k = -4$. Comprobación: $u_y = 5$ y $-v_x = -(-5) = 5$ ✓.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) $f = 2(x^2 - y^2) + i(4xy)$. Calcula $f'(-1 + 2i)$. <span class="ver">Ver solución</span></summary>
+            <div><p>$u_x = 4x = -4$, $v_x = 4y = 8$. $f'(-1 + 2i) = -4 + 8i$. (Es $f = 2z^2$, $f' = 4z$ ✓.)</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) ¿Es armónica $u = 5x^2 - 5y^2 + 3y$? <span class="ver">Ver solución</span></summary>
+            <div><p>$u_{xx} = 10$, $u_{yy} = -10$. Suma 0: sí es armónica.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) Armónica conjugada de $u = 6xy$ <span class="ver">Ver solución</span></summary>
+            <div><p>$v_y = u_x = 6y \Rightarrow v = 3y^2 + g(x)$. $g'(x) = -u_y = -6x \Rightarrow g = -3x^2$. $v = 3y^2 - 3x^2 + C$.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li>$f = u + iv$: $u$ es la parte sin $i$, $v$ la que multiplica a $i$.</li>
+            <li>Cauchy-Riemann: $u_x = v_y$ y $u_y = -v_x$.</li>
+            <li>$f'(z) = u_x + i\,v_x$.</li>
+            <li>Armónica: $u_{xx} + u_{yy} = 0$. Conjugada: se construye integrando con CR.</li>
+        </ul>
+        <p>Con los tres temas de Derivación ya puedes hacer el <strong>Test</strong> del módulo.</p>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('derivacion-nivel-medio'); window.scrollTo({top: 0, behavior: 'smooth'}); }">← Anterior: Derivación nivel medio</button>
+        <button class="siguiente" onclick="regresarAlasTarjetas()">Ir a los temas y al Test →</button>
+    </div>
+</div>

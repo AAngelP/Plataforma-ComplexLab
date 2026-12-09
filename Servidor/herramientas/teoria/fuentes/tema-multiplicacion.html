@@ -1,0 +1,407 @@
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Álgebra Compleja · Tema 2 de 3</span><span>Lectura: 30 min</span></div>
+        <h2>Multiplicación y forma polar</h2>
+        <p class="leccion-entrada">Hay dos maneras de escribir un número complejo: con sus coordenadas ($a + bi$) o con su distancia y su ángulo ($re^{i\theta}$). Aprenderás a multiplicar en las dos y a pasar de una a otra.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Multiplicar dos complejos en forma $a + bi$.</li>
+                <li>Calcular el módulo $r$ y el argumento $\theta$ de un complejo.</li>
+                <li>Convertir de forma polar a rectangular y al revés.</li>
+                <li>Multiplicar en forma polar en una sola línea.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>El tema 1: $i^2 = -1$ y la forma $a + bi$.</li>
+                <li>Multiplicar binomios: $(x + 2)(x - 3)$.</li>
+                <li>Sumar fracciones con el mismo denominador.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('mul-1').scrollIntoView({behavior:'smooth'})">Multiplicar a + bi</button></li>
+            <li><button onclick="document.getElementById('mul-2').scrollIntoView({behavior:'smooth'})">Módulo y argumento</button></li>
+            <li><button onclick="document.getElementById('mul-3').scrollIntoView({behavior:'smooth'})">Tabla de ángulos</button></li>
+            <li><button onclick="document.getElementById('mul-4').scrollIntoView({behavior:'smooth'})">Forma polar</button></li>
+            <li><button onclick="document.getElementById('mul-5').scrollIntoView({behavior:'smooth'})">Polar → rectangular</button></li>
+            <li><button onclick="document.getElementById('mul-6').scrollIntoView({behavior:'smooth'})">Rectangular → polar</button></li>
+            <li><button onclick="document.getElementById('mul-7').scrollIntoView({behavior:'smooth'})">Multiplicar en polar</button></li>
+            <li><button onclick="document.getElementById('mul-8').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="mul-1">
+        <h3><span class="num">1</span> Multiplicar en forma $a + bi$</h3>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>Se multiplica igual que dos binomios del álgebra: <strong>cada término por cada término</strong>. Al final aparece $i^2$, que se cambia por $-1$, y se agrupan reales con reales e imaginarios con imaginarios.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1, paso a paso</span>
+            <p class="enunciado">Calcula $(2 + 3i)(4 - i)$.</p>
+            <ol class="pasos">
+                <li>Multiplica cada término del primero por cada término del segundo:
+                    $$2 \cdot 4 + 2 \cdot (-i) + 3i \cdot 4 + 3i \cdot (-i) = 8 - 2i + 12i - 3\hl{i^2}$$</li>
+                <li>Cambia $\hl{i^2}$ por $-1$: $-3i^2 = -3(-1) = +3$.
+                    $$8 - 2i + 12i + 3$$</li>
+                <li>Agrupa: reales $8 + 3 = 11$; imaginarios $-2i + 12i = 10i$.</li>
+            </ol>
+            <div class="resultado">$(2 + 3i)(4 - i) = 11 + 10i$</div>
+        </div>
+
+        <p>Si haces lo mismo con letras, obtienes una fórmula que puedes usar directamente:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Fórmula del producto</span>
+            $$(a + bi)(c + di) = (\hl{ac - bd}) + (\ok{ad + bc})\,i$$
+            <p>Parte real: «primeros por primeros <strong>menos</strong> segundos por segundos». Parte imaginaria: «los productos cruzados, <strong>sumados</strong>».</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: con la fórmula</span>
+            <p class="enunciado">Calcula $(-2 + 3i)(1 - 4i)$.</p>
+            <ol class="pasos">
+                <li>Identifica: $a = -2$, $b = 3$, $c = 1$, $d = -4$.</li>
+                <li>Parte real: $ac - bd = (-2)(1) - (3)(-4) = -2 + 12 = 10$.</li>
+                <li>Parte imaginaria: $ad + bc = (-2)(-4) + (3)(1) = 8 + 3 = 11$.</li>
+            </ol>
+            <div class="resultado">$(-2 + 3i)(1 - 4i) = 10 + 11i$</div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="mul-2">
+        <h3><span class="num">2</span> Módulo y argumento</h3>
+
+        <p>Otra forma de ubicar un punto es decir <strong>qué tan lejos está del origen</strong> y <strong>en qué dirección</strong>. Esas dos medidas tienen nombre:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Módulo $r$ y argumento $\theta$ de $z = a + bi$</span>
+            $$r = |z| = \sqrt{a^2 + b^2}$$
+            <p>$r$ es la longitud de la flecha (siempre positiva). $\theta$ es el ángulo que forma la flecha con el eje real positivo, medido <strong>en sentido contrario a las manecillas del reloj</strong>. En este curso $\theta$ se da entre $0$ y $2\pi$.</p>
+        </div>
+
+        <figure>
+            <svg viewBox="0 0 300 230" role="img" aria-label="Módulo r y argumento theta del número 1 + raíz de 3 i">
+                <line class="eje" x1="20" y1="190" x2="280" y2="190"/>
+                <line class="eje" x1="70" y1="220" x2="70" y2="15"/>
+                <text x="268" y="208" class="suave">Re</text>
+                <text x="76" y="24" class="suave">Im</text>
+                <line class="guia" x1="140" y1="190" x2="140" y2="68.8"/>
+                <line class="vec-azul" x1="70" y1="190" x2="140" y2="68.8"/>
+                <circle class="punto-azul" cx="140" cy="68.8" r="6"/>
+                <path class="vec-ambar" d="M 110 190 A 40 40 0 0 0 90 155.4"/>
+                <text x="114" y="170" class="mat" fill="#f7d36b">θ</text>
+                <text x="78" y="120" class="mat">r</text>
+                <text x="150" y="62" class="mat">z = 1 + √3 i</text>
+                <text x="145" y="135" class="suave">b = √3</text>
+                <text x="92" y="208" class="suave">a = 1</text>
+            </svg>
+            <figcaption>Para $z = 1 + \sqrt{3}\,i$: $r = \sqrt{1 + 3} = 2$ y $\theta = \pi/3$ (60°).</figcaption>
+        </figure>
+
+        <h5>Recordatorio: radianes</h5>
+        <p>Los ángulos se miden en <strong>radianes</strong>. Basta con recordar que $\pi$ radianes son $180°$; todo lo demás sale de ahí:</p>
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Grados</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th><th>270°</th><th>360°</th></tr></thead>
+                <tbody><tr><th>Radianes</th><td>$0$</td><td>$\frac{\pi}{6}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{3}$</td><td>$\frac{\pi}{2}$</td><td>$\pi$</td><td>$\frac{3\pi}{2}$</td><td>$2\pi$</td></tr></tbody>
+            </table>
+        </div>
+        <p>Una vuelta completa son $2\pi$. Por eso $2\pi$ y $0$ son la misma dirección.</p>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="mul-3">
+        <h3><span class="num">3</span> La tabla de ángulos que vas a usar</h3>
+
+        <p>Para pasar de una forma a otra necesitas el coseno y el seno de los ángulos «famosos». Solo hace falta memorizar el primer cuadrante; el resto son los mismos números con otro signo.</p>
+
+        <div class="idea">
+            <span class="etiqueta">Truco para memorizar el primer cuadrante</span>
+            <p>Los senos de $\frac{\pi}{6}, \frac{\pi}{4}, \frac{\pi}{3}$ son $\frac{\sqrt{1}}{2}, \frac{\sqrt{2}}{2}, \frac{\sqrt{3}}{2}$ (la raíz sube 1, 2, 3). Los cosenos son los mismos al revés: $\frac{\sqrt{3}}{2}, \frac{\sqrt{2}}{2}, \frac{\sqrt{1}}{2}$</p>
+        </div>
+
+        <p><strong>Signos por cuadrante</strong> (el coseno es la parte horizontal y el seno la vertical):</p>
+        <ul>
+            <li>Cuadrante I ($0$ a $\pi/2$): coseno $+$, seno $+$.</li>
+            <li>Cuadrante II ($\pi/2$ a $\pi$): coseno $-$, seno $+$.</li>
+            <li>Cuadrante III ($\pi$ a $3\pi/2$): coseno $-$, seno $-$.</li>
+            <li>Cuadrante IV ($3\pi/2$ a $2\pi$): coseno $+$, seno $-$.</li>
+        </ul>
+
+        <p>La tabla completa, con una columna extra que te ahorra trabajo: el número de módulo 2 en cada dirección (para módulo 4, duplica).</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>$\theta$</th><th>Grados</th><th>$\cos\theta$</th><th>$\sen\theta$</th><th>$2e^{i\theta}$ en forma $a + bi$</th></tr></thead>
+                <tbody>
+                    <tr><td>$0$</td><td>0°</td><td>$1$</td><td>$0$</td><td>$2$</td></tr>
+                    <tr><td>$\frac{\pi}{6}$</td><td>30°</td><td>$\frac{\sqrt{3}}{2}$</td><td>$\frac{1}{2}$</td><td>$\sqrt{3} + i$</td></tr>
+                    <tr><td>$\frac{\pi}{4}$</td><td>45°</td><td>$\frac{\sqrt{2}}{2}$</td><td>$\frac{\sqrt{2}}{2}$</td><td>$\sqrt{2} + \sqrt{2}\,i$</td></tr>
+                    <tr><td>$\frac{\pi}{3}$</td><td>60°</td><td>$\frac{1}{2}$</td><td>$\frac{\sqrt{3}}{2}$</td><td>$1 + \sqrt{3}\,i$</td></tr>
+                    <tr><td>$\frac{\pi}{2}$</td><td>90°</td><td>$0$</td><td>$1$</td><td>$2i$</td></tr>
+                    <tr><td>$\frac{2\pi}{3}$</td><td>120°</td><td>$-\frac{1}{2}$</td><td>$\frac{\sqrt{3}}{2}$</td><td>$-1 + \sqrt{3}\,i$</td></tr>
+                    <tr><td>$\frac{3\pi}{4}$</td><td>135°</td><td>$-\frac{\sqrt{2}}{2}$</td><td>$\frac{\sqrt{2}}{2}$</td><td>$-\sqrt{2} + \sqrt{2}\,i$</td></tr>
+                    <tr><td>$\frac{5\pi}{6}$</td><td>150°</td><td>$-\frac{\sqrt{3}}{2}$</td><td>$\frac{1}{2}$</td><td>$-\sqrt{3} + i$</td></tr>
+                    <tr><td>$\pi$</td><td>180°</td><td>$-1$</td><td>$0$</td><td>$-2$</td></tr>
+                    <tr><td>$\frac{7\pi}{6}$</td><td>210°</td><td>$-\frac{\sqrt{3}}{2}$</td><td>$-\frac{1}{2}$</td><td>$-\sqrt{3} - i$</td></tr>
+                    <tr><td>$\frac{5\pi}{4}$</td><td>225°</td><td>$-\frac{\sqrt{2}}{2}$</td><td>$-\frac{\sqrt{2}}{2}$</td><td>$-\sqrt{2} - \sqrt{2}\,i$</td></tr>
+                    <tr><td>$\frac{4\pi}{3}$</td><td>240°</td><td>$-\frac{1}{2}$</td><td>$-\frac{\sqrt{3}}{2}$</td><td>$-1 - \sqrt{3}\,i$</td></tr>
+                    <tr><td>$\frac{3\pi}{2}$</td><td>270°</td><td>$0$</td><td>$-1$</td><td>$-2i$</td></tr>
+                    <tr><td>$\frac{5\pi}{3}$</td><td>300°</td><td>$\frac{1}{2}$</td><td>$-\frac{\sqrt{3}}{2}$</td><td>$1 - \sqrt{3}\,i$</td></tr>
+                    <tr><td>$\frac{7\pi}{4}$</td><td>315°</td><td>$\frac{\sqrt{2}}{2}$</td><td>$-\frac{\sqrt{2}}{2}$</td><td>$\sqrt{2} - \sqrt{2}\,i$</td></tr>
+                    <tr><td>$\frac{11\pi}{6}$</td><td>330°</td><td>$\frac{\sqrt{3}}{2}$</td><td>$-\frac{1}{2}$</td><td>$\sqrt{3} - i$</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="mul-4">
+        <h3><span class="num">4</span> Forma polar y forma exponencial</h3>
+
+        <p>Si conoces $r$ y $\theta$, las coordenadas del punto son $a = r\cos\theta$ y $b = r\sen\theta$. Al sustituirlas en $a + bi$ sale la <strong>forma polar</strong>, que casi siempre se abrevia con la <strong>forma exponencial</strong>:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Las tres formas del mismo número</span>
+            $$z = a + bi = r(\cos\theta + i\sen\theta) = \hl{r\,e^{i\theta}}$$
+            <p>La igualdad $e^{i\theta} = \cos\theta + i\sen\theta$ se llama <strong>fórmula de Euler</strong>. Para este curso basta con verla como una abreviatura: $re^{i\theta}$ significa «módulo $r$, ángulo $\theta$».</p>
+        </div>
+
+        <div class="nota">
+            <p><strong>Cómo se escribe en el examen:</strong> $2e^{i\pi/3}$ aparece como <code>2e^(iπ/3)</code>, y $4e^{i3\pi/4}$ como <code>4e^(i3π/4)</code>. El número de adelante es el módulo; lo que va después de $i$ en el exponente es el ángulo.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="mul-5">
+        <h3><span class="num">5</span> De forma polar a rectangular</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Conversión</span>
+            $$a = r\cos\theta \qquad b = r\sen\theta$$
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Lee $r$ y $\theta$ de $re^{i\theta}$.</li>
+                <li>Busca $\cos\theta$ y $\sen\theta$ en la tabla (fíjate en los signos).</li>
+                <li>Multiplica cada uno por $r$ y escribe $a + bi$.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Convierte $4e^{i5\pi/6}$ a forma rectangular.</p>
+            <ol class="pasos">
+                <li>$r = 4$, $\theta = \frac{5\pi}{6}$ (150°, segundo cuadrante: coseno negativo, seno positivo).</li>
+                <li>Tabla: $\cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2}$, $\sen\frac{5\pi}{6} = \frac{1}{2}$.</li>
+                <li>$a = 4 \cdot \left(-\frac{\sqrt{3}}{2}\right) = -2\sqrt{3}$ y $b = 4 \cdot \frac{1}{2} = 2$.</li>
+            </ol>
+            <div class="resultado">$4e^{i5\pi/6} = -2\sqrt{3} + 2i$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: sobre un eje</span>
+            <p class="enunciado">Convierte $2e^{i3\pi/2}$.</p>
+            <ol class="pasos">
+                <li>$\cos\frac{3\pi}{2} = 0$ y $\sen\frac{3\pi}{2} = -1$.</li>
+                <li>$a = 0$, $b = 2(-1) = -2$.</li>
+            </ol>
+            <div class="resultado">$2e^{i3\pi/2} = -2i$</div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="mul-6">
+        <h3><span class="num">6</span> De forma rectangular a polar</h3>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>Si divides $a$ y $b$ entre $r$, obtienes justo $\cos\theta$ y $\sen\theta$. Después solo buscas en la tabla qué ángulo tiene esos dos valores. Así no necesitas calculadora.</p>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Calcula el módulo: $r = \sqrt{a^2 + b^2}$.</li>
+                <li>Calcula $\cos\theta = \frac{a}{r}$ y $\sen\theta = \frac{b}{r}$.</li>
+                <li>Busca en la tabla el ángulo que tiene <strong>ese coseno y ese seno a la vez</strong>.</li>
+                <li>Escribe $re^{i\theta}$.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Convierte $z = -1 + \sqrt{3}\,i$ a forma polar.</p>
+            <ol class="pasos">
+                <li>$r = \sqrt{(-1)^2 + (\sqrt{3})^2} = \sqrt{1 + 3} = 2$.</li>
+                <li>$\cos\theta = -\frac{1}{2}$ y $\sen\theta = \frac{\sqrt{3}}{2}$.</li>
+                <li>En la tabla, el ángulo con coseno $-\frac{1}{2}$ y seno $\frac{\sqrt{3}}{2}$ es $\frac{2\pi}{3}$.</li>
+            </ol>
+            <div class="resultado">$-1 + \sqrt{3}\,i = 2e^{i2\pi/3}$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: cuarto cuadrante</span>
+            <p class="enunciado">Convierte $z = 2\sqrt{2} - 2\sqrt{2}\,i$.</p>
+            <ol class="pasos">
+                <li>$r = \sqrt{(2\sqrt{2})^2 + (2\sqrt{2})^2} = \sqrt{8 + 8} = \sqrt{16} = 4$.</li>
+                <li>$\cos\theta = \frac{2\sqrt{2}}{4} = \frac{\sqrt{2}}{2}$ y $\sen\theta = -\frac{\sqrt{2}}{2}$.</li>
+                <li>Coseno positivo y seno negativo: cuarto cuadrante. El ángulo es $\frac{7\pi}{4}$.</li>
+            </ol>
+            <div class="resultado">$2\sqrt{2} - 2\sqrt{2}\,i = 4e^{i7\pi/4}$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 3: un número real negativo</span>
+            <p class="enunciado">Convierte $z = -4$.</p>
+            <ol class="pasos">
+                <li>$r = \sqrt{16 + 0} = 4$.</li>
+                <li>$\cos\theta = -1$, $\sen\theta = 0$: el ángulo es $\pi$ (apunta a la izquierda).</li>
+            </ol>
+            <div class="resultado">$-4 = 4e^{i\pi}$</div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 7 -->
+    <section class="leccion-seccion" id="mul-7">
+        <h3><span class="num">7</span> Multiplicar en forma polar</h3>
+
+        <p>Aquí está la gran ventaja de la forma polar. Con las leyes de los exponentes ($e^{x}e^{y} = e^{x+y}$):</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Producto en forma polar</span>
+            $$\left(r_1 e^{i\theta_1}\right)\left(r_2 e^{i\theta_2}\right) = \hl{r_1 r_2}\; e^{i(\ok{\theta_1 + \theta_2})}$$
+            <p>Los módulos <strong>se multiplican</strong> y los ángulos <strong>se suman</strong>. Si la suma llega a $2\pi$ o más, réstale $2\pi$ para dejarla entre $0$ y $2\pi$.</p>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">Lo que significa en el dibujo</span>
+            <p>Multiplicar por $r_2 e^{i\theta_2}$ es <strong>estirar</strong> la flecha $r_2$ veces y <strong>girarla</strong> un ángulo $\theta_2$. Por ejemplo, multiplicar por $i = e^{i\pi/2}$ gira cualquier número 90°.</p>
+        </div>
+
+        <h5>Truco para sumar ángulos: cuenta en doceavos de $\pi$</h5>
+        <p>Todos los ángulos de la tabla son múltiplos de $\frac{\pi}{12}$. Pásalos a doceavos, suma los numeradores y simplifica al final:</p>
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Ángulo</th><td>$\frac{\pi}{6}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{3}$</td><td>$\frac{\pi}{2}$</td><td>$\frac{2\pi}{3}$</td><td>$\frac{3\pi}{4}$</td><td>$\frac{5\pi}{6}$</td><td>$\pi$</td><td>$2\pi$</td></tr></thead>
+                <tbody><tr><th>En doceavos</th><td>$\frac{2\pi}{12}$</td><td>$\frac{3\pi}{12}$</td><td>$\frac{4\pi}{12}$</td><td>$\frac{6\pi}{12}$</td><td>$\frac{8\pi}{12}$</td><td>$\frac{9\pi}{12}$</td><td>$\frac{10\pi}{12}$</td><td>$\frac{12\pi}{12}$</td><td>$\frac{24\pi}{12}$</td></tr></tbody>
+            </table>
+        </div>
+        <p>Si la suma pasa de $\frac{24\pi}{12}$, resta 24 al numerador.</p>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Calcula $\left(2e^{i\pi/3}\right)\left(4e^{i3\pi/2}\right)$.</p>
+            <ol class="pasos">
+                <li>Módulos: $2 \cdot 4 = 8$.</li>
+                <li>Ángulos en doceavos: $\frac{4\pi}{12} + \frac{18\pi}{12} = \frac{22\pi}{12} = \frac{11\pi}{6}$. Es menor que $2\pi$, así que se queda.</li>
+            </ol>
+            <div class="resultado">$8e^{i11\pi/6}$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: el ángulo se pasa de $2\pi$</span>
+            <p class="enunciado">Calcula $\left(4e^{i7\pi/4}\right)\left(2e^{i\pi/2}\right)$.</p>
+            <ol class="pasos">
+                <li>Módulos: $4 \cdot 2 = 8$.</li>
+                <li>Ángulos: $\frac{21\pi}{12} + \frac{6\pi}{12} = \frac{27\pi}{12}$.</li>
+                <li>Se pasa de $\frac{24\pi}{12}$: $\frac{27\pi}{12} - \frac{24\pi}{12} = \frac{3\pi}{12} = \frac{\pi}{4}$.</li>
+            </ol>
+            <div class="resultado">$8e^{i\pi/4}$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 3: da una vuelta exacta</span>
+            <p class="enunciado">Calcula $\left(4e^{i5\pi/4}\right)\left(4e^{i3\pi/4}\right)$.</p>
+            <ol class="pasos">
+                <li>Módulos: $16$. Ángulos: $\frac{15\pi}{12} + \frac{9\pi}{12} = \frac{24\pi}{12} = 2\pi$, que equivale a $0$.</li>
+            </ol>
+            <div class="resultado">$16e^{i0}$ (es decir, el número real $16$)</div>
+        </div>
+
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <p>Este tema cubre cuatro tipos de pregunta. Para cada uno, qué hacer:</p>
+            <ul>
+                <li><em>«Multiplica los siguientes números complejos: $(3 - 2i)(-1 + 4i)$»</em> → fórmula $(ac - bd) + (ad + bc)i$ (sección 1).</li>
+                <li><em>«Multiplica utilizando la forma polar: <code>(2e^(iπ/6))(4e^(i2π/3))</code>»</em> → multiplica módulos y suma ángulos (sección 7).</li>
+                <li><em>«Convierte a forma rectangular: <code>4e^(i4π/3)</code>»</em> → tabla, $a = r\cos\theta$, $b = r\sen\theta$ (sección 5).</li>
+                <li><em>«Convierte a forma polar: $z = -\sqrt{3} - i$»</em> → $r$, luego $\cos\theta$ y $\sen\theta$, luego tabla (sección 6).</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================================================== 8 -->
+    <section class="leccion-seccion" id="mul-8">
+        <h3><span class="num">8</span> Practica</h3>
+        <p>Son justo los ejemplos de la caja anterior. Resuélvelos y abre la solución.</p>
+
+        <details class="practica">
+            <summary>a) $(3 - 2i)(-1 + 4i)$ <span class="ver">Ver solución</span></summary>
+            <div>
+                <p>$a = 3$, $b = -2$, $c = -1$, $d = 4$.</p>
+                <p>Real: $ac - bd = (3)(-1) - (-2)(4) = -3 + 8 = 5$. Imaginaria: $ad + bc = (3)(4) + (-2)(-1) = 12 + 2 = 14$.</p>
+                <p>Resultado: $5 + 14i$.</p>
+            </div>
+        </details>
+        <details class="practica">
+            <summary>b) $\left(2e^{i\pi/6}\right)\left(4e^{i2\pi/3}\right)$ <span class="ver">Ver solución</span></summary>
+            <div><p>Módulos: $8$. Ángulos: $\frac{2\pi}{12} + \frac{8\pi}{12} = \frac{10\pi}{12} = \frac{5\pi}{6}$. Resultado: $8e^{i5\pi/6}$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) Convierte $4e^{i4\pi/3}$ a forma rectangular <span class="ver">Ver solución</span></summary>
+            <div><p>$\cos\frac{4\pi}{3} = -\frac{1}{2}$, $\sen\frac{4\pi}{3} = -\frac{\sqrt{3}}{2}$. Entonces $a = -2$, $b = -2\sqrt{3}$. Resultado: $-2 - 2\sqrt{3}\,i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) Convierte $-\sqrt{3} - i$ a forma polar <span class="ver">Ver solución</span></summary>
+            <div><p>$r = \sqrt{3 + 1} = 2$. $\cos\theta = -\frac{\sqrt{3}}{2}$, $\sen\theta = -\frac{1}{2}$: tercer cuadrante, $\theta = \frac{7\pi}{6}$. Resultado: $2e^{i7\pi/6}$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>e) $\left(4e^{i5\pi/3}\right)\left(4e^{i5\pi/6}\right)$ <span class="ver">Ver solución</span></summary>
+            <div><p>Módulos: $16$. Ángulos: $\frac{20\pi}{12} + \frac{10\pi}{12} = \frac{30\pi}{12}$; restamos $\frac{24\pi}{12}$: $\frac{6\pi}{12} = \frac{\pi}{2}$. Resultado: $16e^{i\pi/2}$.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li>Rectangular: $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$.</li>
+            <li>Módulo $r = \sqrt{a^2 + b^2}$; argumento $\theta$ entre $0$ y $2\pi$.</li>
+            <li>$re^{i\theta} = r\cos\theta + i\,r\sen\theta$.</li>
+            <li>Rectangular → polar: $\cos\theta = a/r$, $\sen\theta = b/r$ y busca en la tabla.</li>
+            <li>Polar: módulos se multiplican, ángulos se suman (resta $2\pi$ si te pasas).</li>
+        </ul>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('suma-compleja'); window.scrollTo({top: 0, behavior: 'smooth'}); }">← Anterior: Números complejos y suma</button>
+        <button class="siguiente" onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('teorema-demoivre'); window.scrollTo({top: 0, behavior: 'smooth'}); }">Siguiente: Teorema de De Moivre →</button>
+    </div>
+</div>

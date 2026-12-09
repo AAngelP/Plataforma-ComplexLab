@@ -1,0 +1,408 @@
+<!-- Archivo generado por herramientas/teoria/construir.py a partir de herramientas/teoria/fuentes/tema-multiplicacion.html. Edita la fuente y vuelve a construir. -->
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Álgebra Compleja · Tema 2 de 3</span><span>Lectura: 30 min</span></div>
+        <h2>Multiplicación y forma polar</h2>
+        <p class="leccion-entrada">Hay dos maneras de escribir un número complejo: con sus coordenadas (<math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math>) o con su distancia y su ángulo (<math><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></math>). Aprenderás a multiplicar en las dos y a pasar de una a otra.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Multiplicar dos complejos en forma <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math>.</li>
+                <li>Calcular el módulo <math><mi>r</mi></math> y el argumento <math><mi>θ</mi></math> de un complejo.</li>
+                <li>Convertir de forma polar a rectangular y al revés.</li>
+                <li>Multiplicar en forma polar en una sola línea.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>El tema 1: <math><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math> y la forma <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math>.</li>
+                <li>Multiplicar binomios: <math><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></math>.</li>
+                <li>Sumar fracciones con el mismo denominador.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('mul-1').scrollIntoView({behavior:'smooth'})">Multiplicar a + bi</button></li>
+            <li><button onclick="document.getElementById('mul-2').scrollIntoView({behavior:'smooth'})">Módulo y argumento</button></li>
+            <li><button onclick="document.getElementById('mul-3').scrollIntoView({behavior:'smooth'})">Tabla de ángulos</button></li>
+            <li><button onclick="document.getElementById('mul-4').scrollIntoView({behavior:'smooth'})">Forma polar</button></li>
+            <li><button onclick="document.getElementById('mul-5').scrollIntoView({behavior:'smooth'})">Polar → rectangular</button></li>
+            <li><button onclick="document.getElementById('mul-6').scrollIntoView({behavior:'smooth'})">Rectangular → polar</button></li>
+            <li><button onclick="document.getElementById('mul-7').scrollIntoView({behavior:'smooth'})">Multiplicar en polar</button></li>
+            <li><button onclick="document.getElementById('mul-8').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="mul-1">
+        <h3><span class="num">1</span> Multiplicar en forma <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math></h3>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>Se multiplica igual que dos binomios del álgebra: <strong>cada término por cada término</strong>. Al final aparece <math><msup><mi>i</mi><mn>2</mn></msup></math>, que se cambia por <math><mo form="prefix">−</mo><mn>1</mn></math>, y se agrupan reales con reales e imaginarios con imaginarios.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1, paso a paso</span>
+            <p class="enunciado">Calcula <math><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>4</mn><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo></math>.</p>
+            <ol class="pasos">
+                <li>Multiplica cada término del primero por cada término del segundo:
+                    <math display="block"><mn>2</mn><mo>·</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>·</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mi>i</mi><mo>·</mo><mn>4</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo>·</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>8</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>12</mn><mi>i</mi><mo>−</mo><mn>3</mn><mrow class="m-hl"><mrow><msup><mi>i</mi><mn>2</mn></msup></mrow></mrow></math></li>
+                <li>Cambia <math><mrow class="m-hl"><mrow><msup><mi>i</mi><mn>2</mn></msup></mrow></mrow></math> por <math><mo form="prefix">−</mo><mn>1</mn></math>: <math><mo form="prefix">−</mo><mn>3</mn><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><mn>3</mn><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">+</mo><mn>3</mn></math>.
+                    <math display="block"><mn>8</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>12</mn><mi>i</mi><mo>+</mo><mn>3</mn></math></li>
+                <li>Agrupa: reales <math><mn>8</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>11</mn></math>; imaginarios <math><mo form="prefix">−</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>12</mn><mi>i</mi><mo>=</mo><mn>10</mn><mi>i</mi></math>.</li>
+            </ol>
+            <div class="resultado"><math><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>4</mn><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>11</mn><mo>+</mo><mn>10</mn><mi>i</mi></math></div>
+        </div>
+
+        <p>Si haces lo mismo con letras, obtienes una fórmula que puedes usar directamente:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Fórmula del producto</span>
+            <math display="block"><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mrow class="m-hl"><mrow><mi>a</mi><mi>c</mi><mo>−</mo><mi>b</mi><mi>d</mi></mrow></mrow><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mrow class="m-ok"><mrow><mi>a</mi><mi>d</mi><mo>+</mo><mi>b</mi><mi>c</mi></mrow></mrow><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>i</mi></math>
+            <p>Parte real: «primeros por primeros <strong>menos</strong> segundos por segundos». Parte imaginaria: «los productos cruzados, <strong>sumados</strong>».</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: con la fórmula</span>
+            <p class="enunciado">Calcula <math><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>4</mn><mi>i</mi><mo stretchy="false">)</mo></math>.</p>
+            <ol class="pasos">
+                <li>Identifica: <math><mi>a</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>, <math><mi>b</mi><mo>=</mo><mn>3</mn></math>, <math><mi>c</mi><mo>=</mo><mn>1</mn></math>, <math><mi>d</mi><mo>=</mo><mo form="prefix">−</mo><mn>4</mn></math>.</li>
+                <li>Parte real: <math><mi>a</mi><mi>c</mi><mo>−</mo><mi>b</mi><mi>d</mi><mo>=</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>10</mn></math>.</li>
+                <li>Parte imaginaria: <math><mi>a</mi><mi>d</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo>=</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>4</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>8</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>11</mn></math>.</li>
+            </ol>
+            <div class="resultado"><math><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>4</mn><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>10</mn><mo>+</mo><mn>11</mn><mi>i</mi></math></div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="mul-2">
+        <h3><span class="num">2</span> Módulo y argumento</h3>
+
+        <p>Otra forma de ubicar un punto es decir <strong>qué tan lejos está del origen</strong> y <strong>en qué dirección</strong>. Esas dos medidas tienen nombre:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Módulo <math><mi>r</mi></math> y argumento <math><mi>θ</mi></math> de <math><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math></span>
+            <math display="block"><mi>r</mi><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt></math>
+            <p><math><mi>r</mi></math> es la longitud de la flecha (siempre positiva). <math><mi>θ</mi></math> es el ángulo que forma la flecha con el eje real positivo, medido <strong>en sentido contrario a las manecillas del reloj</strong>. En este curso <math><mi>θ</mi></math> se da entre <math><mn>0</mn></math> y <math><mn>2</mn><mi>π</mi></math>.</p>
+        </div>
+
+        <figure>
+            <svg viewBox="0 0 300 230" role="img" aria-label="Módulo r y argumento theta del número 1 + raíz de 3 i">
+                <line class="eje" x1="20" y1="190" x2="280" y2="190"/>
+                <line class="eje" x1="70" y1="220" x2="70" y2="15"/>
+                <text x="268" y="208" class="suave">Re</text>
+                <text x="76" y="24" class="suave">Im</text>
+                <line class="guia" x1="140" y1="190" x2="140" y2="68.8"/>
+                <line class="vec-azul" x1="70" y1="190" x2="140" y2="68.8"/>
+                <circle class="punto-azul" cx="140" cy="68.8" r="6"/>
+                <path class="vec-ambar" d="M 110 190 A 40 40 0 0 0 90 155.4"/>
+                <text x="114" y="170" class="mat" fill="#f7d36b">θ</text>
+                <text x="78" y="120" class="mat">r</text>
+                <text x="150" y="62" class="mat">z = 1 + √3 i</text>
+                <text x="145" y="135" class="suave">b = √3</text>
+                <text x="92" y="208" class="suave">a = 1</text>
+            </svg>
+            <figcaption>Para <math><mi>z</mi><mo>=</mo><mn>1</mn><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math>: <math><mi>r</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mn>3</mn></mrow></msqrt><mo>=</mo><mn>2</mn></math> y <math><mi>θ</mi><mo>=</mo><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></math> (60°).</figcaption>
+        </figure>
+
+        <h5>Recordatorio: radianes</h5>
+        <p>Los ángulos se miden en <strong>radianes</strong>. Basta con recordar que <math><mi>π</mi></math> radianes son <math><mn>180</mn><mo>°</mo></math>; todo lo demás sale de ahí:</p>
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Grados</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th><th>270°</th><th>360°</th></tr></thead>
+                <tbody><tr><th>Radianes</th><td><math><mn>0</mn></math></td><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mi>π</mi></math></td><td><math><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mn>2</mn><mi>π</mi></math></td></tr></tbody>
+            </table>
+        </div>
+        <p>Una vuelta completa son <math><mn>2</mn><mi>π</mi></math>. Por eso <math><mn>2</mn><mi>π</mi></math> y <math><mn>0</mn></math> son la misma dirección.</p>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="mul-3">
+        <h3><span class="num">3</span> La tabla de ángulos que vas a usar</h3>
+
+        <p>Para pasar de una forma a otra necesitas el coseno y el seno de los ángulos «famosos». Solo hace falta memorizar el primer cuadrante; el resto son los mismos números con otro signo.</p>
+
+        <div class="idea">
+            <span class="etiqueta">Truco para memorizar el primer cuadrante</span>
+            <p>Los senos de <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math> son <math><mfrac><mrow><msqrt><mrow><mn>1</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math> (la raíz sube 1, 2, 3). Los cosenos son los mismos al revés: <math><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><msqrt><mrow><mn>1</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></p>
+        </div>
+
+        <p><strong>Signos por cuadrante</strong> (el coseno es la parte horizontal y el seno la vertical):</p>
+        <ul>
+            <li>Cuadrante I (<math><mn>0</mn></math> a <math><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></math>): coseno <math><mo form="prefix">+</mo></math>, seno <math><mo form="prefix">+</mo></math>.</li>
+            <li>Cuadrante II (<math><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></math> a <math><mi>π</mi></math>): coseno <math><mo form="prefix">−</mo></math>, seno <math><mo form="prefix">+</mo></math>.</li>
+            <li>Cuadrante III (<math><mi>π</mi></math> a <math><mn>3</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></math>): coseno <math><mo form="prefix">−</mo></math>, seno <math><mo form="prefix">−</mo></math>.</li>
+            <li>Cuadrante IV (<math><mn>3</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></math> a <math><mn>2</mn><mi>π</mi></math>): coseno <math><mo form="prefix">+</mo></math>, seno <math><mo form="prefix">−</mo></math>.</li>
+        </ul>
+
+        <p>La tabla completa, con una columna extra que te ahorra trabajo: el número de módulo 2 en cada dirección (para módulo 4, duplica).</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th><math><mi>θ</mi></math></th><th>Grados</th><th><math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math></th><th><math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math></th><th><math><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></math> en forma <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math></th></tr></thead>
+                <tbody>
+                    <tr><td><math><mn>0</mn></math></td><td>0°</td><td><math><mn>1</mn></math></td><td><math><mn>0</mn></math></td><td><math><mn>2</mn></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math></td><td>30°</td><td><math><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>+</mo><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></td><td>45°</td><td><math><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>+</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td>60°</td><td><math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mn>1</mn><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td>90°</td><td><math><mn>0</mn></math></td><td><math><mn>1</mn></math></td><td><math><mn>2</mn><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td>120°</td><td><math><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></td><td>135°</td><td><math><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>+</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math></td><td>150°</td><td><math><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>+</mo><mi>i</mi></math></td></tr>
+                    <tr><td><math><mi>π</mi></math></td><td>180°</td><td><math><mo form="prefix">−</mo><mn>1</mn></math></td><td><math><mn>0</mn></math></td><td><math><mo form="prefix">−</mo><mn>2</mn></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mn>7</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math></td><td>210°</td><td><math><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>−</mo><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></td><td>225°</td><td><math><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td>240°</td><td><math><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><mn>1</mn><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td>270°</td><td><math><mn>0</mn></math></td><td><math><mo form="prefix">−</mo><mn>1</mn></math></td><td><math><mo form="prefix">−</mo><mn>2</mn><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td>300°</td><td><math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mn>1</mn><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mn>7</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></td><td>315°</td><td><math><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>−</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math></td></tr>
+                    <tr><td><math><mfrac><mrow><mn>11</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math></td><td>330°</td><td><math><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>−</mo><mi>i</mi></math></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="mul-4">
+        <h3><span class="num">4</span> Forma polar y forma exponencial</h3>
+
+        <p>Si conoces <math><mi>r</mi></math> y <math><mi>θ</mi></math>, las coordenadas del punto son <math><mi>a</mi><mo>=</mo><mi>r</mi><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math> y <math><mi>b</mi><mo>=</mo><mi>r</mi><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math>. Al sustituirlas en <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math> sale la <strong>forma polar</strong>, que casi siempre se abrevia con la <strong>forma exponencial</strong>:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Las tres formas del mismo número</span>
+            <math display="block"><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo>=</mo><mi>r</mi><mo stretchy="false">(</mo><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>+</mo><mi>i</mi><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mrow class="m-hl"><mrow><mi>r</mi><mspace width="0.17em"/><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></mrow></mrow></math>
+            <p>La igualdad <math><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>=</mo><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>+</mo><mi>i</mi><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math> se llama <strong>fórmula de Euler</strong>. Para este curso basta con verla como una abreviatura: <math><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></math> significa «módulo <math><mi>r</mi></math>, ángulo <math><mi>θ</mi></math>».</p>
+        </div>
+
+        <div class="nota">
+            <p><strong>Cómo se escribe en el examen:</strong> <math><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup></math> aparece como <code>2e^(iπ/3)</code>, y <math><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>3</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></msup></math> como <code>4e^(i3π/4)</code>. El número de adelante es el módulo; lo que va después de <math><mi>i</mi></math> en el exponente es el ángulo.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="mul-5">
+        <h3><span class="num">5</span> De forma polar a rectangular</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Conversión</span>
+            <math display="block"><mi>a</mi><mo>=</mo><mi>r</mi><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mspace width="2em"/><mi>b</mi><mo>=</mo><mi>r</mi><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Lee <math><mi>r</mi></math> y <math><mi>θ</mi></math> de <math><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></math>.</li>
+                <li>Busca <math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math> y <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math> en la tabla (fíjate en los signos).</li>
+                <li>Multiplica cada uno por <math><mi>r</mi></math> y escribe <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math>.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Convierte <math><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>5</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>6</mn></mrow></msup></math> a forma rectangular.</p>
+            <ol class="pasos">
+                <li><math><mi>r</mi><mo>=</mo><mn>4</mn></math>, <math><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math> (150°, segundo cuadrante: coseno negativo, seno positivo).</li>
+                <li>Tabla: <math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math>, <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li>
+                <li><math><mi>a</mi><mo>=</mo><mn>4</mn><mo>·</mo><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></math> y <math><mi>b</mi><mo>=</mo><mn>4</mn><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math>.</li>
+            </ol>
+            <div class="resultado"><math><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>5</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>6</mn></mrow></msup><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>+</mo><mn>2</mn><mi>i</mi></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: sobre un eje</span>
+            <p class="enunciado">Convierte <math><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>3</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></msup></math>.</p>
+            <ol class="pasos">
+                <li><math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>0</mn></math> y <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>.</li>
+                <li><math><mi>a</mi><mo>=</mo><mn>0</mn></math>, <math><mi>b</mi><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>.</li>
+            </ol>
+            <div class="resultado"><math><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>3</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></msup><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><mi>i</mi></math></div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="mul-6">
+        <h3><span class="num">6</span> De forma rectangular a polar</h3>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>Si divides <math><mi>a</mi></math> y <math><mi>b</mi></math> entre <math><mi>r</mi></math>, obtienes justo <math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math> y <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math>. Después solo buscas en la tabla qué ángulo tiene esos dos valores. Así no necesitas calculadora.</p>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Calcula el módulo: <math><mi>r</mi><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt></math>.</li>
+                <li>Calcula <math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>r</mi></mrow></mfrac></math> y <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>r</mi></mrow></mfrac></math>.</li>
+                <li>Busca en la tabla el ángulo que tiene <strong>ese coseno y ese seno a la vez</strong>.</li>
+                <li>Escribe <math><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></math>.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Convierte <math><mi>z</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math> a forma polar.</p>
+            <ol class="pasos">
+                <li><math><mi>r</mi><mo>=</mo><msqrt><mrow><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mn>3</mn></mrow></msqrt><mo>=</mo><mn>2</mn></math>.</li>
+                <li><math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> y <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li>
+                <li>En la tabla, el ángulo con coseno <math><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> y seno <math><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math> es <math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>.</li>
+            </ol>
+            <div class="resultado"><math><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>2</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: cuarto cuadrante</span>
+            <p class="enunciado">Convierte <math><mi>z</mi><mo>=</mo><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>−</mo><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math>.</p>
+            <ol class="pasos">
+                <li><math><mi>r</mi><mo>=</mo><msqrt><mrow><mo stretchy="false">(</mo><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>8</mn><mo>+</mo><mn>8</mn></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>16</mn></mrow></msqrt><mo>=</mo><mn>4</mn></math>.</li>
+                <li><math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math> y <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li>
+                <li>Coseno positivo y seno negativo: cuarto cuadrante. El ángulo es <math><mfrac><mrow><mn>7</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>.</li>
+            </ol>
+            <div class="resultado"><math><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>−</mo><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>7</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></msup></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 3: un número real negativo</span>
+            <p class="enunciado">Convierte <math><mi>z</mi><mo>=</mo><mo form="prefix">−</mo><mn>4</mn></math>.</p>
+            <ol class="pasos">
+                <li><math><mi>r</mi><mo>=</mo><msqrt><mrow><mn>16</mn><mo>+</mo><mn>0</mn></mrow></msqrt><mo>=</mo><mn>4</mn></math>.</li>
+                <li><math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>, <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mn>0</mn></math>: el ángulo es <math><mi>π</mi></math> (apunta a la izquierda).</li>
+            </ol>
+            <div class="resultado"><math><mo form="prefix">−</mo><mn>4</mn><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup></math></div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 7 -->
+    <section class="leccion-seccion" id="mul-7">
+        <h3><span class="num">7</span> Multiplicar en forma polar</h3>
+
+        <p>Aquí está la gran ventaja de la forma polar. Con las leyes de los exponentes (<math><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><msup><mi>e</mi><mrow><mi>y</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow></msup></math>):</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Producto en forma polar</span>
+            <math display="block"><mrow><mo>(</mo><msub><mi>r</mi><mn>1</mn></msub><msup><mi>e</mi><mrow><mi>i</mi><msub><mi>θ</mi><mn>1</mn></msub></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>r</mi><mn>2</mn></msub><msup><mi>e</mi><mrow><mi>i</mi><msub><mi>θ</mi><mn>2</mn></msub></mrow></msup><mo>)</mo></mrow><mo>=</mo><mrow class="m-hl"><mrow><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub></mrow></mrow><mspace width="0.28em"/><msup><mi>e</mi><mrow><mi>i</mi><mo stretchy="false">(</mo><mrow class="m-ok"><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>2</mn></msub></mrow></mrow><mo stretchy="false">)</mo></mrow></msup></math>
+            <p>Los módulos <strong>se multiplican</strong> y los ángulos <strong>se suman</strong>. Si la suma llega a <math><mn>2</mn><mi>π</mi></math> o más, réstale <math><mn>2</mn><mi>π</mi></math> para dejarla entre <math><mn>0</mn></math> y <math><mn>2</mn><mi>π</mi></math>.</p>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">Lo que significa en el dibujo</span>
+            <p>Multiplicar por <math><msub><mi>r</mi><mn>2</mn></msub><msup><mi>e</mi><mrow><mi>i</mi><msub><mi>θ</mi><mn>2</mn></msub></mrow></msup></math> es <strong>estirar</strong> la flecha <math><msub><mi>r</mi><mn>2</mn></msub></math> veces y <strong>girarla</strong> un ángulo <math><msub><mi>θ</mi><mn>2</mn></msub></math>. Por ejemplo, multiplicar por <math><mi>i</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></msup></math> gira cualquier número 90°.</p>
+        </div>
+
+        <h5>Truco para sumar ángulos: cuenta en doceavos de <math><mi>π</mi></math></h5>
+        <p>Todos los ángulos de la tabla son múltiplos de <math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math>. Pásalos a doceavos, suma los numeradores y simplifica al final:</p>
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Ángulo</th><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math></td><td><math><mi>π</mi></math></td><td><math><mn>2</mn><mi>π</mi></math></td></tr></thead>
+                <tbody><tr><th>En doceavos</th><td><math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>6</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>8</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>9</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>10</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>12</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>24</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td></tr></tbody>
+            </table>
+        </div>
+        <p>Si la suma pasa de <math><mfrac><mrow><mn>24</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math>, resta 24 al numerador.</p>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Calcula <math><mrow><mo>(</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>3</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></msup><mo>)</mo></mrow></math>.</p>
+            <ol class="pasos">
+                <li>Módulos: <math><mn>2</mn><mo>·</mo><mn>4</mn><mo>=</mo><mn>8</mn></math>.</li>
+                <li>Ángulos en doceavos: <math><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>18</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>22</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>11</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>. Es menor que <math><mn>2</mn><mi>π</mi></math>, así que se queda.</li>
+            </ol>
+            <div class="resultado"><math><mn>8</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>11</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>6</mn></mrow></msup></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: el ángulo se pasa de <math><mn>2</mn><mi>π</mi></math></span>
+            <p class="enunciado">Calcula <math><mrow><mo>(</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>7</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></msup><mo>)</mo></mrow></math>.</p>
+            <ol class="pasos">
+                <li>Módulos: <math><mn>4</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>8</mn></math>.</li>
+                <li>Ángulos: <math><mfrac><mrow><mn>21</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>6</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>27</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math>.</li>
+                <li>Se pasa de <math><mfrac><mrow><mn>24</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math>: <math><mfrac><mrow><mn>27</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>24</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>.</li>
+            </ol>
+            <div class="resultado"><math><mn>8</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></msup></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 3: da una vuelta exacta</span>
+            <p class="enunciado">Calcula <math><mrow><mo>(</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>5</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>3</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></msup><mo>)</mo></mrow></math>.</p>
+            <ol class="pasos">
+                <li>Módulos: <math><mn>16</mn></math>. Ángulos: <math><mfrac><mrow><mn>15</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>9</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>24</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi></math>, que equivale a <math><mn>0</mn></math>.</li>
+            </ol>
+            <div class="resultado"><math><mn>16</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>0</mn></mrow></msup></math> (es decir, el número real <math><mn>16</mn></math>)</div>
+        </div>
+
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <p>Este tema cubre cuatro tipos de pregunta. Para cada uno, qué hacer:</p>
+            <ul>
+                <li><em>«Multiplica los siguientes números complejos: <math><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo stretchy="false">)</mo></math>»</em> → fórmula <math><mo stretchy="false">(</mo><mi>a</mi><mi>c</mi><mo>−</mo><mi>b</mi><mi>d</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mi>a</mi><mi>d</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo stretchy="false">)</mo><mi>i</mi></math> (sección 1).</li>
+                <li><em>«Multiplica utilizando la forma polar: <code>(2e^(iπ/6))(4e^(i2π/3))</code>»</em> → multiplica módulos y suma ángulos (sección 7).</li>
+                <li><em>«Convierte a forma rectangular: <code>4e^(i4π/3)</code>»</em> → tabla, <math><mi>a</mi><mo>=</mo><mi>r</mi><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math>, <math><mi>b</mi><mo>=</mo><mi>r</mi><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math> (sección 5).</li>
+                <li><em>«Convierte a forma polar: <math><mi>z</mi><mo>=</mo><mo form="prefix">−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>−</mo><mi>i</mi></math>»</em> → <math><mi>r</mi></math>, luego <math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math> y <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math>, luego tabla (sección 6).</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================================================== 8 -->
+    <section class="leccion-seccion" id="mul-8">
+        <h3><span class="num">8</span> Practica</h3>
+        <p>Son justo los ejemplos de la caja anterior. Resuélvelos y abre la solución.</p>
+
+        <details class="practica">
+            <summary>a) <math><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo stretchy="false">)</mo></math> <span class="ver">Ver solución</span></summary>
+            <div>
+                <p><math><mi>a</mi><mo>=</mo><mn>3</mn></math>, <math><mi>b</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>, <math><mi>c</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>, <math><mi>d</mi><mo>=</mo><mn>4</mn></math>.</p>
+                <p>Real: <math><mi>a</mi><mi>c</mi><mo>−</mo><mi>b</mi><mi>d</mi><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>3</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>5</mn></math>. Imaginaria: <math><mi>a</mi><mi>d</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>14</mn></math>.</p>
+                <p>Resultado: <math><mn>5</mn><mo>+</mo><mn>14</mn><mi>i</mi></math>.</p>
+            </div>
+        </details>
+        <details class="practica">
+            <summary>b) <math><mrow><mo>(</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>2</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup><mo>)</mo></mrow></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Módulos: <math><mn>8</mn></math>. Ángulos: <math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>8</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>. Resultado: <math><mn>8</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>5</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>6</mn></mrow></msup></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) Convierte <math><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>4</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup></math> a forma rectangular <span class="ver">Ver solución</span></summary>
+            <div><p><math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Entonces <math><mi>a</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math>, <math><mi>b</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></math>. Resultado: <math><mo form="prefix">−</mo><mn>2</mn><mo>−</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) Convierte <math><mo form="prefix">−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>−</mo><mi>i</mi></math> a forma polar <span class="ver">Ver solución</span></summary>
+            <div><p><math><mi>r</mi><mo>=</mo><msqrt><mrow><mn>3</mn><mo>+</mo><mn>1</mn></mrow></msqrt><mo>=</mo><mn>2</mn></math>. <math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math>, <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>: tercer cuadrante, <math><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>7</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>. Resultado: <math><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>7</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>6</mn></mrow></msup></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>e) <math><mrow><mo>(</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>5</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>5</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Módulos: <math><mn>16</mn></math>. Ángulos: <math><mfrac><mrow><mn>20</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>10</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>30</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math>; restamos <math><mfrac><mrow><mn>24</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math>: <math><mfrac><mrow><mn>6</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Resultado: <math><mn>16</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></msup></math>.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li>Rectangular: <math><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mi>c</mi><mo>−</mo><mi>b</mi><mi>d</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mi>a</mi><mi>d</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo stretchy="false">)</mo><mi>i</mi></math>.</li>
+            <li>Módulo <math><mi>r</mi><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt></math>; argumento <math><mi>θ</mi></math> entre <math><mn>0</mn></math> y <math><mn>2</mn><mi>π</mi></math>.</li>
+            <li><math><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>=</mo><mi>r</mi><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>+</mo><mi>i</mi><mspace width="0.17em"/><mi>r</mi><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi></math>.</li>
+            <li>Rectangular → polar: <math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mi>a</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>r</mi></math>, <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mi>b</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>r</mi></math> y busca en la tabla.</li>
+            <li>Polar: módulos se multiplican, ángulos se suman (resta <math><mn>2</mn><mi>π</mi></math> si te pasas).</li>
+        </ul>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('suma-compleja'); window.scrollTo({top: 0, behavior: 'smooth'}); }">← Anterior: Números complejos y suma</button>
+        <button class="siguiente" onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('teorema-demoivre'); window.scrollTo({top: 0, behavior: 'smooth'}); }">Siguiente: Teorema de De Moivre →</button>
+    </div>
+</div>

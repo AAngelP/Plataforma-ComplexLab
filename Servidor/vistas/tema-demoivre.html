@@ -1,0 +1,241 @@
+<!-- Archivo generado por herramientas/teoria/construir.py a partir de herramientas/teoria/fuentes/tema-demoivre.html. Edita la fuente y vuelve a construir. -->
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Álgebra Compleja · Tema 3 de 3</span><span>Lectura: 15 min</span></div>
+        <h2>Teorema de De Moivre: potencias y raíces</h2>
+        <p class="leccion-entrada">Elevar <math><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo stretchy="false">)</mo></math> a la octava potencia multiplicando ocho veces sería eterno. En forma polar se hace en dos líneas. Este tema es la consecuencia directa de lo que aprendiste al multiplicar en forma polar.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Elevar un complejo a cualquier potencia entera con De Moivre.</li>
+                <li>Reducir un ángulo para dejarlo entre <math><mn>0</mn></math> y <math><mn>2</mn><mi>π</mi></math>.</li>
+                <li>Calcular las raíces <math><mi>n</mi></math>-ésimas de un complejo (extra).</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Tema 2: forma <math><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></math>, tabla de ángulos y multiplicación en polar.</li>
+                <li>Potencias: <math><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></math>, <math><msup><mn>4</mn><mn>3</mn></msup><mo>=</mo><mn>64</mn></math>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('dm-1').scrollIntoView({behavior:'smooth'})">De dónde sale</button></li>
+            <li><button onclick="document.getElementById('dm-2').scrollIntoView({behavior:'smooth'})">El teorema</button></li>
+            <li><button onclick="document.getElementById('dm-3').scrollIntoView({behavior:'smooth'})">Reducir el ángulo</button></li>
+            <li><button onclick="document.getElementById('dm-4').scrollIntoView({behavior:'smooth'})">Ejemplos</button></li>
+            <li><button onclick="document.getElementById('dm-5').scrollIntoView({behavior:'smooth'})">Raíces (extra)</button></li>
+            <li><button onclick="document.getElementById('dm-6').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="dm-1">
+        <h3><span class="num">1</span> De dónde sale</h3>
+
+        <p>En el tema anterior viste que, al multiplicar en forma polar, <strong>los módulos se multiplican y los ángulos se suman</strong>. Elevar al cubo es multiplicar un número por sí mismo tres veces:</p>
+
+        <math display="block"><msup><mrow><mo>(</mo><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>)</mo></mrow><mn>3</mn></msup><mo>=</mo><mrow><mo>(</mo><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mo stretchy="false">(</mo><mi>r</mi><mo>·</mo><mi>r</mi><mo>·</mo><mi>r</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><msup><mi>e</mi><mrow><mi>i</mi><mo stretchy="false">(</mo><mi>θ</mi><mo>+</mo><mi>θ</mi><mo>+</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><msup><mi>r</mi><mn>3</mn></msup><msup><mi>e</mi><mrow><mi>i</mi><mspace width="0.17em"/><mn>3</mn><mi>θ</mi></mrow></msup></math>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>Elevar a la <math><mi>n</mi></math> es «multiplicar <math><mi>n</mi></math> veces», así que el módulo queda elevado a la <math><mi>n</mi></math> y el ángulo se suma <math><mi>n</mi></math> veces, es decir, se multiplica por <math><mi>n</mi></math>. En el dibujo: la flecha se estira y gira <math><mi>n</mi></math> veces.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="dm-2">
+        <h3><span class="num">2</span> El teorema</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Teorema de De Moivre</span>
+            <math display="block"><msup><mrow><mo>(</mo><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>)</mo></mrow><mi>n</mi></msup><mo>=</mo><mrow class="m-hl"><mrow><msup><mi>r</mi><mi>n</mi></msup></mrow></mrow><mspace width="0.17em"/><msup><mi>e</mi><mrow><mi>i</mi><mspace width="0.17em"/><mrow class="m-ok"><mrow><mi>n</mi><mi>θ</mi></mrow></mrow></mrow></msup></math>
+            <p>Escrito con senos y cosenos (es lo mismo):</p>
+            <math display="block"><msup><mrow><mo>[</mo><mi>r</mi><mo stretchy="false">(</mo><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>+</mo><mi>i</mi><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo stretchy="false">)</mo><mo>]</mo></mrow><mi>n</mi></msup><mo>=</mo><msup><mi>r</mi><mi>n</mi></msup><mrow><mo>(</mo><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>n</mi><mi>θ</mi><mo>+</mo><mi>i</mi><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>n</mi><mi>θ</mi><mo>)</mo></mrow></math>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Si el número viene como <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math>, conviértelo primero a <math><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></math> (tema 2).</li>
+                <li>Eleva el módulo: <math><msup><mi>r</mi><mi>n</mi></msup></math>.</li>
+                <li>Multiplica el ángulo: <math><mi>n</mi><mi>θ</mi></math>.</li>
+                <li>Si <math><mi>n</mi><mi>θ</mi></math> es <math><mn>2</mn><mi>π</mi></math> o más, réstale <math><mn>2</mn><mi>π</mi></math> las veces que haga falta (sección 3).</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="dm-3">
+        <h3><span class="num">3</span> Reducir el ángulo a <math><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mi>π</mi><mo stretchy="false">)</mo></math></h3>
+
+        <p>Al multiplicar el ángulo, es fácil pasarse de una vuelta. Dar una vuelta completa (<math><mn>2</mn><mi>π</mi></math>) no cambia la dirección, así que puedes restar <math><mn>2</mn><mi>π</mi></math> sin cambiar el número.</p>
+
+        <div class="idea">
+            <span class="etiqueta">Truco de los doceavos (otra vez)</span>
+            <p>Escribe el ángulo como <math><mfrac><mrow><mi>k</mi><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math>. Una vuelta es <math><mfrac><mrow><mn>24</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math>. Resta 24 al numerador hasta que quede entre 0 y 23, y simplifica la fracción.</p>
+        </div>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Ángulo calculado</th><th>En doceavos</th><th>Restando vueltas</th><th>Resultado</th></tr></thead>
+                <tbody>
+                    <tr><td><math><mn>3</mn><mo>·</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>27</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mn>27</mn><mo>−</mo><mn>24</mn><mo>=</mo><mn>3</mn></math></td><td><math><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math></td></tr>
+                    <tr><td><math><mn>4</mn><mo>·</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td><math><mfrac><mrow><mn>40</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mn>40</mn><mo>−</mo><mn>24</mn><mo>=</mo><mn>16</mn></math></td><td><math><mfrac><mrow><mn>16</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></td></tr>
+                    <tr><td><math><mn>4</mn><mo>·</mo><mi>π</mi><mo>=</mo><mn>4</mn><mi>π</mi></math></td><td><math><mfrac><mrow><mn>48</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mn>48</mn><mo>−</mo><mn>24</mn><mo>−</mo><mn>24</mn><mo>=</mo><mn>0</mn></math></td><td><math><mn>0</mn></math></td></tr>
+                    <tr><td><math><mn>3</mn><mo>·</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi></math></td><td><math><mfrac><mrow><mn>24</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math></td><td><math><mn>24</mn><mo>−</mo><mn>24</mn><mo>=</mo><mn>0</mn></math></td><td><math><mn>0</mn></math></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="dm-4">
+        <h3><span class="num">4</span> Ejemplos resueltos</h3>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Calcula <math><msup><mrow><mo>(</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup><mo>)</mo></mrow><mn>3</mn></msup></math>.</p>
+            <ol class="pasos">
+                <li>Módulo: <math><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></math>.</li>
+                <li>Ángulo: <math><mn>3</mn><mo>·</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mi>π</mi></math>. Ya está entre <math><mn>0</mn></math> y <math><mn>2</mn><mi>π</mi></math>.</li>
+            </ol>
+            <div class="resultado"><math><mn>8</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup></math>, que en forma rectangular es <math><mo form="prefix">−</mo><mn>8</mn></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: hay que reducir</span>
+            <p class="enunciado">Calcula <math><msup><mrow><mo>(</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>5</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mn>4</mn></msup></math>.</p>
+            <ol class="pasos">
+                <li>Módulo: <math><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></math>.</li>
+                <li>Ángulo: <math><mn>4</mn><mo>·</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>20</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>.</li>
+                <li>Es mayor que <math><mn>2</mn><mi>π</mi></math>: <math><mfrac><mrow><mn>10</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><mn>2</mn><mi>π</mi><mo>=</mo><mfrac><mrow><mn>10</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>6</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>.</li>
+            </ol>
+            <div class="resultado"><math><mn>16</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>4</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 3: módulo 4</span>
+            <p class="enunciado">Calcula <math><msup><mrow><mo>(</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>3</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></msup><mo>)</mo></mrow><mn>2</mn></msup></math>.</p>
+            <ol class="pasos">
+                <li>Módulo: <math><msup><mn>4</mn><mn>2</mn></msup><mo>=</mo><mn>16</mn></math>.</li>
+                <li>Ángulo: <math><mn>2</mn><mo>·</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li>
+            </ol>
+            <div class="resultado"><math><mn>16</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>3</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></msup></math>, que es <math><mo form="prefix">−</mo><mn>16</mn><mi>i</mi></math></div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 4: empezando en forma rectangular</span>
+            <p class="enunciado">Calcula <math><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><msup><mo stretchy="false">)</mo><mn>8</mn></msup></math>.</p>
+            <ol class="pasos">
+                <li>Pasa a polar: <math><mi>r</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mn>1</mn></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></math>; <math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math>, así que <math><mi>θ</mi><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>.</li>
+                <li>Módulo: <math><mo stretchy="false">(</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><msup><mo stretchy="false">)</mo><mn>8</mn></msup><mo>=</mo><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></math>.</li>
+                <li>Ángulo: <math><mn>8</mn><mo>·</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi></math>, que equivale a <math><mn>0</mn></math>.</li>
+            </ol>
+            <div class="resultado"><math><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><msup><mo stretchy="false">)</mo><mn>8</mn></msup><mo>=</mo><mn>16</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>0</mn></mrow></msup><mo>=</mo><mn>16</mn></math></div>
+        </div>
+
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <p><em>«Aplica el teorema de De Moivre para calcular: <code>(4e^(iπ/6))^3</code>»</em>.</p>
+            <p>Módulo: <math><msup><mn>4</mn><mn>3</mn></msup><mo>=</mo><mn>64</mn></math>. Ángulo: <math><mn>3</mn><mo>·</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Respuesta: <math><mrow class="m-ok"><mrow><mn>64</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></msup></mrow></mrow></math>.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="dm-5">
+        <h3><span class="num">5</span> Para ir más allá: raíces <math><mi>n</mi></math>-ésimas</h3>
+
+        <div class="nota">
+            <p>Esta sección no entra en el examen, pero completa el tema y se usa en la simulación «La aventura de Moivre».</p>
+        </div>
+
+        <p>De Moivre también funciona «al revés». Un número complejo distinto de cero tiene exactamente <math><mi>n</mi></math> raíces <math><mi>n</mi></math>-ésimas distintas:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Raíces <math><mi>n</mi></math>-ésimas de <math><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></math></span>
+            <math display="block"><msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><mroot><mrow><mi>r</mi></mrow><mrow><mi>n</mi></mrow></mroot><mspace width="0.28em"/><msup><mi>e</mi><mrow><mi>i</mi><mspace width="0.17em"/><mfrac><mrow><mi>θ</mi><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></msup><mo>,</mo><mspace width="2em"/><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn></math>
+            <p>Todas tienen el mismo módulo <math><mroot><mrow><mi>r</mi></mrow><mrow><mi>n</mi></mrow></mroot></math> y están repartidas a la misma distancia sobre un círculo: forman un polígono regular de <math><mi>n</mi></math> lados.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Calcula las raíces cúbicas de <math><mn>8</mn></math>.</p>
+            <ol class="pasos">
+                <li><math><mn>8</mn><mo>=</mo><mn>8</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>0</mn></mrow></msup></math>: <math><mi>r</mi><mo>=</mo><mn>8</mn></math>, <math><mi>θ</mi><mo>=</mo><mn>0</mn></math>, <math><mi>n</mi><mo>=</mo><mn>3</mn></math>. Módulo de las raíces: <math><mroot><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mroot><mo>=</mo><mn>2</mn></math>.</li>
+                <li>Ángulos: <math><mfrac><mrow><mn>0</mn><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math> para <math><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></math>: <math><mn>0</mn></math>, <math><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>, <math><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>.</li>
+            </ol>
+            <div class="resultado"><math><mn>2</mn><mo>,</mo><mspace width="1em"/><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>2</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi><mo>,</mo><mspace width="1em"/><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>4</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.17em"/><mi>i</mi></math></div>
+            <p>Compruébalo con De Moivre: <math><msup><mrow><mo>(</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>2</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup><mo>)</mo></mrow><mn>3</mn></msup><mo>=</mo><mn>8</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>2</mn><mi>π</mi></mrow></msup><mo>=</mo><mn>8</mn></math> ✓.</p>
+        </div>
+
+        <figure>
+            <svg viewBox="0 0 240 230" role="img" aria-label="Las tres raíces cúbicas de 8 forman un triángulo equilátero en un círculo de radio 2">
+                <line class="eje" x1="10" y1="115" x2="230" y2="115"/>
+                <line class="eje" x1="120" y1="220" x2="120" y2="10"/>
+                <circle class="guia" cx="120" cy="115" r="80"/>
+                <polygon points="200,115 80,45.7 80,184.3" class="vec-ambar"/>
+                <circle class="punto-verde" cx="200" cy="115" r="6"/>
+                <circle class="punto-verde" cx="80" cy="45.7" r="6"/>
+                <circle class="punto-verde" cx="80" cy="184.3" r="6"/>
+                <text x="204" y="105" class="mat">2</text>
+                <text x="18" y="40" class="mat">2e^(i2π/3)</text>
+                <text x="18" y="205" class="mat">2e^(i4π/3)</text>
+            </svg>
+            <figcaption>Las tres raíces cúbicas de 8 forman un triángulo equilátero.</figcaption>
+        </figure>
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="dm-6">
+        <h3><span class="num">6</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) <math><msup><mrow><mo>(</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></msup><mo>)</mo></mrow><mn>2</mn></msup></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Módulo <math><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn></math>. Ángulo <math><mn>2</mn><mo>·</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Resultado: <math><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn><mi>i</mi></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) <math><msup><mrow><mo>(</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>2</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup><mo>)</mo></mrow><mn>3</mn></msup></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Módulo <math><msup><mn>4</mn><mn>3</mn></msup><mo>=</mo><mn>64</mn></math>. Ángulo <math><mn>3</mn><mo>·</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mo>→</mo><mn>0</mn></math>. Resultado: <math><mn>64</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>0</mn></mrow></msup><mo>=</mo><mn>64</mn></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) <math><msup><mrow><mo>(</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>3</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></msup><mo>)</mo></mrow><mn>3</mn></msup></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Módulo <math><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></math>. Ángulo <math><mfrac><mrow><mn>9</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>27</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math>; restando una vuelta: <math><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>. Resultado: <math><mn>8</mn><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></msup></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) <math><msup><mrow><mo>(</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>5</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mn>2</mn></msup></math> <span class="ver">Ver solución</span></summary>
+            <div><p>Módulo <math><mn>4</mn></math>. Ángulo <math><mfrac><mrow><mn>10</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math> (menor que <math><mn>2</mn><mi>π</mi></math>). Resultado: <math><mn>4</mn><msup><mi>e</mi><mrow><mi>i</mi><mn>5</mn><mi>π</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></msup></math>.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li><math><msup><mrow><mo>(</mo><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>)</mo></mrow><mi>n</mi></msup><mo>=</mo><msup><mi>r</mi><mi>n</mi></msup><msup><mi>e</mi><mrow><mi>i</mi><mi>n</mi><mi>θ</mi></mrow></msup></math>: eleva el módulo y multiplica el ángulo.</li>
+            <li>Si el ángulo pasa de <math><mn>2</mn><mi>π</mi></math>, resta vueltas completas (<math><mn>2</mn><mi>π</mi></math>, o 24 doceavos).</li>
+            <li>Si te dan <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math>, primero conviértelo a forma polar.</li>
+            <li>Raíces: <math><mroot><mrow><mi>r</mi></mrow><mrow><mi>n</mi></mrow></mroot><mspace width="0.17em"/><msup><mi>e</mi><mrow><mi>i</mi><mo stretchy="false">(</mo><mi>θ</mi><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi><mo stretchy="false">)</mo><mo lspace="0.05em" rspace="0.05em">/</mo><mi>n</mi></mrow></msup></math>, con <math><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn></math>.</li>
+        </ul>
+        <p>Con los tres temas de Álgebra ya puedes hacer el <strong>Test</strong> del módulo (botón arriba a la derecha en la lista de temas).</p>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('multiplicacion-compleja'); window.scrollTo({top: 0, behavior: 'smooth'}); }">← Anterior: Multiplicación y forma polar</button>
+        <button class="siguiente" onclick="regresarAlasTarjetas()">Ir a los temas y al Test →</button>
+    </div>
+</div>

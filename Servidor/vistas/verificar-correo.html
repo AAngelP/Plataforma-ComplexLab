@@ -1,0 +1,52 @@
+
+<section class="auth-page">
+    <div class="auth-card">
+        <a href="#" class="auth-brand" onclick="volverAlInicio(event)">
+            ComplexLab
+        </a>
+
+        <div class="auth-icon">✉</div>
+
+        <h1>Verifica tu correo</h1>
+        <p class="auth-subtitle" id="verificar-destino">
+            Escribe el código de 6 dígitos que enviamos a tu correo.
+        </p>
+
+        <form id="form-verificar" novalidate>
+            <div class="auth-field">
+                <label for="verificar-codigo">Código de verificación</label>
+                <input
+                    type="text"
+                    id="verificar-codigo"
+                    name="codigo"
+                    placeholder="000000"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    required
+                >
+            </div>
+
+            <p id="verificar-mensaje" class="auth-message"
+               role="alert" aria-live="polite"></p>
+
+            <button type="submit" class="auth-button">
+                Verificar y activar cuenta
+            </button>
+        </form>
+
+        <div class="auth-divider">
+            <span>¿No te llegó el código?</span>
+        </div>
+
+        <button type="button" id="btn-reenviar-codigo"
+                class="auth-secondary-button">
+            Reenviar código
+        </button>
+
+        <button type="button" id="btn-volver-registro" class="auth-back">
+            ← Registrarme con otros datos
+        </button>
+    </div>
+</section>

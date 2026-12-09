@@ -1,0 +1,238 @@
+<!-- Archivo generado por herramientas/teoria/construir.py a partir de herramientas/teoria/fuentes/tema-bases-derivacion.html. Edita la fuente y vuelve a construir. -->
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Derivación Compleja · Tema 1 de 3</span><span>Lectura: 20 min</span></div>
+        <h2>Bases de la derivación compleja</h2>
+        <p class="leccion-entrada">Derivar en los complejos se parece mucho a derivar en cálculo: las reglas son las mismas. La diferencia está en una condición más exigente, que hace que algunas funciones de apariencia sencilla no tengan derivada.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Evaluar una función compleja en un punto.</li>
+                <li>Derivar polinomios en <math><mi>z</mi></math> y evaluar <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math> en un complejo.</li>
+                <li>Explicar por qué <math><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover></math> no es derivable y <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup></math> solo lo es en <math><mn>0</mn></math>.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Álgebra compleja: sumar y multiplicar <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math>.</li>
+                <li>Derivadas de cálculo: <math><mo stretchy="false">(</mo><msup><mi>x</mi><mi>n</mi></msup><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math>.</li>
+                <li>Idea de límite: «a qué valor se acerca».</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('bd-1').scrollIntoView({behavior:'smooth'})">Funciones complejas</button></li>
+            <li><button onclick="document.getElementById('bd-2').scrollIntoView({behavior:'smooth'})">La derivada</button></li>
+            <li><button onclick="document.getElementById('bd-3').scrollIntoView({behavior:'smooth'})">Reglas de derivación</button></li>
+            <li><button onclick="document.getElementById('bd-4').scrollIntoView({behavior:'smooth'})">Calcular f'(z₀)</button></li>
+            <li><button onclick="document.getElementById('bd-5').scrollIntoView({behavior:'smooth'})">Funciones no derivables</button></li>
+            <li><button onclick="document.getElementById('bd-6').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="bd-1">
+        <h3><span class="num">1</span> ¿Qué es una función compleja?</h3>
+
+        <p>Una función compleja <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math> recibe un número complejo <math><mi>z</mi></math> y devuelve otro número complejo. Se evalúa igual que cualquier función: <strong>sustituyes <math><mi>z</mi></math> y operas</strong> con las reglas del álgebra compleja.</p>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Si <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn></math>, calcula <math><mi>f</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo></math>.</p>
+            <ol class="pasos">
+                <li><math><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>+</mo><mn>4</mn><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>−</mo><mn>4</mn><mo>=</mo><mo form="prefix">−</mo><mn>3</mn><mo>+</mo><mn>4</mn><mi>i</mi></math>.</li>
+                <li>Súmale 3: <math><mo form="prefix">−</mo><mn>3</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn><mi>i</mi></math>.</li>
+            </ol>
+            <div class="resultado"><math><mi>f</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>i</mi></math></div>
+        </div>
+
+        <p>Como <math><mi>z</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi></math>, cualquier función se puede separar en su parte real y su parte imaginaria, que dependen de <math><mi>x</mi></math> y <math><mi>y</mi></math>: <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>+</mo><mi>i</mi><mspace width="0.17em"/><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></math>. Esto lo usarás mucho en el tema 3.</p>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="bd-2">
+        <h3><span class="num">2</span> La derivada y por qué es más exigente</h3>
+
+        <p>La definición es exactamente la del cálculo, cambiando <math><mi>x</mi></math> por <math><mi>z</mi></math>:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Definición de derivada</span>
+            <math display="block"><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>Δ</mi><mi>z</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>Δ</mi><mi>z</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mi>Δ</mi><mi>z</mi></mrow></mfrac></math>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">La diferencia clave</span>
+            <p>En la recta real, <math><mi>Δ</mi><mi>x</mi></math> solo puede acercarse a 0 por la izquierda o por la derecha. En el plano complejo, <math><mi>Δ</mi><mi>z</mi></math> puede acercarse a 0 <strong>desde cualquier dirección</strong>: por el eje real, por el eje imaginario, en diagonal, en espiral…</p>
+            <p>Para que la derivada exista, el límite tiene que dar <strong>el mismo valor por todas las trayectorias</strong>. Si dos caminos dan valores distintos, la derivada no existe.</p>
+        </div>
+
+        <figure>
+            <svg viewBox="0 0 260 200" role="img" aria-label="Distintas trayectorias acercándose al punto z cero">
+                <circle class="punto-azul" cx="130" cy="100" r="6"/>
+                <text x="138" y="118" class="mat">z₀</text>
+                <line class="vec-verde" x1="30" y1="100" x2="118" y2="100"/>
+                <line class="vec-ambar" x1="130" y1="15" x2="130" y2="88"/>
+                <line class="vec-rojo" x1="220" y1="20" x2="140" y2="91"/>
+                <path class="vec-azul" d="M 215 175 Q 150 180 138 110"/>
+                <text x="20" y="90" class="suave">por el eje real</text>
+                <text x="138" y="25" class="suave">por el eje imaginario</text>
+                <text x="168" y="160" class="suave">curva</text>
+            </svg>
+            <figcaption>Todas las trayectorias deben dar el mismo límite.</figcaption>
+        </figure>
+
+        <p>Cuando <math><mi>f</mi></math> tiene derivada en todos los puntos de una región, se dice que es <strong>analítica</strong> (u holomorfa) en esa región. Los polinomios, <math><msup><mi>e</mi><mi>z</mi></msup></math>, <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>z</mi></math> y <math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>z</mi></math> son analíticos en todo <math><mi mathvariant="normal">ℂ</mi></math>.</p>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="bd-3">
+        <h3><span class="num">3</span> Las reglas de derivación</h3>
+
+        <p>La buena noticia: para las funciones que sí son derivables, <strong>todas las reglas del cálculo funcionan igual</strong>.</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th class="izq">Regla</th><th>Fórmula</th><th>Ejemplo</th></tr></thead>
+                <tbody>
+                    <tr><td class="izq">Constante</td><td><math><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mn>0</mn></math></td><td><math><mo stretchy="false">(</mo><mn>5</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mn>0</mn></math></td></tr>
+                    <tr><td class="izq">Potencia</td><td><math><mo stretchy="false">(</mo><msup><mi>z</mi><mi>n</mi></msup><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mi>n</mi><msup><mi>z</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math></td><td><math><mo stretchy="false">(</mo><msup><mi>z</mi><mn>4</mn></msup><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mn>4</mn><msup><mi>z</mi><mn>3</mn></msup></math></td></tr>
+                    <tr><td class="izq">Constante por función</td><td><math><mo stretchy="false">(</mo><mi>c</mi><mspace width="0.17em"/><mi>f</mi><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mi>c</mi><mspace width="0.17em"/><mi>f</mi><mo>′</mo></math></td><td><math><mo stretchy="false">(</mo><mn>3</mn><mi>i</mi><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mn>6</mn><mi>i</mi><mi>z</mi></math></td></tr>
+                    <tr><td class="izq">Suma</td><td><math><mo stretchy="false">(</mo><mi>f</mi><mo>+</mo><mi>g</mi><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mi>f</mi><mo>′</mo><mo>+</mo><mi>g</mi><mo>′</mo></math></td><td><math><mo stretchy="false">(</mo><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mi>z</mi><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mn>2</mn><mi>z</mi><mo>+</mo><mn>1</mn></math></td></tr>
+                    <tr><td class="izq">Producto</td><td><math><mo stretchy="false">(</mo><mi>f</mi><mi>g</mi><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mi>f</mi><mo>′</mo><mi>g</mi><mo>+</mo><mi>f</mi><mi>g</mi><mo>′</mo></math></td><td><math><mo stretchy="false">(</mo><mi>z</mi><mspace width="0.17em"/><msup><mi>e</mi><mi>z</mi></msup><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><msup><mi>e</mi><mi>z</mi></msup><mo>+</mo><mi>z</mi><mspace width="0.17em"/><msup><mi>e</mi><mi>z</mi></msup></math></td></tr>
+                    <tr><td class="izq">Cociente</td><td><math><mrow><mo>(</mo><mfrac><mrow><mi>f</mi></mrow><mrow><mi>g</mi></mrow></mfrac><mo>)</mo></mrow><mo>′</mo><mo>=</mo><mfrac><mrow><mi>f</mi><mo>′</mo><mi>g</mi><mo>−</mo><mi>f</mi><mi>g</mi><mo>′</mo></mrow><mrow><msup><mi>g</mi><mn>2</mn></msup></mrow></mfrac></math></td><td><math><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>z</mi></mrow></mfrac><mo>)</mo></mrow><mo>′</mo><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac></math></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Deriva <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>z</mi><mo>+</mo><mn>5</mn></math>.</p>
+            <ol class="pasos">
+                <li><math><mn>3</mn><msup><mi>z</mi><mn>2</mn></msup><mo>→</mo><mn>3</mn><mo>·</mo><mn>2</mn><mi>z</mi><mo>=</mo><mn>6</mn><mi>z</mi></math>.</li>
+                <li><math><mo form="prefix">−</mo><mn>4</mn><mi>z</mi><mo>→</mo><mo form="prefix">−</mo><mn>4</mn></math>.</li>
+                <li><math><mn>5</mn><mo>→</mo><mn>0</mn></math> (la constante desaparece).</li>
+            </ol>
+            <div class="resultado"><math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><mi>z</mi><mo>−</mo><mn>4</mn></math></div>
+        </div>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="bd-4">
+        <h3><span class="num">4</span> Calcular <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math> en un punto complejo</h3>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Deriva <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math> con las reglas, dejando <math><mi>z</mi></math> como letra.</li>
+                <li>Sustituye <math><mi>z</mi></math> por el número <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>i</mi><msub><mi>y</mi><mn>0</mn></msub></math>.</li>
+                <li>Opera y agrupa la parte real y la imaginaria.</li>
+            </ol>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Atajo para el polinomio del examen</span>
+            <math display="block"><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>z</mi><mo>+</mo><mi>c</mi><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>a</mi><mi>z</mi><mo>+</mo><mi>b</mi></math>
+            <math display="block"><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>i</mi><msub><mi>y</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mrow class="m-hl"><mrow><mn>2</mn><mi>a</mi><mspace width="0.17em"/><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>b</mi></mrow></mrow><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mrow class="m-ok"><mrow><mn>2</mn><mi>a</mi><mspace width="0.17em"/><msub><mi>y</mi><mn>0</mn></msub></mrow></mrow><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>i</mi></math>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Calcula <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math> para <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi></math>, si <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>3</mn><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>z</mi><mo>−</mo><mn>2</mn></math>.</p>
+            <ol class="pasos">
+                <li>Deriva: <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>6</mn><mi>z</mi><mo>+</mo><mn>4</mn></math>.</li>
+                <li>Sustituye: <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>6</mn><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mn>4</mn></math>.</li>
+                <li>Opera: <math><mn>6</mn><mo>−</mo><mn>12</mn><mi>i</mi><mo>+</mo><mn>4</mn><mo>=</mo><mn>10</mn><mo>−</mo><mn>12</mn><mi>i</mi></math>.</li>
+            </ol>
+            <div class="resultado"><math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>10</mn><mo>−</mo><mn>12</mn><mi>i</mi></math></div>
+            <p>Con el atajo: real <math><mn>2</mn><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>4</mn><mo>=</mo><mn>10</mn></math>; imaginaria <math><mn>2</mn><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>12</mn></math> ✓.</p>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="bd-5">
+        <h3><span class="num">5</span> Funciones que no son derivables</h3>
+
+        <p>La exigencia de «mismo límite por todos los caminos» deja fuera a funciones que parecen muy sencillas. Los dos casos que debes conocer:</p>
+
+        <h5>a) El conjugado <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover></math> no es derivable en ningún punto</h5>
+        <p>Recuerda que si <math><mi>z</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi></math>, su conjugado es <math><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover><mo>=</mo><mi>x</mi><mo>−</mo><mi>i</mi><mi>y</mi></math>. El cociente de la definición queda <math><mfrac><mrow><mover accent="true"><mrow><mi>Δ</mi><mi>z</mi></mrow><mo>‾</mo></mover></mrow><mrow><mi>Δ</mi><mi>z</mi></mrow></mfrac></math>. Probemos dos caminos:</p>
+        <ul>
+            <li><strong>Por el eje real</strong> (<math><mi>Δ</mi><mi>z</mi><mo>=</mo><mi>Δ</mi><mi>x</mi></math>, real): <math><mover accent="true"><mrow><mi>Δ</mi><mi>x</mi></mrow><mo>‾</mo></mover><mo>=</mo><mi>Δ</mi><mi>x</mi></math>, el cociente vale <math><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mrow class="m-ok"><mrow><mn>1</mn></mrow></mrow></math>.</li>
+            <li><strong>Por el eje imaginario</strong> (<math><mi>Δ</mi><mi>z</mi><mo>=</mo><mi>i</mi><mi>Δ</mi><mi>y</mi></math>): <math><mover accent="true"><mrow><mi>i</mi><mi>Δ</mi><mi>y</mi></mrow><mo>‾</mo></mover><mo>=</mo><mo form="prefix">−</mo><mi>i</mi><mi>Δ</mi><mi>y</mi></math>, el cociente vale <math><mfrac><mrow><mo form="prefix">−</mo><mi>i</mi><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>i</mi><mi>Δ</mi><mi>y</mi></mrow></mfrac><mo>=</mo><mrow class="m-mal"><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></mrow></math>.</li>
+        </ul>
+        <p>Dos caminos, dos valores distintos: <strong>el límite no existe</strong>, y esto pasa en cualquier punto <math><msub><mi>z</mi><mn>0</mn></msub></math>.</p>
+
+        <h5>b) <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup></math> solo es derivable en <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math></h5>
+        <p>Como <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup><mo>=</mo><mi>z</mi><mspace width="0.17em"/><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover></math>, el cociente de la definición resulta:</p>
+        <math display="block"><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>Δ</mi><mi>z</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mi>Δ</mi><mi>z</mi></mrow></mfrac><mo>=</mo><msub><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover><mn>0</mn></msub><mo>+</mo><mover accent="true"><mrow><mi>Δ</mi><mi>z</mi></mrow><mo>‾</mo></mover><mo form="prefix">+</mo><msub><mi>z</mi><mn>0</mn></msub><mspace width="0.17em"/><mrow class="m-hl"><mrow><mfrac><mrow><mover accent="true"><mrow><mi>Δ</mi><mi>z</mi></mrow><mo>‾</mo></mover></mrow><mrow><mi>Δ</mi><mi>z</mi></mrow></mfrac></mrow></mrow></math>
+        <p>El término resaltado vale <math><mn>1</mn></math> o <math><mo form="prefix">−</mo><mn>1</mn></math> según el camino (lo acabamos de ver). La única forma de que no estorbe es que lo multiplique <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math>. Por eso <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup></math> es derivable <strong>únicamente en <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math></strong>, y ahí <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math>.</p>
+        <p>En el tema 3 verás una forma más rápida de comprobarlo con las ecuaciones de Cauchy-Riemann.</p>
+
+        <div class="idea">
+            <span class="etiqueta">Regla práctica para reconocerlas</span>
+            <p>Si la fórmula de <math><mi>f</mi></math> contiene <math><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover></math>, <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></math>, <math><mi mathvariant="normal">Re</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math> o <math><mi mathvariant="normal">Im</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math> sueltos, sospecha que no es derivable. Los polinomios en <math><mi>z</mi></math>, <math><msup><mi>e</mi><mi>z</mi></msup></math>, <math><mi mathvariant="normal">sen</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>z</mi></math>, <math><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>z</mi></math> y los cocientes de polinomios (donde el denominador no es 0) sí lo son.</p>
+        </div>
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <p>Además del cálculo de <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math>, hay preguntas de concepto. Sus respuestas correctas son:</p>
+            <ul>
+                <li>La función que <strong>no es derivable en ningún punto</strong> de <math><mi mathvariant="normal">ℂ</mi></math> es <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover></math>. Las otras opciones (<math><msup><mi>z</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><mi>i</mi><mi>z</mi><mo>+</mo><mn>1</mn></math>, <math><msup><mi>e</mi><mrow><mn>2</mn><mi>z</mi></mrow></msup><mo>+</mo><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mi>z</mi></math>, un cociente de polinomios) sí son derivables.</li>
+                <li><math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup></math> es derivable <strong>únicamente en <math><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math></strong>, con <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math>.</li>
+                <li>Para que exista <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math>, el límite debe ser <strong>idéntico por cualquier trayectoria</strong> de acercamiento.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="bd-6">
+        <h3><span class="num">6</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math>. Calcula <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo stretchy="false">)</mo></math>. <span class="ver">Ver solución</span></summary>
+            <div><p><math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>z</mi><mo>−</mo><mn>3</mn></math>. <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>i</mi></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>2</mn><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>z</mi></math>. Calcula <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo></math>. <span class="ver">Ver solución</span></summary>
+            <div><p><math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>4</mn><mi>z</mi><mo>+</mo><mn>5</mn></math>. <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>8</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>+</mo><mn>5</mn><mo>=</mo><mo form="prefix">−</mo><mn>3</mn><mo>+</mo><mn>4</mn><mi>i</mi></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>z</mi><mo>−</mo><mn>6</mn></math>. Calcula <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo></math>. <span class="ver">Ver solución</span></summary>
+            <div><p><math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>8</mn><mi>z</mi><mo>+</mo><mn>3</mn></math>. <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>16</mn><mo>−</mo><mn>16</mn><mi>i</mi><mo>+</mo><mn>3</mn><mo>=</mo><mo form="prefix">−</mo><mn>13</mn><mo>−</mo><mn>16</mn><mi>i</mi></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) ¿Es derivable <math><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>z</mi><mo>+</mo><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover></math>? <span class="ver">Ver solución</span></summary>
+            <div><p><math><mi>z</mi><mo>+</mo><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover><mo>=</mo><mn>2</mn><mi>x</mi></math> (contiene <math><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover></math>). Por el eje real el cociente vale <math><mfrac><mrow><mn>2</mn><mi>Δ</mi><mi>x</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn></math>; por el eje imaginario, <math><mfrac><mrow><mn>0</mn></mrow><mrow><mi>i</mi><mi>Δ</mi><mi>y</mi></mrow></mfrac><mo>=</mo><mn>0</mn></math>. Dan distinto: no es derivable en ningún punto.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li><math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math> existe solo si el límite es igual por todos los caminos.</li>
+            <li>Para funciones derivables, las reglas del cálculo funcionan igual: <math><mo stretchy="false">(</mo><msup><mi>z</mi><mi>n</mi></msup><mo stretchy="false">)</mo><mo>′</mo><mo>=</mo><mi>n</mi><msup><mi>z</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math>.</li>
+            <li>Para <math><mi>f</mi><mo>′</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math>: deriva primero, sustituye después.</li>
+            <li><math><mover accent="true"><mrow><mi>z</mi></mrow><mo>‾</mo></mover></math> no es derivable nunca; <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup></math> solo en <math><mn>0</mn></math>.</li>
+        </ul>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+        <button class="siguiente" onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('derivacion-nivel-medio'); window.scrollTo({top: 0, behavior: 'smooth'}); }">Siguiente: Derivación nivel medio →</button>
+    </div>
+</div>

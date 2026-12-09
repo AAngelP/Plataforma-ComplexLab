@@ -1,0 +1,645 @@
+/* =========================================================
+   teoria.css
+   Diseño de las lecciones teóricas (vistas/tema-*.html).
+   Todas las reglas cuelgan de .leccion, así que no afectan
+   al resto del cliente.
+
+   Bloques de una lección, en el orden en que se leen:
+     .leccion-encabezado   título, tema x de 3 y tiempo de lectura
+     .leccion-metas        "Al terminar podrás" / "Antes necesitas"
+     .leccion-indice       ruta de la lección (botones a cada paso)
+     .leccion-seccion      un paso de la lección (h3 numerado)
+       .idea               la intuición en palabras sencillas
+       .formula-clave      la fórmula que hay que recordar
+       .receta             pasos para resolver (lista numerada)
+       .ejemplo            ejercicio resuelto paso a paso
+       .cuidado            error común
+       .en-examen          cómo aparece en el examen
+       details.practica    ejercicio con la solución oculta
+     .leccion-resumen      chuleta final
+     .leccion-pie          navegación al siguiente tema
+   ========================================================= */
+
+.leccion {
+    --l-texto: #e8eef5;
+    --l-suave: #b4c2d0;
+    --l-borde: rgba(255, 255, 255, 0.12);
+    --l-azul: #7cc4ff;
+    --l-verde: #6ee7a0;
+    --l-rojo: #ff9a8f;
+    --l-ambar: #f7d36b;
+    --l-morado: #c8a8ff;
+
+    max-width: 920px;
+    margin: 25px auto 40px;
+    padding: 34px clamp(18px, 4vw, 44px) 40px;
+    color: var(--l-texto);
+    font-size: 1.04rem;
+    line-height: 1.72;
+}
+
+.leccion p {
+    margin: 0.7em 0;
+}
+
+.leccion strong {
+    color: #ffffff;
+}
+
+.leccion :is(ul, ol) {
+    margin: 0.6em 0;
+    padding-left: 1.4em;
+}
+
+.leccion li {
+    margin: 0.35em 0;
+}
+
+.leccion li::marker {
+    color: var(--l-azul);
+    font-weight: 700;
+}
+
+/* ---------------- Encabezado ---------------- */
+
+.leccion-encabezado {
+    margin: 14px 0 22px;
+}
+
+.leccion-insignia {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.leccion-insignia span {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(124, 196, 255, 0.14);
+    border: 1px solid rgba(124, 196, 255, 0.3);
+    color: var(--l-azul);
+}
+
+.leccion .leccion-encabezado h2 {
+    margin: 0 0 8px;
+    padding: 0;
+    border: none;
+    font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+    line-height: 1.25;
+}
+
+.leccion-entrada {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--l-suave);
+}
+
+/* ---------------- Metas ---------------- */
+
+.leccion-metas {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.leccion-metas > div {
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--l-borde);
+}
+
+.leccion-metas h4 {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    color: #ffffff;
+}
+
+.leccion-metas ul {
+    margin: 0;
+    font-size: 0.97rem;
+}
+
+.leccion-metas .previos {
+    background: rgba(247, 211, 107, 0.07);
+    border-color: rgba(247, 211, 107, 0.25);
+}
+
+.leccion-metas .previos li::marker {
+    color: var(--l-ambar);
+}
+
+/* ---------------- Índice / ruta ---------------- */
+
+.leccion-indice {
+    margin: 0 0 30px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid var(--l-borde);
+}
+
+.leccion-indice h4 {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--l-suave);
+}
+
+.leccion-indice ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: ruta;
+}
+
+.leccion-indice li {
+    margin: 0;
+    counter-increment: ruta;
+}
+
+.leccion-indice button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px 7px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--l-borde);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--l-texto);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.leccion-indice button::before {
+    content: counter(ruta);
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(124, 196, 255, 0.2);
+    color: var(--l-azul);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.leccion-indice button:hover,
+.leccion-indice button:focus-visible {
+    background: rgba(124, 196, 255, 0.14);
+    border-color: rgba(124, 196, 255, 0.45);
+    outline: none;
+}
+
+/* ---------------- Secciones (pasos) ---------------- */
+
+.leccion-seccion {
+    margin: 0 0 34px;
+    padding-top: 6px;
+    scroll-margin-top: 110px;
+}
+
+.leccion-seccion > h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--l-borde);
+    font-size: 1.35rem;
+    color: #ffffff;
+}
+
+.leccion-seccion > h3 .num {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b82c4, #2563a8);
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.leccion h5 {
+    margin: 18px 0 6px;
+    font-size: 1.02rem;
+    color: #ffffff;
+}
+
+/* ---------------- Cajas ---------------- */
+
+.leccion :is(.idea, .formula-clave, .receta, .ejemplo, .cuidado, .en-examen, .nota) {
+    margin: 16px 0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--l-borde);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.leccion :is(.idea, .formula-clave, .receta, .ejemplo, .cuidado, .en-examen, .nota) > :first-child {
+    margin-top: 0;
+}
+
+.leccion :is(.idea, .formula-clave, .receta, .ejemplo, .cuidado, .en-examen, .nota) > :last-child {
+    margin-bottom: 0;
+}
+
+/* Etiqueta pequeña arriba de cada caja */
+.leccion .etiqueta {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.leccion .idea {
+    background: rgba(124, 196, 255, 0.08);
+    border-color: rgba(124, 196, 255, 0.3);
+}
+
+.leccion .idea .etiqueta {
+    color: var(--l-azul);
+}
+
+.leccion .formula-clave {
+    background: linear-gradient(135deg, rgba(59, 130, 196, 0.2), rgba(37, 99, 168, 0.1));
+    border: 1px solid rgba(124, 196, 255, 0.45);
+    border-left: 5px solid var(--l-azul);
+    text-align: center;
+}
+
+.leccion .formula-clave .etiqueta {
+    color: var(--l-azul);
+    text-align: left;
+}
+
+.leccion .formula-clave math[display="block"] {
+    font-size: 1.22em;
+}
+
+.leccion .formula-clave p {
+    text-align: left;
+}
+
+.leccion .receta {
+    background: rgba(110, 231, 160, 0.06);
+    border-color: rgba(110, 231, 160, 0.3);
+}
+
+.leccion .receta .etiqueta {
+    color: var(--l-verde);
+}
+
+.leccion .receta ol {
+    margin-bottom: 0;
+}
+
+.leccion .receta li::marker {
+    color: var(--l-verde);
+}
+
+.leccion .ejemplo {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.leccion .ejemplo .etiqueta {
+    color: var(--l-suave);
+}
+
+.leccion .ejemplo .enunciado {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Pasos del ejemplo con número a la izquierda */
+.leccion .pasos {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    counter-reset: paso;
+}
+
+.leccion .pasos > li {
+    position: relative;
+    margin: 0 0 10px;
+    padding: 2px 0 2px 40px;
+    counter-increment: paso;
+}
+
+.leccion .pasos > li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0;
+    top: 4px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--l-texto);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.leccion .resultado {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(110, 231, 160, 0.1);
+    border: 1px solid rgba(110, 231, 160, 0.3);
+    text-align: center;
+}
+
+.leccion .resultado::before {
+    content: "Resultado";
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--l-verde);
+}
+
+.leccion .cuidado {
+    background: rgba(255, 154, 143, 0.07);
+    border-color: rgba(255, 154, 143, 0.35);
+}
+
+.leccion .cuidado .etiqueta {
+    color: var(--l-rojo);
+}
+
+.leccion .cuidado li::marker {
+    color: var(--l-rojo);
+}
+
+.leccion .en-examen {
+    background: rgba(200, 168, 255, 0.08);
+    border-color: rgba(200, 168, 255, 0.35);
+}
+
+.leccion .en-examen .etiqueta {
+    color: var(--l-morado);
+}
+
+.leccion .nota {
+    font-size: 0.95rem;
+    color: var(--l-suave);
+}
+
+/* ---------------- Práctica (solución oculta) ---------------- */
+
+.leccion details.practica {
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(110, 231, 160, 0.3);
+    background: rgba(110, 231, 160, 0.05);
+}
+
+.leccion details.practica summary {
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+}
+
+.leccion details.practica summary::-webkit-details-marker {
+    display: none;
+}
+
+.leccion details.practica summary::before {
+    content: "▸";
+    display: inline-block;
+    width: 1.2em;
+    color: var(--l-verde);
+    transition: transform 0.2s ease;
+}
+
+.leccion details.practica[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.leccion details.practica summary .ver {
+    float: right;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--l-verde);
+}
+
+.leccion details.practica[open] summary .ver {
+    visibility: hidden;
+}
+
+.leccion details.practica summary:focus-visible {
+    outline: 3px solid var(--l-azul);
+    outline-offset: 2px;
+    border-radius: 12px;
+}
+
+.leccion details.practica > div {
+    padding: 2px 18px 14px 36px;
+    border-top: 1px dashed rgba(110, 231, 160, 0.25);
+}
+
+/* ---------------- Tablas ---------------- */
+
+.leccion .tabla-envoltura {
+    overflow-x: auto;
+    margin: 14px 0;
+}
+
+.leccion table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.97rem;
+}
+
+.leccion th,
+.leccion td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--l-borde);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.leccion th {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.leccion tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.leccion td.izq,
+.leccion th.izq {
+    text-align: left;
+}
+
+/* ---------------- Figuras SVG ---------------- */
+
+.leccion figure {
+    margin: 18px auto;
+    text-align: center;
+}
+
+.leccion figure svg {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+}
+
+.leccion figcaption {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    color: var(--l-suave);
+}
+
+.leccion svg .eje { stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.5; }
+.leccion svg .rejilla { stroke: rgba(255, 255, 255, 0.08); stroke-width: 1; }
+.leccion svg .guia { stroke: rgba(255, 255, 255, 0.45); stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+.leccion svg .vec-azul { stroke: #7cc4ff; stroke-width: 3; fill: none; }
+.leccion svg .vec-verde { stroke: #6ee7a0; stroke-width: 3; fill: none; }
+.leccion svg .vec-ambar { stroke: #f7d36b; stroke-width: 3; fill: none; }
+.leccion svg .vec-rojo { stroke: #ff9a8f; stroke-width: 3; fill: none; }
+.leccion svg .punto-azul { fill: #7cc4ff; }
+.leccion svg .punto-verde { fill: #6ee7a0; }
+.leccion svg .punto-ambar { fill: #f7d36b; }
+.leccion svg .punto-rojo { fill: #ff9a8f; }
+.leccion svg .circulo { stroke: #c8a8ff; stroke-width: 2.5; fill: rgba(200, 168, 255, 0.08); }
+.leccion svg text { fill: #e8eef5; font-size: 14px; font-family: "Segoe UI", sans-serif; }
+.leccion svg text.suave { fill: #b4c2d0; font-size: 12px; }
+.leccion svg text.mat { font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif; font-style: italic; font-size: 16px; }
+
+/* ---------------- Fórmulas ---------------- */
+
+.leccion math {
+    font-family: var(--mat-fuente, "STIX Two Math", "Cambria Math", "Times New Roman", serif);
+    color: inherit;
+}
+
+.leccion math[display="block"] {
+    margin: 0.5em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.15em 0;
+    font-size: 1.12em;
+}
+
+.leccion .m-hl { color: var(--l-azul); }
+.leccion .m-ok { color: var(--l-verde); }
+.leccion .m-mal { color: var(--l-rojo); }
+
+/* ---------------- Resumen ---------------- */
+
+.leccion-resumen {
+    margin: 36px 0 10px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(124, 196, 255, 0.1), rgba(200, 168, 255, 0.06));
+    border: 1px solid rgba(124, 196, 255, 0.3);
+}
+
+.leccion-resumen h3 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    color: #ffffff;
+}
+
+.leccion-resumen ul {
+    margin-bottom: 0;
+}
+
+/* ---------------- Pie ---------------- */
+
+.leccion-pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--l-borde);
+}
+
+.leccion-pie button {
+    padding: 11px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--l-borde);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--l-texto);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.leccion-pie button.siguiente {
+    background: #2563a8;
+    border-color: #3b82c4;
+    color: #ffffff;
+}
+
+.leccion-pie button:hover {
+    filter: brightness(1.12);
+}
+
+.leccion-pie button:focus-visible,
+.leccion .btn-regresar-interna:focus-visible {
+    outline: 3px solid var(--l-azul);
+    outline-offset: 3px;
+}
+
+/* ---------------- Pantallas pequeñas ---------------- */
+
+@media (max-width: 700px) {
+    .leccion {
+        font-size: 1rem;
+    }
+
+    .leccion-metas {
+        grid-template-columns: 1fr;
+    }
+
+    .leccion .pasos > li {
+        padding-left: 34px;
+    }
+
+    .leccion details.practica > div {
+        padding-left: 18px;
+    }
+}
+
+.leccion .leccion-encabezado h2 {
+    text-align: left;
+}
+
+.leccion .texto-suave {
+    color: var(--l-suave);
+    font-size: 0.9em;
+}
+
+.leccion code {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.92em;
+    color: #ffffff;
+}

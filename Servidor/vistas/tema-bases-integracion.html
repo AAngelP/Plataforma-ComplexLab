@@ -1,0 +1,244 @@
+<!-- Archivo generado por herramientas/teoria/construir.py a partir de herramientas/teoria/fuentes/tema-bases-integracion.html. Edita la fuente y vuelve a construir. -->
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Integración Compleja · Tema 1 de 3</span><span>Lectura: 25 min</span></div>
+        <h2>Bases de la integración compleja</h2>
+        <p class="leccion-entrada">En los complejos se integra a lo largo de un camino (un contorno). Aquí aprenderás a describir esos caminos, a calcular la integral más importante de todo el curso y a acotar una integral sin calcularla.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Leer y dibujar contornos como <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo>−</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1</mn></math>.</li>
+                <li>Calcular una integral de contorno parametrizando.</li>
+                <li>Resolver al instante <math><mo largeop="true" movablelimits="false">∮</mo><mfrac><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi></math>.</li>
+                <li>Acotar una integral con la desigualdad ML.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Forma exponencial <math><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></math> (Álgebra, tema 2).</li>
+                <li>Integrales definidas sencillas: <math><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mi>d</mi><mi>t</mi><mo>=</mo><mn>2</mn><mi>π</mi></math>.</li>
+                <li>Módulo: <math><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>z</mi><mn>1</mn></msub><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo></math>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('bi-1').scrollIntoView({behavior:'smooth'})">Contornos</button></li>
+            <li><button onclick="document.getElementById('bi-2').scrollIntoView({behavior:'smooth'})">Integral de contorno</button></li>
+            <li><button onclick="document.getElementById('bi-3').scrollIntoView({behavior:'smooth'})">La integral clave</button></li>
+            <li><button onclick="document.getElementById('bi-4').scrollIntoView({behavior:'smooth'})">Desigualdad ML</button></li>
+            <li><button onclick="document.getElementById('bi-5').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="bi-1">
+        <h3><span class="num">1</span> Contornos: los caminos de integración</h3>
+
+        <p>Un <strong>contorno</strong> <math><mi>C</mi></math> es un camino en el plano complejo. El más usado es la circunferencia, que se escribe así:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Circunferencia de centro <math><msub><mi>z</mi><mn>0</mn></msub></math> y radio <math><mi>R</mi></math></span>
+            <math display="block"><mi>C</mi><mo>:</mo><mspace width="0.28em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo>−</mo><mrow class="m-hl"><mrow><msub><mi>z</mi><mn>0</mn></msub></mrow></mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mrow class="m-ok"><mrow><mi>R</mi></mrow></mrow></math>
+            <p>Son todos los puntos que están a distancia <math><mi>R</mi></math> de <math><msub><mi>z</mi><mn>0</mn></msub></math>. Por ejemplo, <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo>−</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1</mn></math> es el círculo de centro <math><mn>2</mn></math> y radio <math><mn>1</mn></math>, y <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>3</mn></math> es el círculo de centro <math><mn>0</mn></math> y radio <math><mn>3</mn></math>.</p>
+        </div>
+
+        <ul>
+            <li>Un contorno es <strong>cerrado</strong> si termina donde empezó. La integral sobre un contorno cerrado se escribe con <math><mo largeop="true" movablelimits="false">∮</mo></math>.</li>
+            <li>El <strong>sentido positivo</strong> es el contrario a las manecillas del reloj (antihorario). Si el enunciado no dice nada, se usa ese.</li>
+        </ul>
+
+        <figure>
+            <svg viewBox="0 0 300 220" role="img" aria-label="Circunferencia de centro 2 y radio 1 recorrida en sentido antihorario">
+                <line class="eje" x1="10" y1="110" x2="290" y2="110"/>
+                <line class="eje" x1="50" y1="210" x2="50" y2="10"/>
+                <text x="276" y="128" class="suave">Re</text>
+                <text x="56" y="20" class="suave">Im</text>
+                <circle class="circulo" cx="170" cy="110" r="60"/>
+                <circle class="punto-ambar" cx="170" cy="110" r="5"/>
+                <line class="guia" x1="170" y1="110" x2="230" y2="110"/>
+                <text x="192" y="102" class="mat">R = 1</text>
+                <text x="160" y="132" class="mat">z₀ = 2</text>
+                <path class="vec-verde" d="M 212.4 67.6 A 60 60 0 0 0 170 50"/>
+                <polygon class="punto-verde" points="170,50 180,44 180,56"/>
+                <text x="210" y="45" class="suave">sentido positivo</text>
+            </svg>
+            <figcaption><math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo>−</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1</mn></math>: centro <math><mn>2</mn></math>, radio <math><mn>1</mn></math>, recorrida en sentido antihorario.</figcaption>
+        </figure>
+
+        <h5>Parametrizar la circunferencia</h5>
+        <p>Para integrar hay que describir el camino con un parámetro <math><mi>t</mi></math> (como si fuera el tiempo). Con la forma exponencial es inmediato:</p>
+        <div class="formula-clave">
+            <span class="etiqueta">Parametrización</span>
+            <math display="block"><mi>z</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>R</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup><mo>,</mo><mspace width="1em"/><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>2</mn><mi>π</mi><mspace width="2em"/><mo>⇒</mo><mspace width="2em"/><mi>d</mi><mi>z</mi><mo>=</mo><mi>i</mi><mi>R</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup><mspace width="0.17em"/><mi>d</mi><mi>t</mi></math>
+            <p>Para la <strong>semicircunferencia superior</strong> se usa el mismo parámetro con <math><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>π</mi></math>.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="bi-2">
+        <h3><span class="num">2</span> La integral de contorno</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Definición</span>
+            <math display="block"><msub><mo largeop="true" movablelimits="false">∫</mo><mi>C</mi></msub><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>d</mi><mi>z</mi><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>z</mi><mo>′</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>d</mi><mi>t</mi></math>
+            <p>Sustituyes <math><mi>z</mi></math> por la parametrización, <math><mi>d</mi><mi>z</mi></math> por <math><mi>z</mi><mo>′</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>d</mi><mi>t</mi></math>, y te queda una integral normal en <math><mi>t</mi></math>.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo</span>
+            <p class="enunciado">Calcula <math><msub><mo largeop="true" movablelimits="false">∮</mo><mi>C</mi></msub><mfrac><mrow><mn>1</mn></mrow><mrow><mi>z</mi></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi></math> sobre la circunferencia unitaria <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1</mn></math>.</p>
+            <ol class="pasos">
+                <li>Parametriza: <math><mi>z</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup></math>, <math><mi>d</mi><mi>z</mi><mo>=</mo><mi>i</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup><mspace width="0.17em"/><mi>d</mi><mi>t</mi></math>, <math><mi>t</mi></math> de <math><mn>0</mn></math> a <math><mn>2</mn><mi>π</mi></math>.</li>
+                <li>Sustituye: <math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup></mrow></mfrac><mo>·</mo><mi>i</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup><mo>=</mo><mi>i</mi></math>. Lo exponencial se cancela.</li>
+                <li>Integra: <math><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mi>i</mi><mspace width="0.17em"/><mi>d</mi><mi>t</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>i</mi></math>.</li>
+            </ol>
+            <div class="resultado"><math><msub><mo largeop="true" movablelimits="false">∮</mo><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1</mn></mrow></msub><mfrac><mrow><mn>1</mn></mrow><mrow><mi>z</mi></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>i</mi></math></div>
+        </div>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="bi-3">
+        <h3><span class="num">3</span> La integral clave del curso</h3>
+
+        <p>El ejemplo anterior es un caso de un resultado que vas a usar constantemente. Haciendo la misma cuenta con <math><mi>z</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>R</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup></math> y una potencia <math><mi>n</mi></math> cualquiera:</p>
+
+        <math display="block"><mo largeop="true" movablelimits="false">∮</mo><mfrac><mrow><mi>d</mi><mi>z</mi></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mfrac><mrow><mi>i</mi><mi>R</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup></mrow><mrow><msup><mi>R</mi><mi>n</mi></msup><msup><mi>e</mi><mrow><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msup></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>t</mi><mo>=</mo><mi>i</mi><msup><mi>R</mi><mrow><mn>1</mn><mo>−</mo><mi>n</mi></mrow></msup><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><msup><mi>e</mi><mrow><mi>i</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>n</mi><mo stretchy="false">)</mo><mi>t</mi></mrow></msup><mspace width="0.17em"/><mi>d</mi><mi>t</mi></math>
+
+        <p>Si <math><mi>n</mi><mo>=</mo><mn>1</mn></math>, el exponente es 0 y la integral vale <math><mn>2</mn><mi>π</mi><mi>i</mi></math>. Si <math><mi>n</mi><mo>≥</mo><mn>2</mn></math>, se integra <math><msup><mi>e</mi><mrow><mi>i</mi><mi>m</mi><mi>t</mi></mrow></msup></math> en una vuelta completa, que da 0 (las vueltas positivas y negativas se cancelan).</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Resultado que hay que memorizar</span>
+            <math display="block"><msub><mo largeop="true" movablelimits="false">∮</mo><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mi>R</mi></mrow></msub><mfrac><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi><mo>=</mo><mrow><mo>{</mo><mtable columnspacing="1.2em" rowspacing="0.5em"><mtr><mtd columnalign="left"><mrow class="m-hl"><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mspace width="0.17em"/><mi>k</mi></mrow></mrow></mtd><mtd columnalign="left"><mtext>si </mtext><mi>n</mi><mo>=</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="left"><mrow class="m-ok"><mrow><mn>0</mn></mrow></mrow></mtd><mtd columnalign="left"><mtext>si </mtext><mi>n</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mo>…</mo></mtd></mtr></mtable></mrow></math>
+            <p>Vale siempre que el contorno rodee a <math><msub><mi>z</mi><mn>0</mn></msub></math> una vez en sentido positivo. No depende del radio.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplos inmediatos</span>
+            <div class="tabla-envoltura">
+                <table>
+                    <thead><tr><th>Integral sobre <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo>−</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1</mn></math></th><th><math><mi>k</mi></math></th><th><math><mi>n</mi></math></th><th>Resultado</th></tr></thead>
+                    <tbody>
+                        <tr><td><math><mo largeop="true" movablelimits="false">∮</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mi>z</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi></math></td><td><math><mn>5</mn></math></td><td><math><mn>1</mn></math></td><td><math><mn>2</mn><mi>π</mi><mi>i</mi><mo>·</mo><mn>5</mn><mo>=</mo><mn>10</mn><mi>π</mi><mi>i</mi></math></td></tr>
+                        <tr><td><math><mo largeop="true" movablelimits="false">∮</mo><mfrac><mrow><mo form="prefix">−</mo><mn>3</mn></mrow><mrow><mi>z</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi></math></td><td><math><mo form="prefix">−</mo><mn>3</mn></math></td><td><math><mn>1</mn></math></td><td><math><mo form="prefix">−</mo><mn>6</mn><mi>π</mi><mi>i</mi></math></td></tr>
+                        <tr><td><math><mo largeop="true" movablelimits="false">∮</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi></math></td><td><math><mn>5</mn></math></td><td><math><mn>2</mn></math></td><td><math><mn>0</mn></math></td></tr>
+                        <tr><td><math><mo largeop="true" movablelimits="false">∮</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi></math></td><td><math><mn>4</mn></math></td><td><math><mn>3</mn></math></td><td><math><mn>0</mn></math></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="bi-4">
+        <h3><span class="num">4</span> Acotar una integral: la desigualdad ML</h3>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>A veces no hace falta el valor exacto, solo saber que la integral «no es más grande que» cierto número. Si en todo el camino la función mide como mucho <math><mi>M</mi></math>, y el camino mide <math><mi>L</mi></math>, la integral mide como mucho <math><mi>M</mi><mo>·</mo><mi>L</mi></math>. Es como decir que en un viaje de <math><mi>L</mi></math> kilómetros a velocidad máxima <math><mi>M</mi></math> no puedes tardar «más que» eso.</p>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Desigualdad ML</span>
+            <math display="block"><mrow><mo>|</mo><msub><mo largeop="true" movablelimits="false">∫</mo><mi>C</mi></msub><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>d</mi><mi>z</mi><mo>|</mo></mrow><mo>≤</mo><mrow class="m-hl"><mrow><mi>M</mi></mrow></mrow><mo>·</mo><mrow class="m-ok"><mrow><mi>L</mi></mrow></mrow></math>
+            <p><math><mi>M</mi></math> = el valor máximo de <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></math> sobre <math><mi>C</mi></math>. <math><mi>L</mi></math> = la longitud de <math><mi>C</mi></math>.</p>
+        </div>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th class="izq">Camino</th><th>Longitud <math><mi>L</mi></math></th></tr></thead>
+                <tbody>
+                    <tr><td class="izq">Circunferencia completa de radio <math><mi>R</mi></math></td><td><math><mn>2</mn><mi>π</mi><mi>R</mi></math></td></tr>
+                    <tr><td class="izq">Semicircunferencia de radio <math><mi>R</mi></math></td><td><math><mi>π</mi><mi>R</mi></math></td></tr>
+                    <tr><td class="izq">Segmento de <math><msub><mi>z</mi><mn>1</mn></msub></math> a <math><msub><mi>z</mi><mn>2</mn></msub></math></td><td><math><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>z</mi><mn>2</mn></msub><mo>−</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo></math></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Calcula <math><mi>L</mi></math> según el tipo de camino.</li>
+                <li>Calcula <math><mi>M</mi></math>: sustituye <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mi>R</mi></math> en <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></math>. Usa <math><mo stretchy="false" lspace="0" rspace="0">|</mo><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup></math>.</li>
+                <li>Multiplica <math><mi>M</mi><mo>·</mo><mi>L</mi></math> y simplifica la fracción.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Halla la cota ML para <math><mrow><mo>|</mo><msub><mo largeop="true" movablelimits="false">∫</mo><mi>C</mi></msub><mfrac><mrow><mn>6</mn></mrow><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi><mo>|</mo></mrow></math>, donde <math><mi>C</mi></math> es la semicircunferencia superior <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>4</mn></math>.</p>
+            <ol class="pasos">
+                <li>Longitud de la semicircunferencia: <math><mi>L</mi><mo>=</mo><mi>π</mi><mi>R</mi><mo>=</mo><mn>4</mn><mi>π</mi></math>.</li>
+                <li>Sobre <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>4</mn></math>: <math><mrow><mo>|</mo><mfrac><mrow><mn>6</mn></mrow><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac><mo>|</mo></mrow><mo>=</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>16</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>8</mn></mrow></mfrac></math>. Es constante en todo el camino, así que <math><mi>M</mi><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>8</mn></mrow></mfrac></math>.</li>
+                <li><math><mi>M</mi><mo>·</mo><mi>L</mi><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>·</mo><mn>4</mn><mi>π</mi><mo>=</mo><mfrac><mrow><mn>12</mn><mi>π</mi></mrow><mrow><mn>8</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</li>
+            </ol>
+            <div class="resultado"><math><mrow><mo>|</mo><msub><mo largeop="true" movablelimits="false">∫</mo><mi>C</mi></msub><mfrac><mrow><mn>6</mn></mrow><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi><mo>|</mo></mrow><mo>≤</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></div>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Atajo para <math><mfrac><mrow><mi>k</mi></mrow><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac></math> en la semicircunferencia <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mi>R</mi></math></span>
+            <math display="block"><mi>M</mi><mo>·</mo><mi>L</mi><mo>=</mo><mfrac><mrow><mi>k</mi></mrow><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mo>·</mo><mi>π</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>π</mi></mrow><mrow><mi>R</mi></mrow></mfrac></math>
+        </div>
+
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <ul>
+                <li><em>«Evalúa la integral sobre el contorno cerrado positivo <math><mi>C</mi><mo>:</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo>−</mo><mn>3</mn><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1</mn></math>: <code>∮_C [ 4 / (z - 3) ] dz</code>»</em> → <math><mi>n</mi><mo>=</mo><mn>1</mn></math>, así que <math><mn>2</mn><mi>π</mi><mi>i</mi><mo>·</mo><mn>4</mn><mo>=</mo><mn>8</mn><mi>π</mi><mi>i</mi></math>.</li>
+                <li>Si el denominador fuera <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></math> o <math><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></math> → <math><mn>0</mn></math>.</li>
+                <li><em>«Halla la cota superior ML…»</em> → <math><mfrac><mrow><mi>k</mi><mi>π</mi></mrow><mrow><mi>R</mi></mrow></mfrac></math>, simplificado.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="bi-5">
+        <h3><span class="num">5</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) <math><mo largeop="true" movablelimits="false">∮</mo><mfrac><mrow><mo form="prefix">−</mo><mn>4</mn></mrow><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi></math> sobre <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1</mn></math> <span class="ver">Ver solución</span></summary>
+            <div><p><math><mi>n</mi><mo>=</mo><mn>1</mn></math>, <math><mi>k</mi><mo>=</mo><mo form="prefix">−</mo><mn>4</mn></math>: <math><mn>2</mn><mi>π</mi><mi>i</mi><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>8</mn><mi>π</mi><mi>i</mi></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) <math><mo largeop="true" movablelimits="false">∮</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mspace width="0.17em"/><mi>d</mi><mi>z</mi></math> sobre <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo>−</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>1</mn></math> <span class="ver">Ver solución</span></summary>
+            <div><p><math><mi>n</mi><mo>=</mo><mn>2</mn></math>: la integral vale <math><mn>0</mn></math>.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) Cota ML para <math><mfrac><mrow><mn>8</mn></mrow><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac></math> en la semicircunferencia superior <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>2</mn></math> <span class="ver">Ver solución</span></summary>
+            <div><p><math><mi>M</mi><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math>, <math><mi>L</mi><mo>=</mo><mn>2</mn><mi>π</mi></math>. <math><mi>M</mi><mi>L</mi><mo>=</mo><mn>4</mn><mi>π</mi></math>. (Atajo: <math><mfrac><mrow><mn>8</mn><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>4</mn><mi>π</mi></math>.)</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) Cota ML para <math><mfrac><mrow><mn>4</mn></mrow><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac></math> en la semicircunferencia superior <math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mn>3</mn></math> <span class="ver">Ver solución</span></summary>
+            <div><p><math><mi>M</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>9</mn></mrow></mfrac></math>, <math><mi>L</mi><mo>=</mo><mn>3</mn><mi>π</mi></math>. <math><mi>M</mi><mi>L</mi><mo>=</mo><mfrac><mrow><mn>12</mn><mi>π</mi></mrow><mrow><mn>9</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li><math><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>=</mo><mi>R</mi></math>: circunferencia de centro <math><msub><mi>z</mi><mn>0</mn></msub></math> y radio <math><mi>R</mi></math>; sentido positivo = antihorario.</li>
+            <li>Parametrización: <math><mi>z</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>R</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup></math>, <math><mi>d</mi><mi>z</mi><mo>=</mo><mi>i</mi><mi>R</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup><mspace width="0.17em"/><mi>d</mi><mi>t</mi></math>.</li>
+            <li><math><mo largeop="true" movablelimits="false">∮</mo><mfrac><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac><mi>d</mi><mi>z</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi></math> si <math><mi>n</mi><mo>=</mo><mn>1</mn></math>, y <math><mn>0</mn></math> si <math><mi>n</mi><mo>≥</mo><mn>2</mn></math>.</li>
+            <li><math><mrow><mo>|</mo><msub><mo largeop="true" movablelimits="false">∫</mo><mi>C</mi></msub><mi>f</mi><mo>|</mo></mrow><mo>≤</mo><mi>M</mi><mi>L</mi></math>. Semicircunferencia: <math><mi>L</mi><mo>=</mo><mi>π</mi><mi>R</mi></math>.</li>
+        </ul>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+        <button class="siguiente" onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('integral-cauchy'); window.scrollTo({top: 0, behavior: 'smooth'}); }">Siguiente: Integral de Cauchy →</button>
+    </div>
+</div>

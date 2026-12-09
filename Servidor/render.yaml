@@ -1,0 +1,35 @@
+# Blueprint de Render para ComplexLab (Prototipo 3).
+# Render > New > Blueprint > selecciona este repositorio.
+# Las variables con sync: false se capturan a mano en el panel (no se suben a GitHub).
+services:
+  - type: web
+    name: complexlab-servidor
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        sync: false
+      - key: CLAVE_MAESTRA
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: ORIGENES_PERMITIDOS
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: CORREO_REMITENTE
+        sync: false
+      - key: MINUTOS_CODIGO
+        value: "10"
+      - key: HORAS_TOKEN
+        value: "8"

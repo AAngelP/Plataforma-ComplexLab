@@ -1,0 +1,289 @@
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Álgebra Compleja · Tema 1 de 3</span><span>Lectura: 15 min</span></div>
+        <h2>Números complejos y su suma</h2>
+        <p class="leccion-entrada">Empezamos desde cero: qué es la unidad imaginaria $i$, cómo se escribe un número complejo, cómo se dibuja y cómo se suman dos de ellos.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Reconocer la parte real y la parte imaginaria de cualquier número complejo.</li>
+                <li>Ubicar un número complejo en el plano.</li>
+                <li>Sumar y restar números complejos sin equivocarte con los signos.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Sumar y restar números con signo: $-5 + 3 = -2$.</li>
+                <li>Ubicar puntos $(x, y)$ en un plano cartesiano.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('suma-1').scrollIntoView({behavior:'smooth'})">La unidad imaginaria</button></li>
+            <li><button onclick="document.getElementById('suma-2').scrollIntoView({behavior:'smooth'})">Forma a + bi</button></li>
+            <li><button onclick="document.getElementById('suma-3').scrollIntoView({behavior:'smooth'})">El plano complejo</button></li>
+            <li><button onclick="document.getElementById('suma-4').scrollIntoView({behavior:'smooth'})">Sumar y restar</button></li>
+            <li><button onclick="document.getElementById('suma-5').scrollIntoView({behavior:'smooth'})">Escribir el resultado</button></li>
+            <li><button onclick="document.getElementById('suma-6').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="suma-1">
+        <h3><span class="num">1</span> La unidad imaginaria $i$</h3>
+
+        <p>Ningún número real elevado al cuadrado da un resultado negativo: $3^2 = 9$ y también $(-3)^2 = 9$. Por eso una ecuación tan sencilla como $x^2 + 1 = 0$ no tiene solución con los números que conoces.</p>
+
+        <p>Para resolverla, los matemáticos crearon un número nuevo, la <strong>unidad imaginaria</strong>, que se escribe $i$ y cumple una sola regla:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">La regla que lo define</span>
+            $$i^2 = -1$$
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>No intentes imaginar «qué es» $i$. Trátalo como una letra más (igual que la $x$ del álgebra) y, cada vez que aparezca $i^2$, cámbialo por $-1$. Eso es todo lo que hace falta.</p>
+        </div>
+
+        <p>Con esa regla puedes calcular cualquier potencia de $i$. Fíjate que se repiten cada cuatro:</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>$i^1$</th><th>$i^2$</th><th>$i^3$</th><th>$i^4$</th><th>$i^5$</th><th>$i^6$</th></tr></thead>
+                <tbody><tr><td>$i$</td><td>$-1$</td><td>$i^2 \cdot i = -i$</td><td>$i^2 \cdot i^2 = 1$</td><td>$i$</td><td>$-1$</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="suma-2">
+        <h3><span class="num">2</span> Forma rectangular: $z = a + bi$</h3>
+
+        <p>Un <strong>número complejo</strong> es un número real más un múltiplo de $i$. Se suele llamar $z$:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Forma rectangular (o binómica)</span>
+            $$z = \hl{a} + \ok{b}\,i$$
+            <p>$\hl{a}$ es la <strong>parte real</strong>, se escribe $\Re(z)$. $\ok{b}$ es la <strong>parte imaginaria</strong>, se escribe $\Im(z)$. Las dos son números reales normales.</p>
+        </div>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Número</th><th>Parte real $a$</th><th>Parte imaginaria $b$</th><th class="izq">Comentario</th></tr></thead>
+                <tbody>
+                    <tr><td>$3 + 4i$</td><td>$3$</td><td>$4$</td><td class="izq">El caso típico.</td></tr>
+                    <tr><td>$2 - 5i$</td><td>$2$</td><td>$-5$</td><td class="izq">El signo menos pertenece a $b$.</td></tr>
+                    <tr><td>$-7i$</td><td>$0$</td><td>$-7$</td><td class="izq">Si no hay parte real, $a = 0$.</td></tr>
+                    <tr><td>$6$</td><td>$6$</td><td>$0$</td><td class="izq">Los números reales también son complejos.</td></tr>
+                    <tr><td>$-1 + i$</td><td>$-1$</td><td>$1$</td><td class="izq">$i$ solo significa $1 \cdot i$.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="suma-3">
+        <h3><span class="num">3</span> El plano complejo</h3>
+
+        <p>Como un número complejo tiene dos partes, se dibuja como un punto en un plano, llamado <strong>plano complejo</strong> o <strong>plano de Argand</strong>:</p>
+        <ul>
+            <li>El eje horizontal es el <strong>eje real</strong>: ahí se mide $a$.</li>
+            <li>El eje vertical es el <strong>eje imaginario</strong>: ahí se mide $b$.</li>
+        </ul>
+        <p>Así, $z = a + bi$ es el punto $(a, b)$. También se dibuja como una flecha (vector) que sale del origen y llega a ese punto.</p>
+
+        <figure>
+            <svg viewBox="0 0 320 250" role="img" aria-label="El número 3 + 2i dibujado como el punto (3, 2)">
+                <g class="rejilla">
+                    <line x1="100" y1="20" x2="100" y2="230"/><line x1="140" y1="20" x2="140" y2="230"/><line x1="180" y1="20" x2="180" y2="230"/><line x1="220" y1="20" x2="220" y2="230"/><line x1="260" y1="20" x2="260" y2="230"/>
+                    <line x1="20" y1="160" x2="300" y2="160"/><line x1="20" y1="120" x2="300" y2="120"/><line x1="20" y1="80" x2="300" y2="80"/><line x1="20" y1="40" x2="300" y2="40"/>
+                </g>
+                <line class="eje" x1="20" y1="200" x2="300" y2="200"/>
+                <line class="eje" x1="60" y1="230" x2="60" y2="15"/>
+                <text x="292" y="218" class="suave">Re</text>
+                <text x="66" y="22" class="suave">Im</text>
+                <line class="guia" x1="180" y1="200" x2="180" y2="120"/>
+                <line class="guia" x1="60" y1="120" x2="180" y2="120"/>
+                <line class="vec-azul" x1="60" y1="200" x2="180" y2="120"/>
+                <circle class="punto-azul" cx="180" cy="120" r="6"/>
+                <text x="190" y="112" class="mat">z = 3 + 2i</text>
+                <text x="175" y="218" class="suave">3</text>
+                <text x="44" y="125" class="suave">2</text>
+            </svg>
+            <figcaption>$3 + 2i$ es el punto que está 3 unidades a la derecha y 2 hacia arriba.</figcaption>
+        </figure>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="suma-4">
+        <h3><span class="num">4</span> Sumar y restar complejos</h3>
+
+        <div class="idea">
+            <span class="etiqueta">La idea</span>
+            <p>Sumar complejos es como sumar «manzanas con manzanas y peras con peras»: las partes reales se suman entre sí y las partes imaginarias se suman entre sí. Nunca se mezclan.</p>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Suma y resta</span>
+            $$(a + bi) + (c + di) = (\hl{a + c}) + (\ok{b + d})\,i$$
+            $$(a + bi) - (c + di) = (\hl{a - c}) + (\ok{b - d})\,i$$
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Escribe las partes reales de los dos números y súmalas.</li>
+                <li>Escribe las partes imaginarias (con su signo) y súmalas.</li>
+                <li>Junta los dos resultados en la forma $a + bi$.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 1</span>
+            <p class="enunciado">Calcula $(3 + 4i) + (2 + i)$.</p>
+            <ol class="pasos">
+                <li>Reales: $3 + 2 = 5$.</li>
+                <li>Imaginarias: $4 + 1 = 5$ (recuerda que $i$ es $1i$).</li>
+                <li>Juntamos los dos resultados.</li>
+            </ol>
+            <div class="resultado">$(3 + 4i) + (2 + i) = 5 + 5i$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 2: con signos negativos</span>
+            <p class="enunciado">Calcula $(-3 - 2i) + (6 - 5i)$.</p>
+            <ol class="pasos">
+                <li>Reales: $-3 + 6 = 3$.</li>
+                <li>Imaginarias: $-2 + (-5) = -7$.</li>
+                <li>Juntamos: $3 + (-7)i$, que se escribe $3 - 7i$.</li>
+            </ol>
+            <div class="resultado">$3 - 7i$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 3: una parte se anula</span>
+            <p class="enunciado">Calcula $(-5 + 2i) + (5 - 7i)$.</p>
+            <ol class="pasos">
+                <li>Reales: $-5 + 5 = 0$.</li>
+                <li>Imaginarias: $2 + (-7) = -5$.</li>
+                <li>Como la parte real es 0, no se escribe.</li>
+            </ol>
+            <div class="resultado">$-5i$</div>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo 4: resta</span>
+            <p class="enunciado">Calcula $(4 - i) - (6 - 3i)$.</p>
+            <ol class="pasos">
+                <li>El signo menos afecta a <strong>las dos</strong> partes del segundo número: $(4 - i) - 6 + 3i$.</li>
+                <li>Reales: $4 - 6 = -2$. Imaginarias: $-1 + 3 = 2$.</li>
+            </ol>
+            <div class="resultado">$-2 + 2i$</div>
+        </div>
+
+        <h5>¿Qué significa en el dibujo?</h5>
+        <p>Sumar dos complejos es poner una flecha a continuación de la otra (regla del paralelogramo). La suma es la diagonal.</p>
+
+        <figure>
+            <svg viewBox="0 0 320 250" role="img" aria-label="Suma de 3 + i y 1 + 2i: la diagonal llega a 4 + 3i">
+                <line class="eje" x1="20" y1="200" x2="300" y2="200"/>
+                <line class="eje" x1="60" y1="230" x2="60" y2="15"/>
+                <text x="292" y="218" class="suave">Re</text>
+                <text x="66" y="22" class="suave">Im</text>
+                <line class="guia" x1="180" y1="160" x2="220" y2="80"/>
+                <line class="guia" x1="100" y1="120" x2="220" y2="80"/>
+                <line class="vec-azul" x1="60" y1="200" x2="180" y2="160"/>
+                <line class="vec-ambar" x1="60" y1="200" x2="100" y2="120"/>
+                <line class="vec-verde" x1="60" y1="200" x2="220" y2="80"/>
+                <circle class="punto-azul" cx="180" cy="160" r="5"/>
+                <circle class="punto-ambar" cx="100" cy="120" r="5"/>
+                <circle class="punto-verde" cx="220" cy="80" r="6"/>
+                <text x="188" y="172" class="mat">3 + i</text>
+                <text x="70" y="110" class="mat">1 + 2i</text>
+                <text x="228" y="74" class="mat">4 + 3i</text>
+            </svg>
+            <figcaption>$(3 + i) + (1 + 2i) = 4 + 3i$: la flecha verde es la suma.</figcaption>
+        </figure>
+
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="suma-5">
+        <h3><span class="num">5</span> Cómo se escribe el resultado</h3>
+
+        <p>Las respuestas del examen siguen estas convenciones, así que conviene reconocerlas:</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th>Lo que calculas</th><th>Cómo se escribe</th><th class="izq">Regla</th></tr></thead>
+                <tbody>
+                    <tr><td>$3 + (-7)i$</td><td>$3 - 7i$</td><td class="izq">El signo de $b$ sustituye al «+».</td></tr>
+                    <tr><td>$0 + 4i$</td><td>$4i$</td><td class="izq">Parte real 0: no se escribe.</td></tr>
+                    <tr><td>$5 + 0i$</td><td>$5$</td><td class="izq">Parte imaginaria 0: no se escribe.</td></tr>
+                    <tr><td>$2 + 1i$</td><td>$2 + i$</td><td class="izq">El 1 delante de $i$ no se escribe.</td></tr>
+                    <tr><td>$0 + (-1)i$</td><td>$-i$</td><td class="izq">Igual con $-1$.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <p><em>«Calcula la siguiente suma: $(-6 + 3i) + (4 - 8i)$»</em>, con cuatro opciones.</p>
+            <p>Reales: $-6 + 4 = -2$. Imaginarias: $3 - 8 = -5$. Respuesta: $\ok{-2 - 5i}$.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="suma-6">
+        <h3><span class="num">6</span> Practica</h3>
+        <p>Resuelve cada uno en papel y después abre la solución.</p>
+
+        <details class="practica">
+            <summary>a) $(7 - 2i) + (-3 + 6i)$ <span class="ver">Ver solución</span></summary>
+            <div><p>Reales: $7 - 3 = 4$. Imaginarias: $-2 + 6 = 4$. Resultado: $4 + 4i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) $(-1 - i) + (-4 - 3i)$ <span class="ver">Ver solución</span></summary>
+            <div><p>Reales: $-1 - 4 = -5$. Imaginarias: $-1 - 3 = -4$. Resultado: $-5 - 4i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) $(8 + 5i) + (-8 + 2i)$ <span class="ver">Ver solución</span></summary>
+            <div><p>Reales: $8 - 8 = 0$. Imaginarias: $5 + 2 = 7$. Resultado: $7i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) $(2 + 3i) - (5 - 4i)$ <span class="ver">Ver solución</span></summary>
+            <div><p>Reparte el signo menos: $2 + 3i - 5 + 4i$. Reales: $2 - 5 = -3$. Imaginarias: $3 + 4 = 7$. Resultado: $-3 + 7i$.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li>$i^2 = -1$. Trata a $i$ como una letra y cambia $i^2$ por $-1$.</li>
+            <li>$z = a + bi$: $a$ es la parte real y $b$ (sin la $i$) la imaginaria.</li>
+            <li>$a + bi$ es el punto $(a, b)$ del plano complejo.</li>
+            <li>Para sumar o restar: reales con reales, imaginarias con imaginarias.</li>
+        </ul>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+        <button class="siguiente" onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('multiplicacion-compleja'); window.scrollTo({top: 0, behavior: 'smooth'}); }">Siguiente: Multiplicación y forma polar →</button>
+    </div>
+</div>

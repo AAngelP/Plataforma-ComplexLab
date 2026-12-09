@@ -1,0 +1,258 @@
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/matematicas.css">
+<link rel="stylesheet" href="http://localhost:5000/cssvistas/teoria.css">
+
+<div class="contenedor-explicacion leccion">
+    <div class="alineacion-izquierda">
+        <button class="btn-regresar-interna" onclick="regresarAlasTarjetas()">← Volver a Temas</button>
+    </div>
+
+    <header class="leccion-encabezado">
+        <div class="leccion-insignia"><span>Integración Compleja · Tema 3 de 3</span><span>Lectura: 30 min</span></div>
+        <h2>Residuos y el Teorema del Residuo</h2>
+        <p class="leccion-entrada">El resultado más potente del curso: para calcular una integral cerrada basta con sumar unos números llamados residuos, uno por cada singularidad que quede dentro del contorno.</p>
+    </header>
+
+    <div class="leccion-metas">
+        <div>
+            <h4>Al terminar podrás</h4>
+            <ul>
+                <li>Clasificar singularidades: polos simples, polos de orden $m$ y esenciales.</li>
+                <li>Calcular el residuo en un polo simple con la regla de «tapar».</li>
+                <li>Obtener un residuo a partir de una serie de Laurent.</li>
+                <li>Evaluar integrales cerradas con varios polos.</li>
+            </ul>
+        </div>
+        <div class="previos">
+            <h4>Antes necesitas</h4>
+            <ul>
+                <li>Integración, temas 1 y 2: la integral clave y la prueba de dentro o fuera.</li>
+                <li>La serie $e^w = 1 + w + \frac{w^2}{2!} + \cdots$.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="leccion-indice" role="navigation" aria-label="Ruta de la lección">
+        <h4>Ruta de la lección</h4>
+        <ol>
+            <li><button onclick="document.getElementById('re-1').scrollIntoView({behavior:'smooth'})">Tipos de singularidad</button></li>
+            <li><button onclick="document.getElementById('re-2').scrollIntoView({behavior:'smooth'})">¿Qué es un residuo?</button></li>
+            <li><button onclick="document.getElementById('re-3').scrollIntoView({behavior:'smooth'})">Residuo en polo simple</button></li>
+            <li><button onclick="document.getElementById('re-4').scrollIntoView({behavior:'smooth'})">Laurent y esenciales</button></li>
+            <li><button onclick="document.getElementById('re-5').scrollIntoView({behavior:'smooth'})">Teorema del residuo</button></li>
+            <li><button onclick="document.getElementById('re-6').scrollIntoView({behavior:'smooth'})">Practica</button></li>
+        </ol>
+    </div>
+
+    <!-- ===================================================== 1 -->
+    <section class="leccion-seccion" id="re-1">
+        <h3><span class="num">1</span> Tipos de singularidad aislada</h3>
+
+        <p>Una singularidad $z_0$ es <strong>aislada</strong> si la función es analítica en todos los puntos cercanos a $z_0$ excepto en $z_0$. Hay tres tipos:</p>
+
+        <div class="tabla-envoltura">
+            <table>
+                <thead><tr><th class="izq">Tipo</th><th class="izq">Cómo reconocerlo</th><th>Ejemplo</th></tr></thead>
+                <tbody>
+                    <tr><td class="izq"><strong>Polo simple</strong></td><td class="izq">El factor $(z - z_0)$ aparece en el denominador elevado a 1.</td><td>$\frac{3}{z - 2}$ en $z_0 = 2$</td></tr>
+                    <tr><td class="izq"><strong>Polo de orden $m$</strong></td><td class="izq">El factor aparece elevado a $m$.</td><td>$\frac{z}{(z + 1)^3}$: orden 3 en $-1$</td></tr>
+                    <tr><td class="izq"><strong>Singularidad esencial</strong></td><td class="izq">Hay infinitas potencias negativas, típicamente $e^{k/z}$, $\sen(1/z)$…</td><td>$e^{2/z}$ en $z_0 = 0$</td></tr>
+                    <tr><td class="izq"><strong>Evitable</strong></td><td class="izq">El factor del denominador se cancela con el numerador.</td><td>$\frac{z - 1}{z - 1}$ en $z_0 = 1$</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cuidado">
+            <span class="etiqueta">Antes de clasificar, simplifica</span>
+            <p>En $\frac{3(z + 2)}{(z - 2)(z + 2)}$ el factor $(z + 2)$ se cancela: en realidad es $\frac{3}{z - 2}$, que solo tiene un polo en $2$. El punto $-2$ es evitable.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 2 -->
+    <section class="leccion-seccion" id="re-2">
+        <h3><span class="num">2</span> ¿Qué es un residuo y por qué importa?</h3>
+
+        <p>Cerca de una singularidad, toda función se puede escribir como una <strong>serie de Laurent</strong>: una suma de potencias de $(z - z_0)$, incluidas potencias negativas.</p>
+
+        $$f(z) = \cdots + \frac{a_{-2}}{(z - z_0)^2} + \frac{\hl{a_{-1}}}{z - z_0} + a_0 + a_1(z - z_0) + a_2(z - z_0)^2 + \cdots$$
+
+        <div class="formula-clave">
+            <span class="etiqueta">Definición de residuo</span>
+            $$\Res(f, z_0) = \hl{a_{-1}}$$
+            <p>Es el coeficiente que acompaña a $\frac{1}{z - z_0}$ en la serie de Laurent.</p>
+        </div>
+
+        <div class="idea">
+            <span class="etiqueta">Por qué solo importa ese coeficiente</span>
+            <p>Si integras la serie término a término alrededor de $z_0$, recuerda la integral clave del tema 1: todas las potencias dan $0$, <strong>excepto</strong> la potencia $-1$, que da $2\pi i$. Así que de toda la serie solo sobrevive $2\pi i \cdot a_{-1}$. Por eso se llama «residuo»: es lo que queda.</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== 3 -->
+    <section class="leccion-seccion" id="re-3">
+        <h3><span class="num">3</span> Residuo en un polo simple: la regla de «tapar»</h3>
+
+        <p>No hace falta calcular toda la serie. Para un polo simple hay una fórmula directa:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Polo simple</span>
+            $$\Res(f, z_0) = \lim_{z \to z_0} (z - z_0)\,f(z)$$
+            <p>En la práctica: <strong>tapa el factor $(z - z_0)$ del denominador y evalúa todo lo demás en $z_0$</strong>.</p>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Calcula $\Res(f, 2)$ y $\Res(f, -2)$ para $f(z) = \frac{3z + 10}{(z - 2)(z + 2)}$.</p>
+            <ol class="pasos">
+                <li><strong>En $z_0 = 2$:</strong> tapa $(z - 2)$. Queda $\frac{3z + 10}{z + 2}$. Evalúa en 2: $\frac{6 + 10}{4} = \frac{16}{4} = 4$.</li>
+                <li><strong>En $z_0 = -2$:</strong> tapa $(z + 2)$. Queda $\frac{3z + 10}{z - 2}$. Evalúa en $-2$: $\frac{-6 + 10}{-4} = \frac{4}{-4} = -1$.</li>
+            </ol>
+            <div class="resultado">$\Res(f, 2) = 4, \qquad \Res(f, -2) = -1$</div>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Atajo para dos polos simples</span>
+            $$f(z) = \frac{az + b}{(z - p_1)(z - p_2)} \quad\Rightarrow\quad \Res(f, p_1) = \frac{a\,p_1 + b}{p_1 - p_2}$$
+        </div>
+
+
+        <h5>Polos de orden $m$ (para completar)</h5>
+        <p>Si el polo es de orden $m$, se multiplica por $(z - z_0)^m$, se deriva $m - 1$ veces y se divide entre $(m - 1)!$:</p>
+        $$\Res(f, z_0) = \frac{1}{(m - 1)!}\lim_{z \to z_0}\frac{d^{\,m-1}}{dz^{\,m-1}}\left[(z - z_0)^m f(z)\right]$$
+        <p>Ejemplo: $f(z) = \frac{e^z}{z^2}$ tiene un polo de orden 2 en 0. $(z - 0)^2 f = e^z$, su derivada es $e^z$, y en 0 vale $1$. Entonces $\Res(f, 0) = 1$.</p>
+    </section>
+
+    <!-- ===================================================== 4 -->
+    <section class="leccion-seccion" id="re-4">
+        <h3><span class="num">4</span> Residuos con series de Laurent (singularidades esenciales)</h3>
+
+        <p>En una singularidad esencial no hay polo que «tapar». Se escribe la serie y se lee el coeficiente de $\frac{1}{z}$. La serie que más se usa es la de la exponencial:</p>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Serie de la exponencial</span>
+            $$e^{w} = 1 + w + \frac{w^2}{2!} + \frac{w^3}{3!} + \cdots$$
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">A partir del desarrollo de Laurent alrededor de $z_0 = 0$, obtén $\Res\left(e^{3/z}, 0\right)$.</p>
+            <ol class="pasos">
+                <li>Sustituye $w = \frac{3}{z}$ en la serie:
+                    $$e^{3/z} = 1 + \hl{\frac{3}{z}} + \frac{9}{2z^2} + \frac{27}{6z^3} + \cdots$$</li>
+                <li>El término con $\frac{1}{z}$ es $\frac{3}{z}$: su coeficiente es $3$.</li>
+            </ol>
+            <div class="resultado">$\Res\left(e^{3/z}, 0\right) = 3$</div>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Patrón</span>
+            $$\Res\left(e^{k/z}, 0\right) = k$$
+        </div>
+
+    </section>
+
+    <!-- ===================================================== 5 -->
+    <section class="leccion-seccion" id="re-5">
+        <h3><span class="num">5</span> El Teorema del Residuo</h3>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Teorema del Residuo de Cauchy</span>
+            $$\oint_C f(z)\,dz = 2\pi i \sum_{\text{dentro de } C} \Res(f, z_k)$$
+            <p>Si $f$ es analítica dentro y sobre $C$ salvo en unas singularidades $z_k$ de su interior, la integral es $2\pi i$ por la <strong>suma de los residuos de las que están dentro</strong>.</p>
+        </div>
+
+        <div class="receta">
+            <span class="etiqueta">Cómo hacerlo</span>
+            <ol>
+                <li>Encuentra todas las singularidades (ceros del denominador).</li>
+                <li>Quédate solo con las que están <strong>dentro</strong> de $C$.</li>
+                <li>Calcula el residuo en cada una.</li>
+                <li>Súmalos y multiplica por $2\pi i$.</li>
+            </ol>
+        </div>
+
+        <div class="ejemplo">
+            <span class="etiqueta">Ejemplo (tipo examen)</span>
+            <p class="enunciado">Evalúa $\oint_C \frac{6z}{(z - 1)(z + 2)}\,dz$ sobre $C: |z| = 4$.</p>
+            <ol class="pasos">
+                <li>Singularidades: $z = 1$ y $z = -2$.</li>
+                <li>Las dos están dentro: $|1| = 1 < 4$ y $|-2| = 2 < 4$.</li>
+                <li>$\Res(f, 1)$: tapa $(z - 1)$: $\frac{6 \cdot 1}{1 + 2} = 2$.<br>$\Res(f, -2)$: tapa $(z + 2)$: $\frac{6 \cdot (-2)}{-2 - 1} = \frac{-12}{-3} = 4$.</li>
+                <li>Suma: $2 + 4 = 6$. Multiplica: $2\pi i \cdot 6$.</li>
+            </ol>
+            <div class="resultado">$\oint_C \frac{6z}{(z - 1)(z + 2)}\,dz = 12\pi i$</div>
+        </div>
+
+        <figure>
+            <svg viewBox="0 0 320 230" role="img" aria-label="Los polos 1 y -2 quedan dentro del círculo de radio 4; con radio 1.5 solo queda dentro el 1">
+                <line class="eje" x1="10" y1="115" x2="310" y2="115"/>
+                <line class="eje" x1="160" y1="225" x2="160" y2="5"/>
+                <circle class="circulo" cx="160" cy="115" r="100"/>
+                <circle class="guia" cx="160" cy="115" r="37.5"/>
+                <circle class="punto-verde" cx="185" cy="115" r="6"/>
+                <circle class="punto-ambar" cx="110" cy="115" r="6"/>
+                <text x="182" y="138" class="mat">1</text>
+                <text x="98" y="138" class="mat">−2</text>
+                <text x="232" y="40" class="suave">|z| = 4</text>
+                <text x="190" y="80" class="suave">|z| = 1.5</text>
+            </svg>
+            <figcaption>Con $|z| = 4$ entran los dos polos. Con $|z| = 1.5$ (línea punteada) solo entra el $1$.</figcaption>
+        </figure>
+
+        <div class="idea">
+            <span class="etiqueta">¿Y si el contorno fuera más pequeño?</span>
+            <p>Sobre $|z| = 1.5$, solo $z = 1$ está dentro: la integral sería $2\pi i \cdot 2 = 4\pi i$. El contorno decide qué residuos cuentan.</p>
+        </div>
+
+        <div class="formula-clave">
+            <span class="etiqueta">Patrón del examen</span>
+            $$\oint_{|z| = 4} \frac{a\,z}{(z - 1)(z + 2)}\,dz = 2\pi i\left(\frac{a}{3} + \frac{2a}{3}\right) = 2\pi i\,a$$
+        </div>
+
+        <div class="en-examen">
+            <span class="etiqueta">Así aparece en el examen</span>
+            <ul>
+                <li><em>«Calcula el residuo Res(f, 3) de $f(z) = \frac{2z + 6}{(z - 3)(z + 1)}$»</em> → tapa $(z - 3)$: $\frac{6 + 6}{3 + 1} = \frac{12}{4} = \ok{3}$.</li>
+                <li><em>«A partir del desarrollo de Laurent, obtén Res(f, 0) de $e^{4/z}$»</em> → $\ok{4}$.</li>
+                <li><em>«Evalúa la integral sobre $|z| = 4$ (contiene ambos polos): <code>∮_C [ 9z / ((z - 1)(z + 2)) ] dz</code>»</em> → residuos $3$ y $6$, suma $9$: $\ok{18\pi i}$.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===================================================== 6 -->
+    <section class="leccion-seccion" id="re-6">
+        <h3><span class="num">6</span> Practica</h3>
+
+        <details class="practica">
+            <summary>a) $\Res(f, 1)$ y $\Res(f, -1)$ para $f = \frac{4z + 2}{(z - 1)(z + 1)}$ <span class="ver">Ver solución</span></summary>
+            <div><p>En 1: $\frac{6}{2} = 3$. En $-1$: $\frac{-2}{-2} = 1$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>b) $\Res\left(e^{5/z}, 0\right)$ <span class="ver">Ver solución</span></summary>
+            <div><p>$e^{5/z} = 1 + \frac{5}{z} + \cdots$. El residuo es $5$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>c) $\oint \frac{3z}{(z - 1)(z + 2)}\,dz$ sobre $|z| = 4$ <span class="ver">Ver solución</span></summary>
+            <div><p>Residuos: en 1, $\frac{3}{3} = 1$; en $-2$, $\frac{-6}{-3} = 2$. Suma 3. Resultado: $6\pi i$.</p></div>
+        </details>
+        <details class="practica">
+            <summary>d) La misma integral de (c), pero sobre $|z| = 1.5$ <span class="ver">Ver solución</span></summary>
+            <div><p>Solo $z = 1$ está dentro. Resultado: $2\pi i \cdot 1 = 2\pi i$.</p></div>
+        </details>
+    </section>
+
+    <aside class="leccion-resumen">
+        <h3>Resumen para llevar</h3>
+        <ul>
+            <li>Residuo = coeficiente de $\frac{1}{z - z_0}$ en la serie de Laurent.</li>
+            <li>Polo simple: tapa $(z - z_0)$ y evalúa el resto en $z_0$.</li>
+            <li>$\Res\left(e^{k/z}, 0\right) = k$.</li>
+            <li>$\oint_C f\,dz = 2\pi i \times$ (suma de residuos dentro de $C$).</li>
+        </ul>
+        <p>Con los tres temas de Integración ya puedes hacer el <strong>Test</strong> del módulo.</p>
+    </aside>
+
+    <div class="leccion-pie">
+        <button onclick="if (typeof cargarExplicacionTeorica === 'function') { cargarExplicacionTeorica('integral-cauchy'); window.scrollTo({top: 0, behavior: 'smooth'}); }">← Anterior: Integral de Cauchy</button>
+        <button class="siguiente" onclick="regresarAlasTarjetas()">Ir a los temas y al Test →</button>
+    </div>
+</div>
